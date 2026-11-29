@@ -126,6 +126,7 @@ const REPORT_DATA = [
 
 // 投研周报数据
 const WEEKLY_DATA = [
+  {"week": "W48", "label": "2026 Week 48", "coverage": "11月23日 — 11月29日", "file": "weekly-reports/2026-W48.md"},
   {"week": "W47", "label": "2026 Week 47", "coverage": "11月16日 — 11月22日", "file": "weekly-reports/2026-W47.md"},
   {"week": "W46", "label": "2026 Week 46", "coverage": "11月9日 — 11月15日", "file": "weekly-reports/2026-W46.md"},
   {"week": "W45", "label": "2026 Week 45", "coverage": "11月2日 — 11月8日", "file": "weekly-reports/2026-W45.md"},
