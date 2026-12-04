@@ -1,16 +1,1526 @@
 {
   "complete": false,
   "counts": {
-    "archived": 19,
-    "assessed": 5,
+    "archived": 21,
+    "assessed": 8,
     "blocked": 27,
-    "cached": 55,
-    "collected": 60,
+    "cached": 56,
+    "collected": 64,
     "invalid": 0,
     "pending": 5
   },
   "coverageStart": "2026-11-02T17:00:00+00:00",
   "items": [
+    {
+      "articleBody": "Back to Articles\n\nMolmo 3: Bringing 3D understanding and grounding to an open vision-language model\n\nEnterprise Article\n\nPublished\nDecember 3, 2026\n\nUpvote\n\n7\n\n+1\n\nKyle Wiggers\n\nAi2Comms\n\nFollow\n\nallenai\n\n📄 Tech Report | 🤗 Models and data | 💻 Code | 🌐 Demo | ✨ Explainer\n\nWe're introducing Molmo 3, a vision-language family of models with open weights, data, and code that brings together scene geometry understanding, 3D grounding, and spatial and embodied reasoning while retaining Molmo 2's general image and video understanding capabilities.\n\nMolmo 3 is the last of four releases as part of our Beyond the Model package, a week of open research releases to enable greater transparency and accountability in AI.\n\nA vision-language model can accurately describe an image but still struggle to understand its 3D geometry—how far away an object is, for example, or whether a point is visible from another angle. These limitations can impact performance in applications like robotics, augmented reality, and 3D reconstruction, which depend on understanding not just what appears in an image but where it is in space.\n\nMolmo 3 addresses these challenges by combining a broad range of spatial capabilities in a single model. It can estimate the distance to an object, identify the orientation of a surface, and locate the same point across different camera views, even recognizing when that point is concealed. It can also identify objects from natural-language descriptions using points, segmentation masks, or 3D bounding boxes. Given photos of a kettle, for instance, Molmo 3 can show you how to use it, including points to grab and directions to move it in.\n\nIn our evaluations, Molmo 3 outperforms closed models including Gemini 4 Argon and GPT-6 Astra on point-to-depth and point-to-normal prediction, and leads the evaluated vision-language models on our 2D and 3D multi-view pointing benchmarks. It also leads the general-purpose open-weight models we evaluated, including Qwen3.8-27B and Qwen3-VL, on 2D pointing and, on average, spatial and embodied question answering. On segmentation, it leads the open-weight vision-language models we compared that support the task. As the backbone of a vision-language-action policy, Molmo 3 4B matches similarly sized Qwen models on standard robot manipulation benchmarks and performs better on more spatially challenging tasks.\n\nWe're releasing Molmo 3 4B and 8B along with the data used to train them, and the training code—giving researchers the resources to study, customize, and build on these capabilities.\n\nTo see how Molmo 3 understands depth, surface orientation, and 3D space, explore our interactive explainer.\n\nBringing pointing and segmentation together\n\nMolmo 3 builds on the attention-based pointing architecture introduced in MolmoPoint, which uses special tokens to identify locations in an image rather than generating coordinates as text. This approach makes pointing more accurate and efficient. In our experiments, replacing the pointing head with text-generated coordinates reduced performance.\n\nWe extended this architecture to support native segmentation, allowing Molmo 3 to identify and outline entire objects or regions in an image without relying on a separate segmentation model. A special mask token shares components with the pointing head, while a lightweight refinement step improves the accuracy of mask boundaries. Molmo 3 can also accept depth maps as input, providing additional information about the distances to objects and surfaces.\n\nMolmo 3’s mask decoder. A special mask token supplies queries that are scored against image features at several scales. A refinement step uses weights predicted from image features to smooth the mask or sharpen its boundaries.\n\nTo make grounding more reliable, Molmo 3 also estimates the likelihood that an object or location described in a query is present. Users can adjust the confidence threshold that determines whether the model returns a grounding result or indicates that no match was found.\n\nWe trained Molmo 3 4B and 8B in two stages to develop these capabilities while preserving general visual understanding. The first stage focuses on foundational skills using images, while the second adds video and multi-image inputs. This second stage combines Molmo 2's supervised fine-tuning data, examples from the first stage, and new grounding, geometry, and embodied data, drawing on 22.32 million unique training examples.\n\nFrom recognizing objects to locating them\n\nTraining a model across this range of tasks requires reliable data from many sources. But existing spatial datasets cover different capabilities and formats, while images with 3D annotations often come from narrow domains such as indoor environments or driving scenes.\n\nTo address these gaps, we built 11 new datasets using human annotation, synthetic generation, and data curation. Together, they cover everything from depth and surface orientation to spatial questions and instructions grounded in points and motions.\n\nFor three datasets – DepthPoints, NormPoints, and MultiViewPoints – we developed a way to extract reliable examples from imperfect 3D sources. We systematically propose and verify examples at the individual point level using geometric evidence, including local depth measurements, calibrated multi-view observations, and agreement between independent estimators.\n\nWe applied this approach across more than 30 source datasets spanning RGB-D, LiDAR, SLAM, stereo video, robotics, and simulation. This allows us to retain reliable annotations even when the original sources contain noisy or incomplete geometry. For example, accepted surface-normal estimates have a median angular error of just 0.79° relative to laser scans.\n\nLocal depth measurements, calibrated camera views, and agreement between independent estimators help verify labels from incomplete or noisy 3D sources.\n\nFor DoPoints, our dataset that grounds step-by-step instructions in specific locations and directions of movement (e.g., showing where to grip a toilet brush and how to move it to clean a toilet bowl), we combined model-generated instructions with human annotations. Each part mentioned in a step gets a point marking its location in the image and a motion: holding, moving in a direction across the image, pressing inward, or pulling outward. A vision-language model proposes the instructional steps, while human annotators identify the corresponding points and motions. A model then reviews the annotations, and a person resolves unclear cases.\n\nThe resulting dataset contains 24,000 object renders with 75,000 annotated points from 552 annotators, along with 23,000 task frames containing another 66,000 points. Our experiments show that human-annotated points and motions outperform those generated by a vision-language model, particularly when predicting directions of movement.\n\nDoPoints pairs step-by-step instructions with marked points and directions of movement. The figure shows the data pipeline and two annotated examples.\n\nWe also created a spatial question-answering dataset, Molmo3-SR, from parsed 3D scenes. Properties such as distance and visibility are calculated directly from scene geometry, while a language model turns those facts into questions. This ensures the answers come from the underlying geometry rather than the language model itself. We combined these examples with additional curated data to cover a broader range of spatial capabilities.\n\nSpatial question generation and data condensation. Measurements from 3D scenes, such as distance and visibility, provide the facts for questions. The examples cover perspective, state reasoning, planning, affordances, and trajectories.\n\nBuilding data for spatial understanding\n\nAnother challenge is helping Molmo 3 apply its 3D understanding to a wider variety of images and descriptions than those found in existing 3D datasets.\n\nTo do this, we developed a 2D-to-3D data augmentation method that enables Molmo 3 to learn from 2D grounding examples even in the absence of 3D annotations. We add placeholder 3D values to these examples but exclude them from the training loss, allowing the model to learn object localization from diverse 2D data and corresponding 3D properties from examples with real geometric annotations.\n\nTraining examples for segmentation and 3D detection. Candidate masks are checked against labeled points. For examples with only 2D labels, placeholder 3D box values are excluded from the training loss.\n\nThe approach makes a substantial difference. In a single-task fine-tuning experiment, removing the augmentation reduced referring-expression 3D detection performance from 67.7 to 48.0 F1. This suggests that combining 2D grounding and 3D supervision is important for locating objects described in natural language.\n\nMolmo 3 also performs well on tasks that require locating an object and estimating its distance from the camera. On RefDepth-Eval, where a prediction is only considered accurate if the model points inside a described object's mask and estimates its depth within a factor of 1.25, Molmo 3 4B scores 79.9 F1, compared with 64.1 for Gemini 4 Argon (higher is better).\n\nEvaluating 3D and spatial skills\n\nWe evaluated Molmo 3 across a wide range of tasks, including 11 new benchmarks built from existing 3D evaluation images and human annotations. We tuned prompts and thinking settings for the competing models in our comparisons.\n\nMolmo 3 8B compared with general-purpose and specialist models on 3D perception, visual grounding, and spatial reasoning tasks. Each axis is scaled to the best model shown; farther from the center is better, and unsupported or below-chance results are plotted at 0%.\n\nMolmo 3 8B performs particularly well on tasks that require understanding a scene's geometry. On Depth-Eval, which tests depth estimates at specific points in images, it scores 83.0, compared with 62.0 for Gemini 4 Argon. The score measures how often depth estimates fall within a factor of 1.25 of the reference depth, averaged across 17 datasets.\n\nDepth-Eval measures the share of point-depth estimates within a factor of 1.25 of the reference depth. Higher is better.\n\nOn NYUv2, which evaluates surface orientation in indoor scenes, 67.8% of Molmo 3 8B's predictions fall within 11.25° of the reference orientation, compared with 55.9% for Gemini 4 Argon.\n\nOn Normal-Eval, our broader benchmark for predicting surface orientation at specified points across multiple data sources, 74.7% of Molmo 3 8B's predictions on answerable points fall within 11.25° of the reference orientation (higher is better), ahead of the specialist estimator Metric3D v2 (72.4%), GPT-6 Astra (56.7%), Gemini 4 Argon (56.6%), and Qwen3.8-27B (23.4%). On the full benchmark – which also includes points with no defined surface, such as sky – Molmo 3 8B widens its lead to 75.4% versus 70.6% for Metric3D v2, because it refuses 88.2% of unanswerable points while dense specialist models cannot refuse.\n\nNormal-Eval measures the share of surface-normal predictions within 11.25° of the reference orientation; it is distinct from NYUv2 above. Higher is better.\n\nMolmo 3 also leads on Distance-Eval, which tests estimates of the 3D distance between two points in an image, a task that requires combining depth with camera geometry. 76.0% of Molmo 3 8B's estimates fall within a factor of 1.25 of the reference distance (77.3% for Molmo 3 4B), compared with 58.3% for Gemini 4 Argon and 55.2% for GPT-6 Astra (higher is better).\n\nDistance-Eval measures the share of 3D point-to-point distance estimates within a factor of 1.25 of the reference distance. Higher is better.\n\nFor multi-view pointing, which tests whether models can identify corresponding points across camera views and recognize when they're not visible, Molmo 3 8B scores 83.0 on 2D MVP-Eval's measure of point location and visibility, averaged across data sources, ahead of GPT-6 Astra's 68.2 and Gemini 4 Argon's 63.7 (higher is better). On 3D MVP-Eval, which also requires each visible point’s distance from the camera to be within a factor of 1.25, Molmo 3 8B scores 66.6, compared with 12.3 for GPT-6 Astra, the best of the closed models. On CrossPoint, another cross-view point-matching benchmark, Molmo 3 8B scores 90.1% on the correspondence-pointing subtask versus Gemini 4 Argon's 92.2% (higher is better).\n\n2D MVP-Eval scores point location and visibility across camera views, averaged across data sources. Higher is better. A score of 0 is chance level.\n\nBeyond 3D perception, Molmo 3 performs well on visual grounding tasks. On PixMoPoints-Eval2, which tests pointing in response to natural-language descriptions, Molmo 3 8B scores 86.8 F1, ahead of GPT-6 Astra's 83.4 and behind Gemini 4 Argon's 89.0.\n\nSegmentation results on the same benchmark follow a similar pattern: Molmo 3 8B scores 68.7 mIoU (mean intersection over union), behind Gemini 4 Argon's 69.5 and well ahead of SAM 3 (53.5), which does not support complex text queries. Molmo 3 8B also leads all other open-weight vision-language models on SACo/Gold (84.0 mIoU), and a fine-tuned Molmo 3 4B achieves state-of-the-art results on gRefCOCO (75.2 gIoU vs. 71.9 for SegCompass).\n\nSpecialist models retain advantages on some tasks. On SACo/Gold, SAM 3 scores 92.2 mIoU versus 84.0 for Molmo 3 8B, partly because it’s better at determining when not to return a mask.\n\nSegmentation results on PixMoPoints-Eval2 and SACo/Gold, measured by mean intersection over union (mIoU). Higher is better.\n\nMolmo 3's improvements extend to spatial reasoning and robotics. Across seven spatial reasoning benchmarks, Molmo 3 4B averages 64.5, compared with 55.1 for the much larger Qwen3.8-27B (higher is better).\n\nWe also evaluated Molmo 3 4B as the backbone of a vision-language-action policy, changing only the backbone when comparing it with similarly sized Qwen models. On LIBERO and LIBERO-Plus, which test robot manipulation across simulated tasks and variations, Molmo 3 4B performs comparably to Qwen, achieving success rates of 98.2% and 86.2%, respectively.\n\nOn more spatially challenging tasks, Molmo 3 pulls ahead. It achieves a 28.7% success rate on RoboTwin 2.0 Hard, which tests robotic manipulation tasks such as passing a block between two robot arms under varying conditions, including changes in lighting and clutter, compared with 16.3% for Qwen3.5-4B. On RoboSPA-Spatial, which evaluates spatial manipulation capabilities, Molmo 3 reaches 62.8%, compared with 58.0%.\n\nRobot manipulation success rates on the RoboTwin 2.0 Easy and Hard splits, with each model used as the policy backbone.\n\nImportantly, these gains come without a broad decline in general visual understanding. Molmo 3 maintains nearly the same average performance as Molmo 2 across image and video question answering, tracking, and pointing benchmarks. We observe a small drop on long-video tasks, likely due to omitting long-context fine-tuning and removing bi-directional attention between frames to reduce training compute.\n\nBuilding with Molmo 3\n\nMolmo 3 brings geometric perception, visual grounding, and spatial and embodied reasoning together in a model with open weights, data, and code that researchers can inspect, adapt, and build on.\n\nAlongside the 4B and 8B model weights, we're releasing training data and code, including a vLLM implementation that supports Molmo 3's pointing and segmentation heads. The 11 new datasets and 11 evaluation benchmarks provide additional resources for studying spatial understanding and measuring future progress.\n\nLooking ahead, we're interested in further improving Molmo 3’s pointing and segmentation architecture and exploring post-training to better integrate Molmo 3's 3D and grounding abilities with reasoning.",
+      "articleBodyZh": "返回文章\n\nMolmo 3：将3D理解与定位能力引入开放视觉语言模型\n\n企业文章\n\n发布于\n2026年12月3日\n\n点赞\n\n7\n\n（原文配图未能获取：原文配图）\n\n（原文配图未能获取：原文配图）\n\n（原文配图未能获取：原文配图）\n\n（原文配图未能获取：原文配图）\n\n+1\n\nKyle Wiggers\n\nAi2Comms\n\n关注\n\nallenai\n\n📄 技术报告 | 🤗 模型与数据 | 💻 代码 | 🌐 演示 | ✨ 解读\n\n我们推出 Molmo 3，这是一个开放权重、数据和代码的视觉语言模型系列，融合了场景几何理解、3D定位以及空间与具身推理能力，同时保留了 Molmo 2 的通用图像和视频理解能力。\n\nMolmo 3 是我们“Beyond the Model”系列四项发布中的最后一项。该系列为期一周，旨在通过开放研究发布提升 AI 的透明度和可问责性。\n\n视觉语言模型可以准确描述一张图像，却仍难以理解其3D几何结构——例如物体有多远，或者某个点从另一个角度是否可见。这些局限会影响机器人、增强现实和3D重建等应用的表现，因为这些应用不仅需要理解图像中出现了什么，还需要理解它在空间中的位置。\n\nMolmo 3 通过在单一模型中整合广泛的空间能力来应对这些挑战。它可以估计到物体的距离、识别表面的朝向，并在不同相机视角下定位同一个点，甚至能识别该点何时被遮挡。它还可以根据自然语言描述，使用点、分割掩码或3D边界框来识别物体。例如，给定一张水壶的照片，Molmo 3 可以展示如何使用它，包括抓取点和移动方向。\n\n在我们的评测中，Molmo 3 在点到深度和点到法向预测上优于包括 Gemini 4 Argon 和 GPT-6 Astra 在内的闭源模型，并在我们的2D和3D多视角指向基准上领先于所评测的视觉语言模型。在2D指向以及平均而言的空间与具身问答上，它也领先于我们所评测的通用开放权重模型，包括 Qwen3.8-27B 和 Qwen3-VL。在分割任务上，它领先于我们所比较的、支持该任务的开放权重视觉语言模型。作为视觉语言动作策略的骨干，Molmo 3 4B 在标准机器人操作基准上与同等规模的 Qwen 模型相当，并在空间难度更高的任务上表现更好。\n\n我们发布 Molmo 3 4B 和 8B，以及用于训练它们的数据和训练代码——为研究人员提供研究、定制和基于这些能力进行构建的资源。\n\n想了解 Molmo 3 如何理解深度、表面朝向和3D空间，请探索我们的交互式解读。\n\n（原文配图未能获取：Molmo 3 交互式解读：以 Molmo 3 的方式看一张图片）\n\n将指向与分割相结合\n\nMolmo 3 基于 MolmoPoint 中引入的基于注意力的指向架构，该架构使用特殊 token 来识别图像中的位置，而不是将坐标作为文本生成。这种方法使指向更准确、更高效。在我们的实验中，用文本生成的坐标替换指向头会降低性能。\n\n我们扩展了该架构以支持原生分割，使 Molmo 3 无需依赖单独的分割模型即可识别并勾勒图像中的整个物体或区域。一个特殊的掩码 token 与指向头共享组件，同时一个轻量级细化步骤提高了掩码边界的准确性。Molmo 3 还可以接受深度图作为输入，提供关于到物体和表面距离的额外信息。\n\nMolmo 3 的掩码解码器。一个特殊的掩码 token 提供查询，这些查询在多个尺度上与图像特征进行评分。一个细化步骤使用从图像特征预测的权重来平滑掩码或锐化其边界。\n\n为了让定位更可靠，Molmo 3 还会估计查询中描述的对象或位置存在的可能性。用户可以调整置信度阈值，该阈值决定模型是返回定位结果，还是表示未找到匹配项。\n\n我们分两个阶段训练 Molmo 3 4B 和 8B，以在保留通用视觉理解能力的同时培养这些能力。第一阶段侧重于使用图像的基础技能，第二阶段则加入视频和多图像输入。第二阶段结合了 Molmo 2 的监督微调数据、第一阶段的示例，以及新的定位、几何和具身数据，共使用了 2232 万个独特的训练示例。\n\n从识别物体到定位物体\n\n在这一系列任务上训练模型需要来自许多来源的可靠数据。但现有的空间数据集覆盖的能力和格式各不相同，而带有 3D 标注的图像往往来自室内环境或驾驶场景等狭窄领域。\n\n为弥补这些缺口，我们利用人工标注、合成生成和数据整理构建了 11 个新数据集。它们共同覆盖了从深度和表面朝向到基于点和运动的空间问题与指令的各个方面。\n\n对于三个数据集——DepthPoints、NormPoints 和 MultiViewPoints——我们开发了一种从并不完美的 3D 来源中提取可靠示例的方法。我们利用几何证据在单个点级别系统地提出并验证示例，这些证据包括局部深度测量、经过校准的多视图观测，以及独立估计器之间的一致性。\n\n我们将这一方法应用于 30 多个来源数据集，涵盖 RGB-D、LiDAR、SLAM、立体视频、机器人和仿真。这使我们即使在原始来源包含噪声或不完整几何信息时，也能保留可靠的标注。例如，被接受的表面法线估计相对于激光扫描的中位角误差仅为 0.79°。\n\n局部深度测量、经过校准的相机视图以及独立估计器之间的一致性，有助于验证来自不完整或含噪 3D 来源的标签。\n\n对于 DoPoints——我们将分步指令定位到具体位置和运动方向的数据集（例如，显示在哪里握住马桶刷以及如何移动它来清洁马桶碗）——我们将模型生成的指令与人工标注相结合。步骤中提到的每个部件都会获得一个标记其在图像中位置的点，以及一个运动：握住、沿图像中某个方向移动、向内按压或向外拉出。视觉语言模型提出指令步骤，而人工标注员识别相应的点和运动。随后由模型审查标注，并由人工解决不明确的情况。\n\n由此得到的数据集包含来自 552 名标注员的 24,000 个物体渲染图和 75,000 个标注点，以及包含另外 66,000 个点的 23,000 个任务帧。我们的实验表明，人工标注的点和运动优于视觉语言模型生成的点与运动，尤其是在预测运动方向时。\n\nDoPoints 将分步指令与标记的点和运动方向配对。图中展示了数据流水线和两个标注示例。\n\n我们还从解析后的 3D 场景创建了一个空间问答数据集 Molmo3-SR。距离和可见性等属性直接根据场景几何计算，而语言模型将这些事实转化为问题。这确保答案来自底层几何，而不是语言模型本身。我们将这些示例与其他整理过的数据相结合，以覆盖更广泛的空间能力。\n\n空间问题生成与数据浓缩。来自 3D 场景的测量值（如距离和可见性）为问题提供事实依据。示例涵盖透视、状态推理、规划、可供性和轨迹。\n\n构建用于空间理解的数据\n\n另一个挑战是帮助 Molmo 3 将其 3D 理解应用于比现有 3D 数据集中更广泛的图像和描述。\n\n为此，我们开发了一种 2D 到 3D 的数据增强方法，使 Molmo 3 即使在没有 3D 标注的情况下也能从 2D 定位示例中学习。我们在这些示例中添加占位 3D 值，但将其排除在训练损失之外，使模型能够从多样化的 2D 数据中学习物体定位，并从具有真实几何标注的示例中学习相应的 3D 属性。\n\n用于分割和 3D 检测的训练示例。候选掩码与标注点进行核对。对于仅有 2D 标签的示例，占位 3D 框值被排除在训练损失之外。\n\n该方法带来了显著差异。在单任务微调实验中，移除数据增强使指代表达 3D 检测性能从 67.7 F1 降至 48.0 F1。这表明结合 2D 定位和 3D 监督对于定位自然语言描述的物体非常重要。\n\nMolmo 3 在需要定位物体并估计其与相机距离的任务上也表现出色。在 RefDepth-Eval 上，只有当模型指向所描述物体的掩码内部且深度估计在参考值的 1.25 倍以内时，预测才被视为准确，Molmo 3 4B 得分为 79.9 F1，而 Gemini 4 Argon 为 64.1（越高越好）。\n\n评估 3D 与空间技能\n\n我们在广泛的任务上评估了 Molmo 3，包括基于现有 3D 评估图像和人工标注构建的 11 个新基准。我们为对比中的竞争模型调整了提示词和思考设置。\n\nMolmo 3 8B 在 3D 感知、视觉定位和空间推理任务上与通用模型和专用模型的对比。每个轴按所示最佳模型缩放；距中心越远越好，不支持或低于随机水平的结果绘制在 0% 处。\n\nMolmo 3 8B 在需要理解场景几何的任务上表现尤为出色。在 Depth-Eval 上，该基准测试图像中特定点的深度估计，它得分为 83.0，而 Gemini 4 Argon 为 62.0。该分数衡量深度估计落在参考深度 1.25 倍以内的频率，在 17 个数据集上取平均。\n\nDepth-Eval 衡量点深度估计落在参考深度 1.25 倍以内的比例。越高越好。\n\n在评估室内场景表面朝向的 NYUv2 上，Molmo 3 8B 有 67.8% 的预测落在参考朝向 11.25° 以内，而 Gemini 4 Argon 为 55.9%。\n\n在 Normal-Eval 上，这是我们更广泛的基准，用于预测多个数据源中指定点的表面朝向，Molmo 3 8B 在可回答点上的预测有 74.7% 落在参考朝向 11.25° 以内（越高越好），领先于专用估计器 Metric3D v2（72.4%）、GPT-6 Astra（56.7%）、Gemini 4 Argon（56.6%）和 Qwen3.8-27B（23.4%）。在完整基准上——该基准还包括没有定义表面的点，例如天空——Molmo 3 8B 将领先优势扩大至 75.4%，而 Metric3D v2 为 70.6%，因为它拒绝了 88.2% 的不可回答点，而稠密专用模型无法拒绝。\n\nNormal-Eval 衡量表面法线预测落在参考朝向 11.25° 以内的比例；它与上文的 NYUv2 不同。越高越好。\n\nMolmo 3 在 Distance-Eval 上也领先，该基准测试图像中两点之间 3D 距离的估计，这项任务需要将深度与相机几何相结合。Molmo 3 8B 有 76.0% 的估计落在参考距离 1.25 倍以内（Molmo 3 4B 为 77.3%），而 Gemini 4 Argon 为 58.3%，GPT-6 Astra 为 55.2%（越高越好）。\n\nDistance-Eval 衡量 3D 点对点距离估计落在参考距离 1.25 倍以内的比例。越高越好。\n\n在多视角指向任务中，该任务测试模型能否在相机视角之间识别对应点，并识别出这些点何时不可见。Molmo 3 8B 在 2D MVP-Eval 的点位置与可见性指标上得分为 83.0（跨数据源平均），领先于 GPT-6 Astra 的 68.2 和 Gemini 4 Argon 的 63.7（越高越好）。在 3D MVP-Eval 上，该评测还要求每个可见点到相机的距离误差在 1.25 倍以内，Molmo 3 8B 得分为 66.6，而闭源模型中表现最好的 GPT-6 Astra 为 12.3。在另一个跨视角点匹配基准 CrossPoint 上，Molmo 3 8B 在对应点指向子任务上得分为 90.1%，而 Gemini 4 Argon 为 92.2%（越高越好）。\n\n2D MVP-Eval 衡量跨相机视角的点位置与可见性，跨数据源平均。越高越好。得分为 0 表示随机水平。\n\n除 3D 感知外，Molmo 3 在视觉定位任务上表现良好。在 PixMoPoints-Eval2 上，该评测测试根据自然语言描述进行指向的能力，Molmo 3 8B 得分为 86.8 F1，领先于 GPT-6 Astra 的 83.4，落后于 Gemini 4 Argon 的 89.0。\n\n在同一基准上的分割结果呈现类似模式：Molmo 3 8B 得分为 68.7 mIoU（平均交并比），落后于 Gemini 4 Argon 的 69.5，但明显领先于 SAM 3（53.5），后者不支持复杂文本查询。Molmo 3 8B 在 SACo/Gold 上（84.0 mIoU）也领先于所有其他开放权重视觉语言模型，而经过微调的 Molmo 3 4B 在 gRefCOCO 上取得 state-of-the-art 结果（75.2 gIoU，SegCompass 为 71.9）。\n\n专用模型在某些任务上仍保持优势。在 SACo/Gold 上，SAM 3 得分为 92.2 mIoU，而 Molmo 3 8B 为 84.0，部分原因是 SAM 3 更擅长判断何时不应返回掩码。\n\n在 PixMoPoints-Eval2 和 SACo/Gold 上的分割结果，以平均交并比（mIoU）衡量。越高越好。\n\nMolmo 3 的改进还延伸到空间推理和机器人领域。在七个空间推理基准上，Molmo 3 4B 平均得分为 64.5，而规模大得多的 Qwen3.8-27B 为 55.1（越高越好）。\n\n我们还将 Molmo 3 4B 作为视觉语言动作策略的主干进行了评估，在与规模相近的 Qwen 模型比较时仅更换主干。在 LIBERO 和 LIBERO-Plus 上，这两个基准测试跨模拟任务和变体的机器人操作，Molmo 3 4B 的表现与 Qwen 相当，成功率分别为 98.2% 和 86.2%。\n\n在空间难度更高的任务上，Molmo 3 取得领先。它在 RoboTwin 2.0 Hard 上达到 28.7% 的成功率，该基准测试机器人操作任务，例如在不同条件下（包括光照变化和杂乱环境）在两条机械臂之间传递方块，而 Qwen3.5-4B 为 16.3%。在评估空间操作能力的 RoboSPA-Spatial 上，Molmo 3 达到 62.8%，而对比模型为 58.0%。\n\n在 RoboTwin 2.0 Easy 和 Hard 划分上的机器人操作成功率，每个模型均用作策略主干。\n\n重要的是，这些提升并未伴随通用视觉理解能力的广泛下降。Molmo 3 在图像和视频问答、跟踪和指向基准上的平均表现与 Molmo 2 几乎相同。我们观察到长视频任务上有小幅下降，可能是因为省略了长上下文微调，并移除了帧间的双向注意力以减少训练计算量。\n\n使用 Molmo 3 构建\n\nMolmo 3 将几何感知、视觉定位以及空间与具身推理融合在一个模型中，其权重、数据和代码均开放，研究人员可以检查、调整并在此基础上构建。\n\n除 4B 和 8B 模型权重外，我们还发布了训练数据和代码，包括支持 Molmo 3 指向和分割头的 vLLM 实现。11 个新数据集和 11 个评估基准为研究空间理解和衡量未来进展提供了额外资源。\n\n展望未来，我们有兴趣进一步改进 Molmo 3 的指向与分割架构，并探索后训练，以更好地将 Molmo 3 的 3D 与定位能力同推理相结合。",
+      "articleContent": {
+        "languages": {
+          "original": {
+            "blocks": [
+              {
+                "text": "Back to Articles",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+                "type": "heading"
+              },
+              {
+                "text": "Enterprise Article",
+                "type": "paragraph"
+              },
+              {
+                "text": "Published\nDecember 3, 2026",
+                "type": "paragraph"
+              },
+              {
+                "text": "Upvote",
+                "type": "paragraph"
+              },
+              {
+                "text": "7",
+                "type": "paragraph"
+              },
+              {
+                "alt": "",
+                "caption": "",
+                "height": 200,
+                "src": "robotics/media/72a307dfbb17575b72c66e354b499f717e0224aad19d2c3a2b36cdff302ddd20.webp",
+                "type": "image",
+                "width": 200
+              },
+              {
+                "text": "（原文配图未能获取：原文配图）",
+                "type": "paragraph"
+              },
+              {
+                "text": "（原文配图未能获取：原文配图）",
+                "type": "paragraph"
+              },
+              {
+                "alt": "",
+                "caption": "",
+                "height": 200,
+                "src": "robotics/media/74f59c1d10b9414afc6442d1b0766bc0d58daf42584720ed9dc1b3c4965fe777.webp",
+                "type": "image",
+                "width": 200
+              },
+              {
+                "text": "（原文配图未能获取：原文配图）",
+                "type": "paragraph"
+              },
+              {
+                "text": "（原文配图未能获取：原文配图）",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "+1"
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "text": "Kyle Wiggers",
+                "type": "paragraph"
+              },
+              {
+                "text": "Ai2Comms",
+                "type": "paragraph"
+              },
+              {
+                "text": "Follow",
+                "type": "paragraph"
+              },
+              {
+                "text": "allenai",
+                "type": "paragraph"
+              },
+              {
+                "text": "📄 Tech Report | 🤗 Models and data | 💻 Code | 🌐 Demo | ✨ Explainer",
+                "type": "paragraph"
+              },
+              {
+                "alt": "Molmo 3 featured artwork showing three wireframe 3D cubes connected by a pink dotted trajectory from a visible corner point to an occluded point, above the pink Ai2 star and Molmo 3 wordmark on a dark teal background.",
+                "caption": "",
+                "height": 1463,
+                "src": "robotics/media/609093355c4edd2fde1100c5ad72e6c33499b352029e0fb1bb9cf1e7fb34ce15.png",
+                "type": "image",
+                "width": 2048
+              },
+              {
+                "text": "We're introducing Molmo 3, a vision-language family of models with open weights, data, and code that brings together scene geometry understanding, 3D grounding, and spatial and embodied reasoning while retaining Molmo 2's general image and video understanding capabilities.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Molmo 3 is the last of four releases as part of our Beyond the Model package, a week of open research releases to enable greater transparency and accountability in AI.",
+                "type": "paragraph"
+              },
+              {
+                "text": "A vision-language model can accurately describe an image but still struggle to understand its 3D geometry—how far away an object is, for example, or whether a point is visible from another angle. These limitations can impact performance in applications like robotics, augmented reality, and 3D reconstruction, which depend on understanding not just what appears in an image but where it is in space.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Molmo 3 addresses these challenges by combining a broad range of spatial capabilities in a single model. It can estimate the distance to an object, identify the orientation of a surface, and locate the same point across different camera views, even recognizing when that point is concealed. It can also identify objects from natural-language descriptions using points, segmentation masks, or 3D bounding boxes. Given photos of a kettle, for instance, Molmo 3 can show you how to use it, including points to grab and directions to move it in.",
+                "type": "paragraph"
+              },
+              {
+                "text": "In our evaluations, Molmo 3 outperforms closed models including Gemini 4 Argon and GPT-6 Astra on point-to-depth and point-to-normal prediction, and leads the evaluated vision-language models on our 2D and 3D multi-view pointing benchmarks. It also leads the general-purpose open-weight models we evaluated, including Qwen3.8-27B and Qwen3-VL, on 2D pointing and, on average, spatial and embodied question answering. On segmentation, it leads the open-weight vision-language models we compared that support the task. As the backbone of a vision-language-action policy, Molmo 3 4B matches similarly sized Qwen models on standard robot manipulation benchmarks and performs better on more spatially challenging tasks.",
+                "type": "paragraph"
+              },
+              {
+                "text": "We're releasing Molmo 3 4B and 8B along with the data used to train them, and the training code—giving researchers the resources to study, customize, and build on these capabilities.",
+                "type": "paragraph"
+              },
+              {
+                "text": "To see how Molmo 3 understands depth, surface orientation, and 3D space, explore our interactive explainer.",
+                "type": "paragraph"
+              },
+              {
+                "text": "（原文配图未能获取：Molmo 3 interactive explainer: See a picture the way Molmo 3 does）",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "Bringing pointing and segmentation together",
+                "type": "heading"
+              },
+              {
+                "text": "Molmo 3 builds on the attention-based pointing architecture introduced in MolmoPoint, which uses special tokens to identify locations in an image rather than generating coordinates as text. This approach makes pointing more accurate and efficient. In our experiments, replacing the pointing head with text-generated coordinates reduced performance.",
+                "type": "paragraph"
+              },
+              {
+                "text": "We extended this architecture to support native segmentation, allowing Molmo 3 to identify and outline entire objects or regions in an image without relying on a separate segmentation model. A special mask token shares components with the pointing head, while a lightweight refinement step improves the accuracy of mask boundaries. Molmo 3 can also accept depth maps as input, providing additional information about the distances to objects and surfaces.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Molmo 3’s mask decoder. A special mask token supplies queries that are scored against image features at several scales. A refinement step uses weights predicted from image features to smooth the mask or sharpen its boundaries.",
+                "type": "paragraph"
+              },
+              {
+                "text": "To make grounding more reliable, Molmo 3 also estimates the likelihood that an object or location described in a query is present. Users can adjust the confidence threshold that determines whether the model returns a grounding result or indicates that no match was found.",
+                "type": "paragraph"
+              },
+              {
+                "text": "We trained Molmo 3 4B and 8B in two stages to develop these capabilities while preserving general visual understanding. The first stage focuses on foundational skills using images, while the second adds video and multi-image inputs. This second stage combines Molmo 2's supervised fine-tuning data, examples from the first stage, and new grounding, geometry, and embodied data, drawing on 22.32 million unique training examples.",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "From recognizing objects to locating them",
+                "type": "heading"
+              },
+              {
+                "text": "Training a model across this range of tasks requires reliable data from many sources. But existing spatial datasets cover different capabilities and formats, while images with 3D annotations often come from narrow domains such as indoor environments or driving scenes.",
+                "type": "paragraph"
+              },
+              {
+                "text": "To address these gaps, we built 11 new datasets using human annotation, synthetic generation, and data curation. Together, they cover everything from depth and surface orientation to spatial questions and instructions grounded in points and motions.",
+                "type": "paragraph"
+              },
+              {
+                "text": "For three datasets – DepthPoints, NormPoints, and MultiViewPoints – we developed a way to extract reliable examples from imperfect 3D sources. We systematically propose and verify examples at the individual point level using geometric evidence, including local depth measurements, calibrated multi-view observations, and agreement between independent estimators.",
+                "type": "paragraph"
+              },
+              {
+                "text": "We applied this approach across more than 30 source datasets spanning RGB-D, LiDAR, SLAM, stereo video, robotics, and simulation. This allows us to retain reliable annotations even when the original sources contain noisy or incomplete geometry. For example, accepted surface-normal estimates have a median angular error of just 0.79° relative to laser scans.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Local depth measurements, calibrated camera views, and agreement between independent estimators help verify labels from incomplete or noisy 3D sources.",
+                "type": "paragraph"
+              },
+              {
+                "text": "For DoPoints, our dataset that grounds step-by-step instructions in specific locations and directions of movement (e.g., showing where to grip a toilet brush and how to move it to clean a toilet bowl), we combined model-generated instructions with human annotations. Each part mentioned in a step gets a point marking its location in the image and a motion: holding, moving in a direction across the image, pressing inward, or pulling outward. A vision-language model proposes the instructional steps, while human annotators identify the corresponding points and motions. A model then reviews the annotations, and a person resolves unclear cases.",
+                "type": "paragraph"
+              },
+              {
+                "text": "The resulting dataset contains 24,000 object renders with 75,000 annotated points from 552 annotators, along with 23,000 task frames containing another 66,000 points. Our experiments show that human-annotated points and motions outperform those generated by a vision-language model, particularly when predicting directions of movement.",
+                "type": "paragraph"
+              },
+              {
+                "text": "DoPoints pairs step-by-step instructions with marked points and directions of movement. The figure shows the data pipeline and two annotated examples.",
+                "type": "paragraph"
+              },
+              {
+                "text": "We also created a spatial question-answering dataset, Molmo3-SR, from parsed 3D scenes. Properties such as distance and visibility are calculated directly from scene geometry, while a language model turns those facts into questions. This ensures the answers come from the underlying geometry rather than the language model itself. We combined these examples with additional curated data to cover a broader range of spatial capabilities.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Spatial question generation and data condensation. Measurements from 3D scenes, such as distance and visibility, provide the facts for questions. The examples cover perspective, state reasoning, planning, affordances, and trajectories.",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "Building data for spatial understanding",
+                "type": "heading"
+              },
+              {
+                "text": "Another challenge is helping Molmo 3 apply its 3D understanding to a wider variety of images and descriptions than those found in existing 3D datasets.",
+                "type": "paragraph"
+              },
+              {
+                "text": "To do this, we developed a 2D-to-3D data augmentation method that enables Molmo 3 to learn from 2D grounding examples even in the absence of 3D annotations. We add placeholder 3D values to these examples but exclude them from the training loss, allowing the model to learn object localization from diverse 2D data and corresponding 3D properties from examples with real geometric annotations.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Training examples for segmentation and 3D detection. Candidate masks are checked against labeled points. For examples with only 2D labels, placeholder 3D box values are excluded from the training loss.",
+                "type": "paragraph"
+              },
+              {
+                "text": "The approach makes a substantial difference. In a single-task fine-tuning experiment, removing the augmentation reduced referring-expression 3D detection performance from 67.7 to 48.0 F1. This suggests that combining 2D grounding and 3D supervision is important for locating objects described in natural language.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Molmo 3 also performs well on tasks that require locating an object and estimating its distance from the camera. On RefDepth-Eval, where a prediction is only considered accurate if the model points inside a described object's mask and estimates its depth within a factor of 1.25, Molmo 3 4B scores 79.9 F1, compared with 64.1 for Gemini 4 Argon (higher is better).",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "Evaluating 3D and spatial skills",
+                "type": "heading"
+              },
+              {
+                "text": "We evaluated Molmo 3 across a wide range of tasks, including 11 new benchmarks built from existing 3D evaluation images and human annotations. We tuned prompts and thinking settings for the competing models in our comparisons.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Molmo 3 8B compared with general-purpose and specialist models on 3D perception, visual grounding, and spatial reasoning tasks. Each axis is scaled to the best model shown; farther from the center is better, and unsupported or below-chance results are plotted at 0%.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Molmo 3 8B performs particularly well on tasks that require understanding a scene's geometry. On Depth-Eval, which tests depth estimates at specific points in images, it scores 83.0, compared with 62.0 for Gemini 4 Argon. The score measures how often depth estimates fall within a factor of 1.25 of the reference depth, averaged across 17 datasets.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Depth-Eval measures the share of point-depth estimates within a factor of 1.25 of the reference depth. Higher is better.",
+                "type": "paragraph"
+              },
+              {
+                "text": "On NYUv2, which evaluates surface orientation in indoor scenes, 67.8% of Molmo 3 8B's predictions fall within 11.25° of the reference orientation, compared with 55.9% for Gemini 4 Argon.",
+                "type": "paragraph"
+              },
+              {
+                "text": "On Normal-Eval, our broader benchmark for predicting surface orientation at specified points across multiple data sources, 74.7% of Molmo 3 8B's predictions on answerable points fall within 11.25° of the reference orientation (higher is better), ahead of the specialist estimator Metric3D v2 (72.4%), GPT-6 Astra (56.7%), Gemini 4 Argon (56.6%), and Qwen3.8-27B (23.4%). On the full benchmark – which also includes points with no defined surface, such as sky – Molmo 3 8B widens its lead to 75.4% versus 70.6% for Metric3D v2, because it refuses 88.2% of unanswerable points while dense specialist models cannot refuse.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Normal-Eval measures the share of surface-normal predictions within 11.25° of the reference orientation; it is distinct from NYUv2 above. Higher is better.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Molmo 3 also leads on Distance-Eval, which tests estimates of the 3D distance between two points in an image, a task that requires combining depth with camera geometry. 76.0% of Molmo 3 8B's estimates fall within a factor of 1.25 of the reference distance (77.3% for Molmo 3 4B), compared with 58.3% for Gemini 4 Argon and 55.2% for GPT-6 Astra (higher is better).",
+                "type": "paragraph"
+              },
+              {
+                "text": "Distance-Eval measures the share of 3D point-to-point distance estimates within a factor of 1.25 of the reference distance. Higher is better.",
+                "type": "paragraph"
+              },
+              {
+                "text": "For multi-view pointing, which tests whether models can identify corresponding points across camera views and recognize when they're not visible, Molmo 3 8B scores 83.0 on 2D MVP-Eval's measure of point location and visibility, averaged across data sources, ahead of GPT-6 Astra's 68.2 and Gemini 4 Argon's 63.7 (higher is better). On 3D MVP-Eval, which also requires each visible point’s distance from the camera to be within a factor of 1.25, Molmo 3 8B scores 66.6, compared with 12.3 for GPT-6 Astra, the best of the closed models. On CrossPoint, another cross-view point-matching benchmark, Molmo 3 8B scores 90.1% on the correspondence-pointing subtask versus Gemini 4 Argon's 92.2% (higher is better).",
+                "type": "paragraph"
+              },
+              {
+                "text": "2D MVP-Eval scores point location and visibility across camera views, averaged across data sources. Higher is better. A score of 0 is chance level.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Beyond 3D perception, Molmo 3 performs well on visual grounding tasks. On PixMoPoints-Eval2, which tests pointing in response to natural-language descriptions, Molmo 3 8B scores 86.8 F1, ahead of GPT-6 Astra's 83.4 and behind Gemini 4 Argon's 89.0.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Segmentation results on the same benchmark follow a similar pattern: Molmo 3 8B scores 68.7 mIoU (mean intersection over union), behind Gemini 4 Argon's 69.5 and well ahead of SAM 3 (53.5), which does not support complex text queries. Molmo 3 8B also leads all other open-weight vision-language models on SACo/Gold (84.0 mIoU), and a fine-tuned Molmo 3 4B achieves state-of-the-art results on gRefCOCO (75.2 gIoU vs. 71.9 for SegCompass).",
+                "type": "paragraph"
+              },
+              {
+                "text": "Specialist models retain advantages on some tasks. On SACo/Gold, SAM 3 scores 92.2 mIoU versus 84.0 for Molmo 3 8B, partly because it’s better at determining when not to return a mask.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Segmentation results on PixMoPoints-Eval2 and SACo/Gold, measured by mean intersection over union (mIoU). Higher is better.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Molmo 3's improvements extend to spatial reasoning and robotics. Across seven spatial reasoning benchmarks, Molmo 3 4B averages 64.5, compared with 55.1 for the much larger Qwen3.8-27B (higher is better).",
+                "type": "paragraph"
+              },
+              {
+                "text": "We also evaluated Molmo 3 4B as the backbone of a vision-language-action policy, changing only the backbone when comparing it with similarly sized Qwen models. On LIBERO and LIBERO-Plus, which test robot manipulation across simulated tasks and variations, Molmo 3 4B performs comparably to Qwen, achieving success rates of 98.2% and 86.2%, respectively.",
+                "type": "paragraph"
+              },
+              {
+                "text": "On more spatially challenging tasks, Molmo 3 pulls ahead. It achieves a 28.7% success rate on RoboTwin 2.0 Hard, which tests robotic manipulation tasks such as passing a block between two robot arms under varying conditions, including changes in lighting and clutter, compared with 16.3% for Qwen3.5-4B. On RoboSPA-Spatial, which evaluates spatial manipulation capabilities, Molmo 3 reaches 62.8%, compared with 58.0%.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Robot manipulation success rates on the RoboTwin 2.0 Easy and Hard splits, with each model used as the policy backbone.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Importantly, these gains come without a broad decline in general visual understanding. Molmo 3 maintains nearly the same average performance as Molmo 2 across image and video question answering, tracking, and pointing benchmarks. We observe a small drop on long-video tasks, likely due to omitting long-context fine-tuning and removing bi-directional attention between frames to reduce training compute.",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "Building with Molmo 3",
+                "type": "heading"
+              },
+              {
+                "text": "Molmo 3 brings geometric perception, visual grounding, and spatial and embodied reasoning together in a model with open weights, data, and code that researchers can inspect, adapt, and build on.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Alongside the 4B and 8B model weights, we're releasing training data and code, including a vLLM implementation that supports Molmo 3's pointing and segmentation heads. The 11 new datasets and 11 evaluation benchmarks provide additional resources for studying spatial understanding and measuring future progress.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Looking ahead, we're interested in further improving Molmo 3’s pointing and segmentation architecture and exploring post-training to better integrate Molmo 3's 3D and grounding abilities with reasoning.",
+                "type": "paragraph"
+              }
+            ],
+            "label": "English"
+          },
+          "zh": {
+            "blocks": [
+              {
+                "text": "返回文章",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "Molmo 3：将3D理解与定位能力引入开放视觉语言模型",
+                "type": "heading"
+              },
+              {
+                "text": "企业文章",
+                "type": "paragraph"
+              },
+              {
+                "text": "发布于\n2026年12月3日",
+                "type": "paragraph"
+              },
+              {
+                "text": "点赞",
+                "type": "paragraph"
+              },
+              {
+                "text": "7",
+                "type": "paragraph"
+              },
+              {
+                "alt": "",
+                "caption": "",
+                "height": 200,
+                "src": "robotics/media/72a307dfbb17575b72c66e354b499f717e0224aad19d2c3a2b36cdff302ddd20.webp",
+                "type": "image",
+                "width": 200
+              },
+              {
+                "text": "（原文配图未能获取：原文配图）",
+                "type": "paragraph"
+              },
+              {
+                "text": "（原文配图未能获取：原文配图）",
+                "type": "paragraph"
+              },
+              {
+                "alt": "",
+                "caption": "",
+                "height": 200,
+                "src": "robotics/media/74f59c1d10b9414afc6442d1b0766bc0d58daf42584720ed9dc1b3c4965fe777.webp",
+                "type": "image",
+                "width": 200
+              },
+              {
+                "text": "（原文配图未能获取：原文配图）",
+                "type": "paragraph"
+              },
+              {
+                "text": "（原文配图未能获取：原文配图）",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "+1"
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "text": "Kyle Wiggers",
+                "type": "paragraph"
+              },
+              {
+                "text": "Ai2Comms",
+                "type": "paragraph"
+              },
+              {
+                "text": "关注",
+                "type": "paragraph"
+              },
+              {
+                "text": "allenai",
+                "type": "paragraph"
+              },
+              {
+                "text": "📄 技术报告 | 🤗 模型与数据 | 💻 代码 | 🌐 演示 | ✨ 解读",
+                "type": "paragraph"
+              },
+              {
+                "alt": "Molmo 3 featured artwork showing three wireframe 3D cubes connected by a pink dotted trajectory from a visible corner point to an occluded point, above the pink Ai2 star and Molmo 3 wordmark on a dark teal background.",
+                "caption": "",
+                "height": 1463,
+                "src": "robotics/media/609093355c4edd2fde1100c5ad72e6c33499b352029e0fb1bb9cf1e7fb34ce15.png",
+                "type": "image",
+                "width": 2048
+              },
+              {
+                "text": "我们推出 Molmo 3，这是一个开放权重、数据和代码的视觉语言模型系列，融合了场景几何理解、3D定位以及空间与具身推理能力，同时保留了 Molmo 2 的通用图像和视频理解能力。",
+                "type": "paragraph"
+              },
+              {
+                "text": "Molmo 3 是我们“Beyond the Model”系列四项发布中的最后一项。该系列为期一周，旨在通过开放研究发布提升 AI 的透明度和可问责性。",
+                "type": "paragraph"
+              },
+              {
+                "text": "视觉语言模型可以准确描述一张图像，却仍难以理解其3D几何结构——例如物体有多远，或者某个点从另一个角度是否可见。这些局限会影响机器人、增强现实和3D重建等应用的表现，因为这些应用不仅需要理解图像中出现了什么，还需要理解它在空间中的位置。",
+                "type": "paragraph"
+              },
+              {
+                "text": "Molmo 3 通过在单一模型中整合广泛的空间能力来应对这些挑战。它可以估计到物体的距离、识别表面的朝向，并在不同相机视角下定位同一个点，甚至能识别该点何时被遮挡。它还可以根据自然语言描述，使用点、分割掩码或3D边界框来识别物体。例如，给定一张水壶的照片，Molmo 3 可以展示如何使用它，包括抓取点和移动方向。",
+                "type": "paragraph"
+              },
+              {
+                "text": "在我们的评测中，Molmo 3 在点到深度和点到法向预测上优于包括 Gemini 4 Argon 和 GPT-6 Astra 在内的闭源模型，并在我们的2D和3D多视角指向基准上领先于所评测的视觉语言模型。在2D指向以及平均而言的空间与具身问答上，它也领先于我们所评测的通用开放权重模型，包括 Qwen3.8-27B 和 Qwen3-VL。在分割任务上，它领先于我们所比较的、支持该任务的开放权重视觉语言模型。作为视觉语言动作策略的骨干，Molmo 3 4B 在标准机器人操作基准上与同等规模的 Qwen 模型相当，并在空间难度更高的任务上表现更好。",
+                "type": "paragraph"
+              },
+              {
+                "text": "我们发布 Molmo 3 4B 和 8B，以及用于训练它们的数据和训练代码——为研究人员提供研究、定制和基于这些能力进行构建的资源。",
+                "type": "paragraph"
+              },
+              {
+                "text": "想了解 Molmo 3 如何理解深度、表面朝向和3D空间，请探索我们的交互式解读。",
+                "type": "paragraph"
+              },
+              {
+                "text": "（原文配图未能获取：Molmo 3 交互式解读：以 Molmo 3 的方式看一张图片）",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "将指向与分割相结合",
+                "type": "heading"
+              },
+              {
+                "text": "Molmo 3 基于 MolmoPoint 中引入的基于注意力的指向架构，该架构使用特殊 token 来识别图像中的位置，而不是将坐标作为文本生成。这种方法使指向更准确、更高效。在我们的实验中，用文本生成的坐标替换指向头会降低性能。",
+                "type": "paragraph"
+              },
+              {
+                "text": "我们扩展了该架构以支持原生分割，使 Molmo 3 无需依赖单独的分割模型即可识别并勾勒图像中的整个物体或区域。一个特殊的掩码 token 与指向头共享组件，同时一个轻量级细化步骤提高了掩码边界的准确性。Molmo 3 还可以接受深度图作为输入，提供关于到物体和表面距离的额外信息。",
+                "type": "paragraph"
+              },
+              {
+                "text": "Molmo 3 的掩码解码器。一个特殊的掩码 token 提供查询，这些查询在多个尺度上与图像特征进行评分。一个细化步骤使用从图像特征预测的权重来平滑掩码或锐化其边界。",
+                "type": "paragraph"
+              },
+              {
+                "text": "为了让定位更可靠，Molmo 3 还会估计查询中描述的对象或位置存在的可能性。用户可以调整置信度阈值，该阈值决定模型是返回定位结果，还是表示未找到匹配项。",
+                "type": "paragraph"
+              },
+              {
+                "text": "我们分两个阶段训练 Molmo 3 4B 和 8B，以在保留通用视觉理解能力的同时培养这些能力。第一阶段侧重于使用图像的基础技能，第二阶段则加入视频和多图像输入。第二阶段结合了 Molmo 2 的监督微调数据、第一阶段的示例，以及新的定位、几何和具身数据，共使用了 2232 万个独特的训练示例。",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "从识别物体到定位物体",
+                "type": "heading"
+              },
+              {
+                "text": "在这一系列任务上训练模型需要来自许多来源的可靠数据。但现有的空间数据集覆盖的能力和格式各不相同，而带有 3D 标注的图像往往来自室内环境或驾驶场景等狭窄领域。",
+                "type": "paragraph"
+              },
+              {
+                "text": "为弥补这些缺口，我们利用人工标注、合成生成和数据整理构建了 11 个新数据集。它们共同覆盖了从深度和表面朝向到基于点和运动的空间问题与指令的各个方面。",
+                "type": "paragraph"
+              },
+              {
+                "text": "对于三个数据集——DepthPoints、NormPoints 和 MultiViewPoints——我们开发了一种从并不完美的 3D 来源中提取可靠示例的方法。我们利用几何证据在单个点级别系统地提出并验证示例，这些证据包括局部深度测量、经过校准的多视图观测，以及独立估计器之间的一致性。",
+                "type": "paragraph"
+              },
+              {
+                "text": "我们将这一方法应用于 30 多个来源数据集，涵盖 RGB-D、LiDAR、SLAM、立体视频、机器人和仿真。这使我们即使在原始来源包含噪声或不完整几何信息时，也能保留可靠的标注。例如，被接受的表面法线估计相对于激光扫描的中位角误差仅为 0.79°。",
+                "type": "paragraph"
+              },
+              {
+                "text": "局部深度测量、经过校准的相机视图以及独立估计器之间的一致性，有助于验证来自不完整或含噪 3D 来源的标签。",
+                "type": "paragraph"
+              },
+              {
+                "text": "对于 DoPoints——我们将分步指令定位到具体位置和运动方向的数据集（例如，显示在哪里握住马桶刷以及如何移动它来清洁马桶碗）——我们将模型生成的指令与人工标注相结合。步骤中提到的每个部件都会获得一个标记其在图像中位置的点，以及一个运动：握住、沿图像中某个方向移动、向内按压或向外拉出。视觉语言模型提出指令步骤，而人工标注员识别相应的点和运动。随后由模型审查标注，并由人工解决不明确的情况。",
+                "type": "paragraph"
+              },
+              {
+                "text": "由此得到的数据集包含来自 552 名标注员的 24,000 个物体渲染图和 75,000 个标注点，以及包含另外 66,000 个点的 23,000 个任务帧。我们的实验表明，人工标注的点和运动优于视觉语言模型生成的点与运动，尤其是在预测运动方向时。",
+                "type": "paragraph"
+              },
+              {
+                "text": "DoPoints 将分步指令与标记的点和运动方向配对。图中展示了数据流水线和两个标注示例。",
+                "type": "paragraph"
+              },
+              {
+                "text": "我们还从解析后的 3D 场景创建了一个空间问答数据集 Molmo3-SR。距离和可见性等属性直接根据场景几何计算，而语言模型将这些事实转化为问题。这确保答案来自底层几何，而不是语言模型本身。我们将这些示例与其他整理过的数据相结合，以覆盖更广泛的空间能力。",
+                "type": "paragraph"
+              },
+              {
+                "text": "空间问题生成与数据浓缩。来自 3D 场景的测量值（如距离和可见性）为问题提供事实依据。示例涵盖透视、状态推理、规划、可供性和轨迹。",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "构建用于空间理解的数据",
+                "type": "heading"
+              },
+              {
+                "text": "另一个挑战是帮助 Molmo 3 将其 3D 理解应用于比现有 3D 数据集中更广泛的图像和描述。",
+                "type": "paragraph"
+              },
+              {
+                "text": "为此，我们开发了一种 2D 到 3D 的数据增强方法，使 Molmo 3 即使在没有 3D 标注的情况下也能从 2D 定位示例中学习。我们在这些示例中添加占位 3D 值，但将其排除在训练损失之外，使模型能够从多样化的 2D 数据中学习物体定位，并从具有真实几何标注的示例中学习相应的 3D 属性。",
+                "type": "paragraph"
+              },
+              {
+                "text": "用于分割和 3D 检测的训练示例。候选掩码与标注点进行核对。对于仅有 2D 标签的示例，占位 3D 框值被排除在训练损失之外。",
+                "type": "paragraph"
+              },
+              {
+                "text": "该方法带来了显著差异。在单任务微调实验中，移除数据增强使指代表达 3D 检测性能从 67.7 F1 降至 48.0 F1。这表明结合 2D 定位和 3D 监督对于定位自然语言描述的物体非常重要。",
+                "type": "paragraph"
+              },
+              {
+                "text": "Molmo 3 在需要定位物体并估计其与相机距离的任务上也表现出色。在 RefDepth-Eval 上，只有当模型指向所描述物体的掩码内部且深度估计在参考值的 1.25 倍以内时，预测才被视为准确，Molmo 3 4B 得分为 79.9 F1，而 Gemini 4 Argon 为 64.1（越高越好）。",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "评估 3D 与空间技能",
+                "type": "heading"
+              },
+              {
+                "text": "我们在广泛的任务上评估了 Molmo 3，包括基于现有 3D 评估图像和人工标注构建的 11 个新基准。我们为对比中的竞争模型调整了提示词和思考设置。",
+                "type": "paragraph"
+              },
+              {
+                "text": "Molmo 3 8B 在 3D 感知、视觉定位和空间推理任务上与通用模型和专用模型的对比。每个轴按所示最佳模型缩放；距中心越远越好，不支持或低于随机水平的结果绘制在 0% 处。",
+                "type": "paragraph"
+              },
+              {
+                "text": "Molmo 3 8B 在需要理解场景几何的任务上表现尤为出色。在 Depth-Eval 上，该基准测试图像中特定点的深度估计，它得分为 83.0，而 Gemini 4 Argon 为 62.0。该分数衡量深度估计落在参考深度 1.25 倍以内的频率，在 17 个数据集上取平均。",
+                "type": "paragraph"
+              },
+              {
+                "text": "Depth-Eval 衡量点深度估计落在参考深度 1.25 倍以内的比例。越高越好。",
+                "type": "paragraph"
+              },
+              {
+                "text": "在评估室内场景表面朝向的 NYUv2 上，Molmo 3 8B 有 67.8% 的预测落在参考朝向 11.25° 以内，而 Gemini 4 Argon 为 55.9%。",
+                "type": "paragraph"
+              },
+              {
+                "text": "在 Normal-Eval 上，这是我们更广泛的基准，用于预测多个数据源中指定点的表面朝向，Molmo 3 8B 在可回答点上的预测有 74.7% 落在参考朝向 11.25° 以内（越高越好），领先于专用估计器 Metric3D v2（72.4%）、GPT-6 Astra（56.7%）、Gemini 4 Argon（56.6%）和 Qwen3.8-27B（23.4%）。在完整基准上——该基准还包括没有定义表面的点，例如天空——Molmo 3 8B 将领先优势扩大至 75.4%，而 Metric3D v2 为 70.6%，因为它拒绝了 88.2% 的不可回答点，而稠密专用模型无法拒绝。",
+                "type": "paragraph"
+              },
+              {
+                "text": "Normal-Eval 衡量表面法线预测落在参考朝向 11.25° 以内的比例；它与上文的 NYUv2 不同。越高越好。",
+                "type": "paragraph"
+              },
+              {
+                "text": "Molmo 3 在 Distance-Eval 上也领先，该基准测试图像中两点之间 3D 距离的估计，这项任务需要将深度与相机几何相结合。Molmo 3 8B 有 76.0% 的估计落在参考距离 1.25 倍以内（Molmo 3 4B 为 77.3%），而 Gemini 4 Argon 为 58.3%，GPT-6 Astra 为 55.2%（越高越好）。",
+                "type": "paragraph"
+              },
+              {
+                "text": "Distance-Eval 衡量 3D 点对点距离估计落在参考距离 1.25 倍以内的比例。越高越好。",
+                "type": "paragraph"
+              },
+              {
+                "text": "在多视角指向任务中，该任务测试模型能否在相机视角之间识别对应点，并识别出这些点何时不可见。Molmo 3 8B 在 2D MVP-Eval 的点位置与可见性指标上得分为 83.0（跨数据源平均），领先于 GPT-6 Astra 的 68.2 和 Gemini 4 Argon 的 63.7（越高越好）。在 3D MVP-Eval 上，该评测还要求每个可见点到相机的距离误差在 1.25 倍以内，Molmo 3 8B 得分为 66.6，而闭源模型中表现最好的 GPT-6 Astra 为 12.3。在另一个跨视角点匹配基准 CrossPoint 上，Molmo 3 8B 在对应点指向子任务上得分为 90.1%，而 Gemini 4 Argon 为 92.2%（越高越好）。",
+                "type": "paragraph"
+              },
+              {
+                "text": "2D MVP-Eval 衡量跨相机视角的点位置与可见性，跨数据源平均。越高越好。得分为 0 表示随机水平。",
+                "type": "paragraph"
+              },
+              {
+                "text": "除 3D 感知外，Molmo 3 在视觉定位任务上表现良好。在 PixMoPoints-Eval2 上，该评测测试根据自然语言描述进行指向的能力，Molmo 3 8B 得分为 86.8 F1，领先于 GPT-6 Astra 的 83.4，落后于 Gemini 4 Argon 的 89.0。",
+                "type": "paragraph"
+              },
+              {
+                "text": "在同一基准上的分割结果呈现类似模式：Molmo 3 8B 得分为 68.7 mIoU（平均交并比），落后于 Gemini 4 Argon 的 69.5，但明显领先于 SAM 3（53.5），后者不支持复杂文本查询。Molmo 3 8B 在 SACo/Gold 上（84.0 mIoU）也领先于所有其他开放权重视觉语言模型，而经过微调的 Molmo 3 4B 在 gRefCOCO 上取得 state-of-the-art 结果（75.2 gIoU，SegCompass 为 71.9）。",
+                "type": "paragraph"
+              },
+              {
+                "text": "专用模型在某些任务上仍保持优势。在 SACo/Gold 上，SAM 3 得分为 92.2 mIoU，而 Molmo 3 8B 为 84.0，部分原因是 SAM 3 更擅长判断何时不应返回掩码。",
+                "type": "paragraph"
+              },
+              {
+                "text": "在 PixMoPoints-Eval2 和 SACo/Gold 上的分割结果，以平均交并比（mIoU）衡量。越高越好。",
+                "type": "paragraph"
+              },
+              {
+                "text": "Molmo 3 的改进还延伸到空间推理和机器人领域。在七个空间推理基准上，Molmo 3 4B 平均得分为 64.5，而规模大得多的 Qwen3.8-27B 为 55.1（越高越好）。",
+                "type": "paragraph"
+              },
+              {
+                "text": "我们还将 Molmo 3 4B 作为视觉语言动作策略的主干进行了评估，在与规模相近的 Qwen 模型比较时仅更换主干。在 LIBERO 和 LIBERO-Plus 上，这两个基准测试跨模拟任务和变体的机器人操作，Molmo 3 4B 的表现与 Qwen 相当，成功率分别为 98.2% 和 86.2%。",
+                "type": "paragraph"
+              },
+              {
+                "text": "在空间难度更高的任务上，Molmo 3 取得领先。它在 RoboTwin 2.0 Hard 上达到 28.7% 的成功率，该基准测试机器人操作任务，例如在不同条件下（包括光照变化和杂乱环境）在两条机械臂之间传递方块，而 Qwen3.5-4B 为 16.3%。在评估空间操作能力的 RoboSPA-Spatial 上，Molmo 3 达到 62.8%，而对比模型为 58.0%。",
+                "type": "paragraph"
+              },
+              {
+                "text": "在 RoboTwin 2.0 Easy 和 Hard 划分上的机器人操作成功率，每个模型均用作策略主干。",
+                "type": "paragraph"
+              },
+              {
+                "text": "重要的是，这些提升并未伴随通用视觉理解能力的广泛下降。Molmo 3 在图像和视频问答、跟踪和指向基准上的平均表现与 Molmo 2 几乎相同。我们观察到长视频任务上有小幅下降，可能是因为省略了长上下文微调，并移除了帧间的双向注意力以减少训练计算量。",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "使用 Molmo 3 构建",
+                "type": "heading"
+              },
+              {
+                "text": "Molmo 3 将几何感知、视觉定位以及空间与具身推理融合在一个模型中，其权重、数据和代码均开放，研究人员可以检查、调整并在此基础上构建。",
+                "type": "paragraph"
+              },
+              {
+                "text": "除 4B 和 8B 模型权重外，我们还发布了训练数据和代码，包括支持 Molmo 3 指向和分割头的 vLLM 实现。11 个新数据集和 11 个评估基准为研究空间理解和衡量未来进展提供了额外资源。",
+                "type": "paragraph"
+              },
+              {
+                "text": "展望未来，我们有兴趣进一步改进 Molmo 3 的指向与分割架构，并探索后训练，以更好地将 Molmo 3 的 3D 与定位能力同推理相结合。",
+                "type": "paragraph"
+              }
+            ],
+            "label": "中文"
+          }
+        },
+        "schemaVersion": 1,
+        "sourceLanguage": "en",
+        "translationStatus": "complete",
+        "updatedAt": "2026-12-03T23:02:27.121193+00:00"
+      },
+      "axes": {
+        "ACT": 4,
+        "EVI": 5,
+        "IMP": 6,
+        "NOV": 7,
+        "REL": 7
+      },
+      "disclosureRole": "primary",
+      "eventType": "research",
+      "evidence": [
+        {
+          "quote": "As the backbone of a vision-language-action policy, Molmo 3 4B matches similarly",
+          "sourceURL": "https://huggingface.co/blog/allenai/molmo3"
+        }
+      ],
+      "factKey": null,
+      "fetchedAt": "2026-12-03T22:06:44.414779+00:00",
+      "id": "robot-c86dc9c84cf7f4909bc18a79",
+      "publishedAt": "2026-12-03T15:55:32+00:00",
+      "reason": "属具身模型/VLA研究，有明确机器人操作基准与量化指标，故PASS；但全部为仿真评测、无实机部署或客户，商业落地未验证，可行动性有限。；存在待复核项",
+      "relatedSources": [],
+      "relevance": "PASS",
+      "score": 61,
+      "selected": false,
+      "sourceCredibility": "A",
+      "sourceId": "robot-huggingface",
+      "sourceMode": "SIGNAL",
+      "sourceName": "Hugging Face 机器人研究博客",
+      "sourceTier": "T1",
+      "sourceType": "research",
+      "sourceURL": "https://huggingface.co/blog/allenai/molmo3",
+      "status": "review",
+      "summary": "Ai2发布开放权重、数据与代码的视觉语言模型Molmo 3，公司称其整合场景几何理解、3D定位与空间/具身推理；作为VLA策略骨干在LIBERO等仿真基准取得成功率，但均为仿真评测，尚无真实机器人部署或客户验证。",
+      "tags": [
+        "具身模型与数据"
+      ],
+      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "verification": {
+        "contentHash": "22c8719430f412c5bf85878e0878a729bc21b32d0a36147672a0180ea795cb28",
+        "publisherDateVerified": true
+      }
+    },
+    {
+      "articleBody": "As robots take on more varied tasks in complex environments, reasoning models become increasingly important for guiding their mobility using task intent and scene context.\n\nThis post introduces an extension of NVIDIA Alpamayo beyond passenger vehicles to additional embodiments and new navigation domains. These embodiments include humanoids, industrial vehicles, autonomous mobile robots (AMRs), and quadrupeds.\n\nNavigation is the first step toward a larger goal: a generalized reasoning-based autonomy stack for every robot. The initial release comprises two key components:\n\nNVIDIA Alpamayo 2 Edge for robotics is a 2-billion-parameter reasoning vision-language-action (VLA) model for embodied reasoning and navigation across indoor and outdoor environments. This new variant builds on the architecture of the original Alpamayo 2 Edge driving model and is trained on real-world and synthetic navigation data to extend its capabilities beyond passenger vehicles. The model predicts waypoints (represented by x, y, yaw) from camera observations and natural-language instructions for execution by a compatible motion controller.\n\nApplying these models to new embodiments requires accounting for differences in camera viewpoints, motion constraints, tasks, and operating environments. To support this adaptation, NVIDIA is releasing a supervised fine-tuning (SFT) recipe for the new Alpamayo 2 Edge for robotics and a mixture-of-experts (MoE) training recipe for Alpamayo 2 Edge. The robotics SFT recipe adapts waypoint prediction using task demonstrations, while the MoE recipe combines specialized driving experts through learned routers to balance performance across driving domains.\n\nIn this post, you’ll learn how to apply these models and recipes for humanoid navigation and off-road driving:\n\nNon-vehicle navigation:\n\nRun the Alpamayo 2 Edge for robotics checkpoint and establish a humanoid navigation baseline.\n\nFine-tune waypoint prediction using humanoid navigation demonstrations.\n\nCompare goal completion before and after fine-tuning in closed-loop simulation to determine whether adaptation improves navigation.\n\nOff-road driving:\n\nExplore the Alpamayo 2 Edge driving checkpoint for off-road vehicle navigation in NVIDIA Isaac Sim, with and without post-training.\n\nExplore how a learned MoE router integrates an off-road expert fine-tuned on TartanDrive, and compare trajectory prediction results.\n\nCollectively, the workflows presented in this article provide general recipes for leveraging the Alpamayo Open Platform across new embodiments and domains.\n\nAlpamayo 2 Edge for robotics builds on the vision-language backbone and action-expert architecture of Alpamayo 2 Edge. Training on synthetic and real-world navigation data extends its capabilities to embodied reasoning and navigation across indoor and outdoor environments, including homes, offices, parks and streets.\n\nThe model interprets scene layouts and spatial relationships to follow navigation instructions. Embodiment-specific fine-tuning adapts waypoint prediction to the robot’s camera configuration, dynamics and navigation tasks.\n\nThe robotics variant of the Alpamayo 2 Edge model supports up to four cameras covering front, rear, left, and right views. The camera configuration and observation history can be adapted to the target embodiment’s sensor setup and navigation requirements. By doing so, along with the optimization techniques already provided with Alpamayo 2 Edge, the model supports real-time inference on NVIDIA Jetson Thor.\n\nFigure 1. The Alpamayo 2 Edge for robotics architecture, combining a Cosmos 3 Edge backbone with an action expert that predicts robotic trajectories\n\nThe benchmarks in Figures 2 and 3 compare the robotics variant with other navigation models on room-to-room, room-across-room, and object-goal navigation tasks. Success rate reports the percentage of navigation episodes completed successfully.\n\nFigure 2. The Alpamayo 2 Edge for robotics leads in room-to-room and room-across-room navigation benchmarks\n\nFigure 3 compares performance on navigation to seen and unseen object categories. Despite being the smallest model among those compared, the 2-billion-parameter Alpamayo 2 Edge for robotics achieves the top success rate across all four evaluations.\n\nFigure 3. The Alpamayo 2 Edge for robotics leads in object goal navigation benchmarks\n\nFor humanoid navigation, the model takes a history of head-mounted camera frames and a natural-language instruction. Its reasoning capabilities support interpreting the observed scene in relation to the requested goal and predicting a suitable navigation path. The model outputs eight future waypoints. A separate whole-body controller translates these waypoints into coordinated humanoid movement. As the robot moves, updated camera observations inform subsequent predictions, closing the loop between navigation and execution.\n\nFollow the steps below to fine-tune the robotics checkpoint on humanoid navigation demonstrations and evaluate goal completion in closed-loop simulation.\n\nStep 1: Select task and robotics checkpoint\n\nDefine the humanoid navigation task\n\nThis tutorial leverages humanoid demonstrations to adapt the Alpamayo 2 Edge for robotics checkpoint for indoor navigation on a humanoid robot. Success means reaching the goal specified by the navigation instruction.\n\nSet up the environment and download the checkpoint as described in the repository README. The steps below assume EDGE_ROBOTICS_MODEL points to the downloaded model directory.\n\nInspect the checkpoint configuration\n\nimport os\n\nfrom alpamayo2_edge_robotics.config import Alpamayo2EdgeRoboticsConfig\n\nconfig = Alpamayo2EdgeRoboticsConfig.from_pretrained(os.environ[\"EDGE_ROBOTICS_MODEL\"])\nprint(\"model type: \", config.model_type)\nprint(\"embodiments: \", config.embodiment_names)\nprint(\"waypoints: \", config.action_horizon, \"per prediction, each [forward_m, left_m, yaw_rad]\")\n\nThe model predicts eight future waypoints, each containing an x-position, y-position, and yaw angle, resulting in an output shape of 8 × 3. The prediction horizon is determined by the temporal spacing between waypoints. The x and y positions are expressed in the robot’s body frame in meters, and yaw is measured in radians.\n\nStep 2: Establish robotics checkpoint’s baseline\n\nBefore post-training, evaluate the robotics checkpoint on VLN-CE (Vision-and-Language Navigation in Continuous Environments), a benchmark for following natural-language instructions to reach a goal in simulated indoor environments. Unlike navigation on a predefined graph, VLN-CE requires the agent to move through continuous space.\n\nThis evaluation uses the SONIC whole-body controller to execute the model’s predicted waypoints, with MuJoCo simulating the humanoid’s physics. Evaluation runs in a closed loop: as the humanoid moves, the model receives updated head-camera observations and predicts the next sequence of waypoints.\n\nSet up the evaluation as described in the evaluation README: the simulator environment, the VLN-CE data, and the SONIC controller.\n\nRun the evaluation script to establish baseline performance from the root of the inference repository:\n\nbash data/g1/setup.sh\nbash evaluation/VLN-CE/scripts/eval_g1.sh \"$EDGE_ROBOTICS_MODEL\"\n\nStep 3: Prepare demonstrations for humanoid navigation\n\nPrepare data\n\nThe sample data ships with the repository in data/g1/dataset: 1,992 episodes of a Unitree G1 walking routes in Matterport3D scenes, as a LeRobot dataset. Each episode has a natural-language instruction and, for every step, the pose of the robot and of its head camera and eight future waypoints, in the output format defined in Step 1. The dataset holds no images. Render the head-camera frames from your own copy of the Matterport3D scenes:\n\nexport DATASET_DIR=/path/to/rendered_dataset\n\"$HABITAT_PYTHON\" -m a2e_robotics_rendering render-lerobot \\\n--dataset data/g1/dataset --scenes \"$VLNCE_DATA_ROOT/scene_datasets\" --out \"$DATASET_DIR\" \\\n--gpus 0,1,2,3,4,5,6,7\n\nThe command writes the dataset again, now with the frame of every step. It takes about six minutes on eight GPUs and about 15 GB of disk space.\n\nInspect a training episode\n\nUse the visualization script to sample a training episode and export an MP4 showing the head-camera frames, navigation instruction, and a third-person view of the robot walking the route. Review the video to understand how the visual observations and instruction relate to the demonstrated motion.\n\n\"$HABITAT_PYTHON\" data/g1/episode_video.py --episode-index 501 --out sample.mp4\n\nVideo 1. A humanoid navigation training episode\n\nStep 4: Post-train on humanoid navigation demonstrations\n\nThe humanoid navigation recipe builds on the Alpamayo 2 Edge SFT infrastructure. It initializes the model from the robotics checkpoint and fine-tunes it on the provided humanoid demonstrations, using natural-language navigation instructions and head-camera history as inputs and demonstrated future waypoints as supervision.\n\nPost-training runs from the Alpamayo 2 Edge for robotics SFT recipe. Set up its environment as its README describes, then follow three steps there: prepare the rendered dataset for training, train, and export the result as a checkpoint the inference package loads. The training itself is one command:\n\n# After the recipe README's Installation section, before its prepare command:\nexport MODEL_DIR=\"$EDGE_ROBOTICS_MODEL\" # the checkpoint of Step 1\nexport DATASET_DIR=/path/to/rendered_dataset # the dataset rendered in Step 3\n\n# After the prepare step, train:\ntorchrun --standalone --nproc_per_node 8 -m alpamayo2edge_robotics_sft.train \\\n--config-name sft_indoor \\\nmodel.pretrained_model_name_or_path=\"$EDGE_ROBOTICS_MODEL\" \\\ndata.prepared_dir=\"$PREPARED_DIR\" \\\npaths.output_dir=\"$OUTPUT_DIR/run\"\n\nThe script loads the humanoid navigation training configuration and starts the SFT run. Monitor the training loss and use the fine-tuned humanoid checkpoint for closed-loop evaluation in Step 5. Refer to the recipe documentation for environment setup, hardware requirements, and options for customizing the training configuration.\n\nStep 5: Evaluate fine-tuned humanoid checkpoint’s performance\n\nCompare task performance\n\nRun the same closed-loop VLN-CE evaluation with the fine-tuned humanoid checkpoint, keeping the evaluation episodes, initial conditions, SONIC controller, and MuJoCo physics settings unchanged from Step 2. From the root of the inference repository, with the variables of Steps 1 to 4 still set:\n\nbash evaluation/VLN-CE/scripts/eval_g1.sh \"$EXPORT_DIR\" --out outputs/g1-eval-finetuned\n\nCompare task success rates to assess whether the humanoid reaches the goal safely more often after post-training.\n\nReview matched rollouts\n\nCompare rollout videos from the robotics and fine-tuned humanoid checkpoints using the same scene, starting position, and navigation instruction. To identify behaviors that still need improvement, review how the humanoid follows the instructed route, responds to turns, and approaches the goal.\n\nVideo 2. Humanoid navigation performance before and after fine-tuning\n\nStep 6: Prepare fine-tuned humanoid checkpoint for deployment on NVIDIA Jetson Thor\n\nThe fine-tuned humanoid checkpoint builds on Alpamayo 2 Edge and can use its acceleration workflow as a starting point for deployment. Refer to the Alpamayo 2 Edge acceleration recipe for model export, quantization, and optimized inference, adapting the configuration to your checkpoint and target platform.\n\nVideo 3. A humanoid robot follows navigation instructions indoors using Alpamayo 2 Edge for robotics\n\nOff-road driving tasks with Alpamayo 2 Edge\n\nAlpamayo 2 Edge can be adapted for off-road vehicle navigation, from approach-and-stop maneuvers to navigating slopes and varied terrain. This section demonstrates two simulated examples using the Alpamayo 2 Edge checkpoint: zero-shot evaluation in a quarry and post-training for a mining site. These environments were created in NVIDIA Isaac Sim and populated with vehicles commonly used in these settings, with vehicle dynamics simulated using NVIDIA Newton. The section also shows how the MoE training recipe incorporates an off-road expert fine-tuned on TartanDrive through learned routing.\n\nConstruction: Evaluate approach-and-stop behavior in a quarry\n\nGround-truth trajectories were generated for an approach-and-stop task and used to evaluate Alpamayo 2 Edge without task-specific post-training. The model was evaluated in closed-loop simulation, where predicted trajectories guided the vehicle’s motion and shaped subsequent observations.\n\nDespite not being trained on off-road datasets, Alpamayo 2 Edge demonstrated zero-shot navigation capabilities in a simulated construction task across variations in lighting, approach angle, starting distance, and direction. Video 4 illustrates the approach-and-stop task. Across low-angle sun, bright sun, and overcast conditions, the mean minimum average displacement error (minADE@6) was 0.335 m, with a minimum final displacement error (minFDE@6) of 0.828 m. For each metric, “@6” denotes the lowest error among six predicted trajectories.\n\nVideo 4. Zero-shot closed-loop navigation with Alpamayo 2 Edge in Isaac Sim across variations in lighting, approach angle, and distance (2X speedup)\n\nDevelopers can further improve task-specific performance by post-training on their own data using the released SFT recipe. Caterpillar, for example, used a combination of simulated and real-world demonstrations to post-train Alpamayo 2 Edge for one of its renowned construction machines.\n\nMining: Adapt to challenging terrain through post-training\n\nIn the mining environment, slopes and terrain variations introduced challenges that benefited from task-specific adaptation. Approximately 60 scenarios with ground-truth trajectories were generated in Isaac Sim, varying starting positions, approach angles, lighting, and other conditions, and the Alpamayo 2 Edge supervised fine-tuning (SFT) recipe was used to post-train the driving checkpoint. Closed-loop evaluation showed that post-training helped the vehicle reach its goal.\n\nVideo 5. Closed-loop navigation after post-training Alpamayo 2 Edge, showing predicted trajectories and reasoning as the vehicle approaches a stationary truck\n\nAs shown in Video 5, the model successfully navigates this scenario. After only 3 epochs on 60 training scenarios, the model’s mean validation minADE decreased by 67%, from 1.61 m to 0.53 m. These results demonstrate that Alpamayo 2 Edge can be effectively adapted to off-road tasks with reasonable data and compute. Combined with the released SFT recipe, developers can apply this workflow to their own embodiments and environments.\n\nIntegrate an off-road expert with a learned router\n\nThe above post-training examples show how developers can use the released SFT recipe to adapt Alpamayo 2 Edge to their own off-road tasks, embodiments, and environments with modest data and compute. In the separate TartanDrive experiment below, a checkpoint specialized for off-road driving loses accuracy on the on-road driving it was originally trained for. When a single model must handle multiple environments or domains, developers can use the post-hoc Mixture of Experts (MoE) training recipe to combine the additional skills of separately fine-tuned experts through learned routers.\n\nThe following experiment evaluates whether the Alpamayo 2 Edge post-hoc MoE training recipe can retain most of an SFT expert’s off-road gains while recovering a significant portion of the on-road accuracy. The off-road expert in this MoE example is fine-tuned on TartanDrive from the original Alpamayo 2 Edge driving checkpoint.\n\nIn this experiment, the predicted trajectories are compared with the ground truth trajectories by measuring the minimum average displacement error (minADE@6) over the first 5 seconds.\n\nFor each observation, “@6” means taking the lowest average XY distance error among six predicted trajectories. Lower values, measured in meters, are better. Figures 4 and 5 show that across 3,144 TartanDrive 2.0 validation observations, MoE reduces TartanDrive minADE by 13.0% relative to the base checkpoint. On the NVIDIA Physical AI Open Datasets for autonomous vehicles, MoE reduces minADE by 5.6% relative to the off-road expert across 1,055 validation observations. These results show recovery of on-road accuracy while retaining off-road gains.\n\nFigure 4. Alpamayo 2 Edge validation minADE@6 on TartanDrive. Comparison of the unmodified driving checkpoint, the off-road SFT expert, and the MoE\n\nThe on-road evaluation examines whether MoE recovers some of the trajectory accuracy lost after off-road SFT.\n\nFigure 5. Alpamayo 2 Edge validation minADE@6 on the NVIDIA Physical AI Open Datasets for autonomous vehicles. Comparison of the unmodified driving checkpoint, the off-road SFT expert, and the MoE\n\nThe recipe evaluates the base checkpoint, off-road SFT expert, and top-1 MoE on identical observations with matching sampling settings within each dataset. TartanDrive uses two physical stereo cameras with five causal frames per camera, while the on-road dataset uses its native six-camera input with 22 images. Both use 20 history poses and trajectory-only training and evaluation, without navigation or Chain of Causation (CoC) supervision. Evaluation generates six trajectory candidates using the native 10-step Euler flow-matching sampler.\n\nVideos 6 and 7 illustrate MoE’s ability to balance on-road and off-road trajectory prediction. On the on-road dataset, MoE follows the recorded trajectory more accurately than the off-road SFT expert; on TartanDrive, it improves on the base Alpamayo 2 Edge model.\n\nVideo 6. Off-road trajectory prediction on TartanDrive sample data. The MoE follows the recorded trajectory more accurately than the base Alpamayo 2 Edge model in this selected example\n\nVideo 7. On-road trajectory prediction on the NVIDIA Physical AI Open Datasets for autonomous vehicles. The MoE follows the recorded trajectory more accurately than the off-road SFT expert in this selected example\n\nFor the complete workflow, including expert training, router fitting, calibration, and evaluation, see the Alpamayo 2 Edge MoE training recipe.\n\nGet started\n\nFor non-vehicle navigation, start with the humanoid navigation post-training recipe and the Alpamayo 2 Edge for robotics checkpoint. Compare the robotics and fine-tuned humanoid checkpoints using the same closed-loop evaluation setup.\n\nFor off-road driving tasks, see the Alpamayo 2 Edge SFT recipe and MoE recipe.\n\nFor deployment, use the Alpamayo 2 Edge acceleration recipe as a starting point for your checkpoint and target platform.\n\nExplore Jetson AI Lab for additional optimization and deployment resources.\n\nExplore the NVIDIA Alpamayo Developer Hub for recipes and developer examples.\n\nLearn more about the model family on the NVIDIA Alpamayo overview, and join the Alpamayo developer forum to discuss your implementation.\n\nAcknowledgments\n\nYu Wang, Shuhan Tan, Yuxin Chen, Yuxiao Chen, Wenyan Cong, Zheng Lian, Yulong Cao, Wenjie Luo, Yan Wang, Boris Ivanovic, Marco Pavone and Wonsik Han contributed to this post.\n\nLearn about this news and more by watching the NVIDIA GTC Washington, D.C., spotlight sessions livestream.",
+      "articleBodyZh": "随着机器人在复杂环境中承担更多样化的任务，推理模型在利用任务意图和场景上下文引导其移动方面变得日益重要。\n\n本文介绍 NVIDIA Alpamayo 从乘用车扩展到更多具身形态和新导航领域的延伸。这些具身形态包括人形机器人、工业车辆、自主移动机器人（AMR）和四足机器人。\n\n导航是迈向更大目标的第一步：为每台机器人构建通用的基于推理的自主栈。初始版本包含两个关键组件：\n\n面向机器人技术的 NVIDIA Alpamayo 2 Edge 是一个拥有 20 亿参数的推理视觉语言动作（VLA）模型，用于室内外环境中的具身推理与导航。这一新变体基于原版 Alpamayo 2 Edge 驾驶模型的架构构建，并在真实世界和合成导航数据上训练，以将其能力扩展到乘用车之外。该模型根据相机观测和自然语言指令预测路点（以 x、y、yaw 表示），交由兼容的运动控制器执行。\n\n将这些模型应用于新的具身形态，需要考量相机视角、运动约束、任务和运行环境方面的差异。为支持这种适配，NVIDIA 发布了面向机器人技术的新版 Alpamayo 2 Edge 的监督微调（SFT）配方，以及 Alpamayo 2 Edge 的混合专家（MoE）训练配方。机器人 SFT 配方利用任务演示来适配路点预测，而 MoE 配方则通过学习到的路由器组合专门的驾驶专家，以平衡各驾驶领域的性能。\n\n在本文中，你将学习如何将这些模型和配方应用于人形机器人导航和越野驾驶：\n\n非车辆导航：\n\n运行面向机器人技术的 Alpamayo 2 Edge 检查点，并建立人形机器人导航基线。\n\n利用人形机器人导航演示微调路点预测。\n\n在闭环仿真中比较微调前后的目标完成情况，以判断适配是否改善了导航。\n\n越野驾驶：\n\n在 NVIDIA Isaac Sim 中探索 Alpamayo 2 Edge 驾驶检查点用于越野车辆导航，分别在有后训练和无后训练的情况下进行。\n\n探索学习到的 MoE 路由器如何集成在 TartanDrive 上微调的越野专家，并比较轨迹预测结果。\n\n总体而言，本文展示的工作流提供了通用配方，用于将 Alpamayo 开放平台应用于新的具身形态和领域。\n\n面向机器人技术的 Alpamayo 2 Edge 基于 Alpamayo 2 Edge 的视觉语言主干和动作专家架构构建。在合成和真实世界导航数据上的训练将其能力扩展到室内外环境（包括家庭、办公室、公园和街道）中的具身推理与导航。\n\n该模型解读场景布局和空间关系以遵循导航指令。针对具身形态的微调使路点预测适配机器人的相机配置、动力学和导航任务。\n\nAlpamayo 2 Edge 模型的机器人变体最多支持四个相机，覆盖前、后、左、右视图。相机配置和观测历史可适配目标具身形态的传感器设置和导航需求。通过这种方式，结合 Alpamayo 2 Edge 已提供的优化技术，该模型支持在 NVIDIA Jetson Thor 上进行实时推理。\n\n（原文配图未能获取：运动、视频和文本输入馈入 Cosmos 3 Edge 和动作专家，以生成导航推理和轨迹。）\n\n图 2 和图 3 中的基准测试将机器人变体与其他导航模型在房间到房间、跨房间和物体目标导航任务上进行比较。成功率报告成功完成的导航回合百分比。\n\n（原文配图未能获取：两张柱状图比较了 Room-to-Room 和 Room-Across-Room 导航任务的成功率。用于机器人技术的 Alpamayo 2 Edge 在两项任务中均取得最高成功率。）\n\n图 3 比较了导航至已见和未见物体类别时的性能。尽管在参与比较的模型中规模最小，但拥有 20 亿参数的用于机器人技术的 Alpamayo 2 Edge 在全部四项评估中均取得最高成功率。\n\n（原文配图未能获取：两张柱状图比较了导航至已见和未见物体类别的成功率。用于机器人技术的 Alpamayo 2 Edge 在两项任务中均取得最高成功率。）\n\n对于人形机器人导航，模型接收头部相机帧的历史序列和自然语言指令。其推理能力支持结合所请求的目标解读观测到的场景，并预测合适的导航路径。模型输出八个未来路点。单独的全身体控制器将这些路点转化为协调的人形机器人运动。随着机器人移动，更新后的相机观测为后续预测提供输入，从而闭合导航与执行之间的回路。\n\n按照以下步骤，在人形机器人导航演示数据上微调机器人检查点，并在闭环仿真中评估目标完成情况。\n\n步骤 1：选择任务和机器人检查点\n\n定义人形机器人导航任务\n\n本教程利用人形机器人演示数据，将用于机器人技术的 Alpamayo 2 Edge 检查点适配为人形机器人的室内导航。成功意味着到达导航指令指定的目标。\n\n按照仓库 README 中的说明设置环境并下载检查点。以下步骤假设 EDGE_ROBOTICS_MODEL 指向已下载的模型目录。\n\n检查检查点配置\n\nimport os\n\nfrom alpamayo2_edge_robotics.config import Alpamayo2EdgeRoboticsConfig\n\nconfig = Alpamayo2EdgeRoboticsConfig.from_pretrained(os.environ[\"EDGE_ROBOTICS_MODEL\"])\nprint(\"model type: \", config.model_type)\nprint(\"embodiments: \", config.embodiment_names)\nprint(\"waypoints: \", config.action_horizon, \"per prediction, each [forward_m, left_m, yaw_rad]\")\n\n模型预测八个未来路点，每个路点包含 x 位置、y 位置和偏航角，因此输出形状为 8 × 3。预测时域由路点之间的时间间隔决定。x 和 y 位置以米为单位，在机器人本体坐标系中表示，偏航角以弧度为单位。\n\n步骤 2：建立机器人检查点的基线\n\n在后训练之前，在 VLN-CE（连续环境中的视觉与语言导航）上评估机器人检查点。VLN-CE 是一个基准，用于评估在仿真室内环境中遵循自然语言指令到达目标的能力。与在预定义图上导航不同，VLN-CE 要求智能体在连续空间中移动。\n\n本评估使用 SONIC 全身体控制器执行模型预测的路点，并由 MuJoCo 仿真人形机器人的物理特性。评估以闭环方式运行：随着人形机器人移动，模型接收更新后的头部相机观测，并预测下一序列路点。\n\n按照评估 README 中的说明设置评估环境：仿真器环境、VLN-CE 数据和 SONIC 控制器。\n\n从推理仓库根目录运行评估脚本，以建立基线性能：\n\nbash data/g1/setup.sh\nbash evaluation/VLN-CE/scripts/eval_g1.sh \"$EDGE_ROBOTICS_MODEL\"\n\n步骤 3：准备人形机器人导航演示数据\n\n准备数据\n\n示例数据随仓库提供，位于 data/g1/dataset：包含 1,992 个回合的 Unitree G1 在 Matterport3D 场景中行走路线的 LeRobot 数据集。每个回合都有一条自然语言指令，并且每一步都包含机器人及其头部相机的位姿以及八个未来路点，格式为步骤 1 中定义的输出格式。该数据集不包含图像。请从您自己的 Matterport3D 场景副本渲染头部相机帧：\n\nexport DATASET_DIR=/path/to/rendered_dataset\n\"$HABITAT_PYTHON\" -m a2e_robotics_rendering render-lerobot \\\n--dataset data/g1/dataset --scenes \"$VLNCE_DATA_ROOT/scene_datasets\" --out \"$DATASET_DIR\" \\\n--gpus 0,1,2,3,4,5,6,7\n\n该命令会重新写入数据集，这次包含每一步的帧。在八块 GPU 上大约需要六分钟，占用约 15 GB 磁盘空间。\n\n检查一个训练回合\n\n使用可视化脚本采样一个训练回合，并导出 MP4，展示头部相机帧、导航指令以及机器人沿路线行走的第三人称视角。查看视频，以理解视觉观测和指令与演示动作之间的关系。\n\n\"$HABITAT_PYTHON\" data/g1/episode_video.py --episode-index 501 --out sample.mp4\n\n第 4 步：在人形导航演示上进行后训练\n\n人形导航配方基于 Alpamayo 2 Edge SFT 基础设施构建。它从机器人检查点初始化模型，并在提供的人形演示上微调，使用自然语言导航指令和头部相机历史作为输入，以演示的未来路点作为监督。\n\n后训练从 Alpamayo 2 Edge for robotics SFT 配方运行。按其 README 所述设置其环境，然后在该处执行三个步骤：准备渲染数据集用于训练、训练，并将结果导出为推理包可加载的检查点。训练本身只需一条命令：\n\n# After the recipe README's Installation section, before its prepare command:\nexport MODEL_DIR=\"$EDGE_ROBOTICS_MODEL\" # the checkpoint of Step 1\nexport DATASET_DIR=/path/to/rendered_dataset # the dataset rendered in Step 3\n\n# After the prepare step, train:\ntorchrun --standalone --nproc_per_node 8 -m alpamayo2edge_robotics_sft.train \\\n--config-name sft_indoor \\\nmodel.pretrained_model_name_or_path=\"$EDGE_ROBOTICS_MODEL\" \\\ndata.prepared_dir=\"$PREPARED_DIR\" \\\npaths.output_dir=\"$OUTPUT_DIR/run\"\n\n该脚本加载人形导航训练配置并启动 SFT 运行。监控训练损失，并使用微调后的人形检查点在第 5 步中进行闭环评估。有关环境设置、硬件要求以及自定义训练配置的选项，请参阅配方文档。\n\n第 5 步：评估微调后人形检查点的性能\n\n比较任务性能\n\n使用微调后的人形检查点运行相同的闭环 VLN-CE 评估，保持评估回合、初始条件、SONIC 控制器和 MuJoCo 物理设置与第 2 步不变。在推理仓库根目录下，保持第 1 至第 4 步的变量仍已设置：\n\nbash evaluation/VLN-CE/scripts/eval_g1.sh \"$EXPORT_DIR\" --out outputs/g1-eval-finetuned\n\n比较任务成功率，以评估后训练后人形机器人是否更频繁地安全到达目标。\n\n查看匹配的 rollout\n\n使用相同的场景、起始位置和导航指令，比较来自机器人检查点和微调后人形检查点的 rollout 视频。为识别仍需改进的行为，查看人形机器人如何遵循指令路线、响应转向并接近目标。\n\n第 6 步：为在 NVIDIA Jetson Thor 上部署准备微调后人形检查点\n\n微调后的人形检查点基于 Alpamayo 2 Edge 构建，可使用其加速工作流作为部署起点。有关模型导出、量化和优化推理，请参阅 Alpamayo 2 Edge 加速配方，并根据你的检查点和目标平台调整配置。\n\n使用 Alpamayo 2 Edge 的越野驾驶任务\n\nAlpamayo 2 Edge 可适配越野车辆导航，涵盖接近并停止动作以及坡道和多样地形行驶。本节展示使用 Alpamayo 2 Edge 检查点的两个仿真示例：在采石场的零样本评测，以及针对矿区的后训练。这些环境在 NVIDIA Isaac Sim 中创建，并放置了此类场景常用的车辆，车辆动力学使用 NVIDIA Newton 仿真。本节还展示了 MoE 训练配方如何通过学习到的路由机制，纳入一个在 TartanDrive 上微调的越野专家。\n\n建筑：在采石场评测接近并停止行为\n\n为接近并停止任务生成了真值轨迹，并用于在未进行任务特定后训练的情况下评测 Alpamayo 2 Edge。模型在闭环仿真中评测，其中预测轨迹引导车辆运动并影响后续观测。\n\n尽管未在越野数据集上训练，Alpamayo 2 Edge 在仿真建筑任务中展现了零样本导航能力，覆盖光照、接近角度、起始距离和方向的变化。视频 4 展示了接近并停止任务。在低角度阳光、强阳光和阴天条件下，平均最小平均位移误差（minADE@6）为 0.335 米，最小最终位移误差（minFDE@6）为 0.828 米。对于每项指标，“@6”表示六条预测轨迹中的最低误差。\n\n开发者可使用已发布的 SFT 配方，在自己的数据上进行后训练，进一步提升任务特定性能。例如，Caterpillar 使用仿真与真实世界演示的组合，针对其一款知名工程机械对 Alpamayo 2 Edge 进行了后训练。\n\n采矿：通过后训练适应挑战性地形\n\n在采矿环境中，坡道和地形变化带来了挑战，适合通过任务特定适配来应对。在 Isaac Sim 中生成了约 60 个带真值轨迹的场景，变化起始位置、接近角度、光照和其他条件，并使用 Alpamayo 2 Edge 监督微调（SFT）配方对驾驶检查点进行后训练。闭环评测显示，后训练帮助车辆到达目标。\n\n如视频 5 所示，模型成功导航该场景。仅在 60 个训练场景上训练 3 个 epoch 后，模型的平均验证 minADE 下降了 67%，从 1.61 米降至 0.53 米。这些结果表明，Alpamayo 2 Edge 能以合理的数据和算力有效适配越野任务。结合已发布的 SFT 配方，开发者可将此工作流应用于自己的具身形态和环境。\n\n将越野专家与学习到的路由器集成\n\n上述后训练示例展示了开发者如何使用已发布的 SFT 配方，以适度的数据和算力将 Alpamayo 2 Edge 适配到自己的越野任务、具身形态和环境。在下面单独的 TartanDrive 实验中，一个专用于越野驾驶的检查点在其最初训练的道路驾驶上损失了精度。当单一模型必须处理多个环境或域时，开发者可使用事后混合专家（MoE）训练配方，通过学习到的路由器组合分别微调的专家的额外技能。\n\n以下实验评估 Alpamayo 2 Edge 事后 MoE 训练配方能否在保留 SFT 专家大部分越野增益的同时，恢复相当一部分道路精度。此 MoE 示例中的越野专家基于原始 Alpamayo 2 Edge 驾驶检查点在 TartanDrive 上微调。\n\n在此实验中，通过测量前 5 秒内的最小平均位移误差（minADE@6），将预测轨迹与真值轨迹进行比较。\n\n对于每个观测，“@6”表示在六条预测轨迹中取最低的平均 XY 距离误差。数值越低越好，单位为米。图 4 和图 5 显示，在 3,144 个 TartanDrive 2.0 验证观测上，MoE 相对基础检查点将 TartanDrive minADE 降低了 13.0%。在 NVIDIA Physical AI Open Datasets 的自动驾驶车辆数据集上，MoE 在 1,055 个验证观测上相对越野专家将 minADE 降低了 5.6%。这些结果表明，在保留越野增益的同时恢复了道路精度。\n\n（原文配图未能获取：TartanDrive 2.0 minADE@6 柱状图：基础驾驶检查点 2.2296 米；越野 SFT 专家 1.8831 米；top-1 MoE 1.9399 米。越低越好。）\n\n道路评估考察 MoE 是否恢复了越野 SFT 后损失的部分轨迹精度。\n\n（原文配图未能获取：NVIDIA Physical AI Open Datasets 自动驾驶车辆数据集上的道路 minADE@6 柱状图：基础驾驶检查点 0.7439 米；越野 SFT 专家 0.8838 米；top-1 MoE 0.8347 米。越低越好。）\n\n该方案在相同观测上评估基础检查点、越野 SFT 专家和 top-1 MoE，并在每个数据集内采用匹配的采样设置。TartanDrive 使用两个物理立体相机，每个相机五帧因果帧，而道路数据集使用其原生六相机输入、共 22 张图像。两者均使用 20 个历史位姿以及仅轨迹的训练和评估，不使用导航或因果链（CoC）监督。评估使用原生 10 步欧拉流匹配采样器生成六条候选轨迹。\n\n视频 6 和 7 展示了 MoE 平衡道路与越野轨迹预测的能力。在道路数据集上，MoE 比越野 SFT 专家更准确地跟随记录轨迹；在 TartanDrive 上，它优于基础 Alpamayo 2 Edge 模型。\n\n完整工作流（包括专家训练、路由器拟合、校准和评估）请参见 Alpamayo 2 Edge MoE 训练方案。\n\n开始使用\n\n对于非车辆导航，请从人形机器人导航后训练方案和 Alpamayo 2 Edge for robotics 检查点开始。使用相同的闭环评估设置比较机器人检查点和微调后的人形机器人检查点。\n\n对于越野驾驶任务，请参见 Alpamayo 2 Edge SFT 方案和 MoE 方案。\n\n对于部署，请以 Alpamayo 2 Edge 加速方案作为您的检查点和目标平台的起点。\n\n浏览 Jetson AI Lab 获取更多优化和部署资源。\n\n浏览 NVIDIA Alpamayo Developer Hub 获取方案和开发者示例。\n\n在 NVIDIA Alpamayo 概览中了解更多关于该模型系列的信息，并加入 Alpamayo 开发者论坛讨论您的实现。\n\n致谢\n\nYu Wang、Shuhan Tan、Yuxin Chen、Yuxiao Chen、Wenyan Cong、Zheng Lian、Yulong Cao、Wenjie Luo、Yan Wang、Boris Ivanovic、Marco Pavone 和 Wonsik Han 对本文章有所贡献。\n\n通过观看 NVIDIA GTC Washington, D.C. 焦点会议直播，了解此新闻及更多内容。",
+      "articleContent": {
+        "languages": {
+          "original": {
+            "blocks": [
+              {
+                "text": "As robots take on more varied tasks in complex environments, reasoning models become increasingly important for guiding their mobility using task intent and scene context.",
+                "type": "paragraph"
+              },
+              {
+                "text": "This post introduces an extension of NVIDIA Alpamayo beyond passenger vehicles to additional embodiments and new navigation domains. These embodiments include humanoids, industrial vehicles, autonomous mobile robots (AMRs), and quadrupeds.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Navigation is the first step toward a larger goal: a generalized reasoning-based autonomy stack for every robot. The initial release comprises two key components:",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "NVIDIA Alpamayo 2 Edge for robotics is a 2-billion-parameter reasoning vision-language-action (VLA) model for embodied reasoning and navigation across indoor and outdoor environments. This new variant builds on the architecture of the original Alpamayo 2 Edge driving model and is trained on real-world and synthetic navigation data to extend its capabilities beyond passenger vehicles. The model predicts waypoints (represented by x, y, yaw) from camera observations and natural-language instructions for execution by a compatible motion controller.",
+                  "Applying these models to new embodiments requires accounting for differences in camera viewpoints, motion constraints, tasks, and operating environments. To support this adaptation, NVIDIA is releasing a supervised fine-tuning (SFT) recipe for the new Alpamayo 2 Edge for robotics and a mixture-of-experts (MoE) training recipe for Alpamayo 2 Edge. The robotics SFT recipe adapts waypoint prediction using task demonstrations, while the MoE recipe combines specialized driving experts through learned routers to balance performance across driving domains."
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "text": "In this post, you’ll learn how to apply these models and recipes for humanoid navigation and off-road driving:",
+                "type": "paragraph"
+              },
+              {
+                "text": "Non-vehicle navigation:",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "Run the Alpamayo 2 Edge for robotics checkpoint and establish a humanoid navigation baseline.",
+                  "Fine-tune waypoint prediction using humanoid navigation demonstrations.",
+                  "Compare goal completion before and after fine-tuning in closed-loop simulation to determine whether adaptation improves navigation."
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "text": "Off-road driving:",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "Explore the Alpamayo 2 Edge driving checkpoint for off-road vehicle navigation in NVIDIA Isaac Sim, with and without post-training.",
+                  "Explore how a learned MoE router integrates an off-road expert fine-tuned on TartanDrive, and compare trajectory prediction results."
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "text": "Collectively, the workflows presented in this article provide general recipes for leveraging the Alpamayo Open Platform across new embodiments and domains.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Alpamayo 2 Edge for robotics builds on the vision-language backbone and action-expert architecture of Alpamayo 2 Edge. Training on synthetic and real-world navigation data extends its capabilities to embodied reasoning and navigation across indoor and outdoor environments, including homes, offices, parks and streets.",
+                "type": "paragraph"
+              },
+              {
+                "text": "The model interprets scene layouts and spatial relationships to follow navigation instructions. Embodiment-specific fine-tuning adapts waypoint prediction to the robot’s camera configuration, dynamics and navigation tasks.",
+                "type": "paragraph"
+              },
+              {
+                "text": "The robotics variant of the Alpamayo 2 Edge model supports up to four cameras covering front, rear, left, and right views. The camera configuration and observation history can be adapted to the target embodiment’s sensor setup and navigation requirements. By doing so, along with the optimization techniques already provided with Alpamayo 2 Edge, the model supports real-time inference on NVIDIA Jetson Thor.",
+                "type": "paragraph"
+              },
+              {
+                "text": "（原文配图未能获取：Motion, video, and text inputs feed Cosmos 3 Edge and an action expert to produce navigation reasoning and trajectories.）",
+                "type": "paragraph"
+              },
+              {
+                "text": "The benchmarks in Figures 2 and 3 compare the robotics variant with other navigation models on room-to-room, room-across-room, and object-goal navigation tasks. Success rate reports the percentage of navigation episodes completed successfully.",
+                "type": "paragraph"
+              },
+              {
+                "text": "（原文配图未能获取：Two bar charts compare success rates on Room-to-Room and Room-Across-Room navigation. Alpamayo 2 Edge for robotics achieves the highest success rate in both.）",
+                "type": "paragraph"
+              },
+              {
+                "text": "Figure 3 compares performance on navigation to seen and unseen object categories. Despite being the smallest model among those compared, the 2-billion-parameter Alpamayo 2 Edge for robotics achieves the top success rate across all four evaluations.",
+                "type": "paragraph"
+              },
+              {
+                "text": "（原文配图未能获取：Two bar charts compare success rates for navigation to seen and unseen object categories. Alpamayo 2 Edge for robotics achieves the highest success rate in both.）",
+                "type": "paragraph"
+              },
+              {
+                "text": "For humanoid navigation, the model takes a history of head-mounted camera frames and a natural-language instruction. Its reasoning capabilities support interpreting the observed scene in relation to the requested goal and predicting a suitable navigation path. The model outputs eight future waypoints. A separate whole-body controller translates these waypoints into coordinated humanoid movement. As the robot moves, updated camera observations inform subsequent predictions, closing the loop between navigation and execution.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Follow the steps below to fine-tune the robotics checkpoint on humanoid navigation demonstrations and evaluate goal completion in closed-loop simulation.",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "Step 1: Select task and robotics checkpoint",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "Define the humanoid navigation task",
+                "type": "heading"
+              },
+              {
+                "text": "This tutorial leverages humanoid demonstrations to adapt the Alpamayo 2 Edge for robotics checkpoint for indoor navigation on a humanoid robot. Success means reaching the goal specified by the navigation instruction.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Set up the environment and download the checkpoint as described in the repository README. The steps below assume EDGE_ROBOTICS_MODEL points to the downloaded model directory.",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "Inspect the checkpoint configuration",
+                "type": "heading"
+              },
+              {
+                "text": "import os\n\nfrom alpamayo2_edge_robotics.config import Alpamayo2EdgeRoboticsConfig\n\nconfig = Alpamayo2EdgeRoboticsConfig.from_pretrained(os.environ[\"EDGE_ROBOTICS_MODEL\"])\nprint(\"model type: \", config.model_type)\nprint(\"embodiments: \", config.embodiment_names)\nprint(\"waypoints: \", config.action_horizon, \"per prediction, each [forward_m, left_m, yaw_rad]\")",
+                "type": "paragraph"
+              },
+              {
+                "text": "The model predicts eight future waypoints, each containing an x-position, y-position, and yaw angle, resulting in an output shape of 8 × 3. The prediction horizon is determined by the temporal spacing between waypoints. The x and y positions are expressed in the robot’s body frame in meters, and yaw is measured in radians.",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "Step 2: Establish robotics checkpoint’s baseline",
+                "type": "heading"
+              },
+              {
+                "text": "Before post-training, evaluate the robotics checkpoint on VLN-CE (Vision-and-Language Navigation in Continuous Environments), a benchmark for following natural-language instructions to reach a goal in simulated indoor environments. Unlike navigation on a predefined graph, VLN-CE requires the agent to move through continuous space.",
+                "type": "paragraph"
+              },
+              {
+                "text": "This evaluation uses the SONIC whole-body controller to execute the model’s predicted waypoints, with MuJoCo simulating the humanoid’s physics. Evaluation runs in a closed loop: as the humanoid moves, the model receives updated head-camera observations and predicts the next sequence of waypoints.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Set up the evaluation as described in the evaluation README: the simulator environment, the VLN-CE data, and the SONIC controller.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Run the evaluation script to establish baseline performance from the root of the inference repository:",
+                "type": "paragraph"
+              },
+              {
+                "text": "bash data/g1/setup.sh\nbash evaluation/VLN-CE/scripts/eval_g1.sh \"$EDGE_ROBOTICS_MODEL\"",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "Step 3: Prepare demonstrations for humanoid navigation",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "Prepare data",
+                "type": "heading"
+              },
+              {
+                "text": "The sample data ships with the repository in data/g1/dataset: 1,992 episodes of a Unitree G1 walking routes in Matterport3D scenes, as a LeRobot dataset. Each episode has a natural-language instruction and, for every step, the pose of the robot and of its head camera and eight future waypoints, in the output format defined in Step 1. The dataset holds no images. Render the head-camera frames from your own copy of the Matterport3D scenes:",
+                "type": "paragraph"
+              },
+              {
+                "text": "export DATASET_DIR=/path/to/rendered_dataset\n\"$HABITAT_PYTHON\" -m a2e_robotics_rendering render-lerobot \\\n--dataset data/g1/dataset --scenes \"$VLNCE_DATA_ROOT/scene_datasets\" --out \"$DATASET_DIR\" \\\n--gpus 0,1,2,3,4,5,6,7",
+                "type": "paragraph"
+              },
+              {
+                "text": "The command writes the dataset again, now with the frame of every step. It takes about six minutes on eight GPUs and about 15 GB of disk space.",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "Inspect a training episode",
+                "type": "heading"
+              },
+              {
+                "text": "Use the visualization script to sample a training episode and export an MP4 showing the head-camera frames, navigation instruction, and a third-person view of the robot walking the route. Review the video to understand how the visual observations and instruction relate to the demonstrated motion.",
+                "type": "paragraph"
+              },
+              {
+                "text": "\"$HABITAT_PYTHON\" data/g1/episode_video.py --episode-index 501 --out sample.mp4",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "Step 4: Post-train on humanoid navigation demonstrations",
+                "type": "heading"
+              },
+              {
+                "text": "The humanoid navigation recipe builds on the Alpamayo 2 Edge SFT infrastructure. It initializes the model from the robotics checkpoint and fine-tunes it on the provided humanoid demonstrations, using natural-language navigation instructions and head-camera history as inputs and demonstrated future waypoints as supervision.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Post-training runs from the Alpamayo 2 Edge for robotics SFT recipe. Set up its environment as its README describes, then follow three steps there: prepare the rendered dataset for training, train, and export the result as a checkpoint the inference package loads. The training itself is one command:",
+                "type": "paragraph"
+              },
+              {
+                "text": "# After the recipe README's Installation section, before its prepare command:\nexport MODEL_DIR=\"$EDGE_ROBOTICS_MODEL\" # the checkpoint of Step 1\nexport DATASET_DIR=/path/to/rendered_dataset # the dataset rendered in Step 3\n\n# After the prepare step, train:\ntorchrun --standalone --nproc_per_node 8 -m alpamayo2edge_robotics_sft.train \\\n--config-name sft_indoor \\\nmodel.pretrained_model_name_or_path=\"$EDGE_ROBOTICS_MODEL\" \\\ndata.prepared_dir=\"$PREPARED_DIR\" \\\npaths.output_dir=\"$OUTPUT_DIR/run\"",
+                "type": "paragraph"
+              },
+              {
+                "text": "The script loads the humanoid navigation training configuration and starts the SFT run. Monitor the training loss and use the fine-tuned humanoid checkpoint for closed-loop evaluation in Step 5. Refer to the recipe documentation for environment setup, hardware requirements, and options for customizing the training configuration.",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "Step 5: Evaluate fine-tuned humanoid checkpoint’s performance",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "Compare task performance",
+                "type": "heading"
+              },
+              {
+                "text": "Run the same closed-loop VLN-CE evaluation with the fine-tuned humanoid checkpoint, keeping the evaluation episodes, initial conditions, SONIC controller, and MuJoCo physics settings unchanged from Step 2. From the root of the inference repository, with the variables of Steps 1 to 4 still set:",
+                "type": "paragraph"
+              },
+              {
+                "text": "bash evaluation/VLN-CE/scripts/eval_g1.sh \"$EXPORT_DIR\" --out outputs/g1-eval-finetuned",
+                "type": "paragraph"
+              },
+              {
+                "text": "Compare task success rates to assess whether the humanoid reaches the goal safely more often after post-training.",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "Review matched rollouts",
+                "type": "heading"
+              },
+              {
+                "text": "Compare rollout videos from the robotics and fine-tuned humanoid checkpoints using the same scene, starting position, and navigation instruction. To identify behaviors that still need improvement, review how the humanoid follows the instructed route, responds to turns, and approaches the goal.",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "Step 6: Prepare fine-tuned humanoid checkpoint for deployment on NVIDIA Jetson Thor",
+                "type": "heading"
+              },
+              {
+                "text": "The fine-tuned humanoid checkpoint builds on Alpamayo 2 Edge and can use its acceleration workflow as a starting point for deployment. Refer to the Alpamayo 2 Edge acceleration recipe for model export, quantization, and optimized inference, adapting the configuration to your checkpoint and target platform.",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "Off-road driving tasks with Alpamayo 2 Edge",
+                "type": "heading"
+              },
+              {
+                "text": "Alpamayo 2 Edge can be adapted for off-road vehicle navigation, from approach-and-stop maneuvers to navigating slopes and varied terrain. This section demonstrates two simulated examples using the Alpamayo 2 Edge checkpoint: zero-shot evaluation in a quarry and post-training for a mining site. These environments were created in NVIDIA Isaac Sim and populated with vehicles commonly used in these settings, with vehicle dynamics simulated using NVIDIA Newton. The section also shows how the MoE training recipe incorporates an off-road expert fine-tuned on TartanDrive through learned routing.",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "Construction: Evaluate approach-and-stop behavior in a quarry",
+                "type": "heading"
+              },
+              {
+                "text": "Ground-truth trajectories were generated for an approach-and-stop task and used to evaluate Alpamayo 2 Edge without task-specific post-training. The model was evaluated in closed-loop simulation, where predicted trajectories guided the vehicle’s motion and shaped subsequent observations.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Despite not being trained on off-road datasets, Alpamayo 2 Edge demonstrated zero-shot navigation capabilities in a simulated construction task across variations in lighting, approach angle, starting distance, and direction. Video 4 illustrates the approach-and-stop task. Across low-angle sun, bright sun, and overcast conditions, the mean minimum average displacement error (minADE@6) was 0.335 m, with a minimum final displacement error (minFDE@6) of 0.828 m. For each metric, “@6” denotes the lowest error among six predicted trajectories.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Developers can further improve task-specific performance by post-training on their own data using the released SFT recipe. Caterpillar, for example, used a combination of simulated and real-world demonstrations to post-train Alpamayo 2 Edge for one of its renowned construction machines.",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "Mining: Adapt to challenging terrain through post-training",
+                "type": "heading"
+              },
+              {
+                "text": "In the mining environment, slopes and terrain variations introduced challenges that benefited from task-specific adaptation. Approximately 60 scenarios with ground-truth trajectories were generated in Isaac Sim, varying starting positions, approach angles, lighting, and other conditions, and the Alpamayo 2 Edge supervised fine-tuning (SFT) recipe was used to post-train the driving checkpoint. Closed-loop evaluation showed that post-training helped the vehicle reach its goal.",
+                "type": "paragraph"
+              },
+              {
+                "text": "As shown in Video 5, the model successfully navigates this scenario. After only 3 epochs on 60 training scenarios, the model’s mean validation minADE decreased by 67%, from 1.61 m to 0.53 m. These results demonstrate that Alpamayo 2 Edge can be effectively adapted to off-road tasks with reasonable data and compute. Combined with the released SFT recipe, developers can apply this workflow to their own embodiments and environments.",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "Integrate an off-road expert with a learned router",
+                "type": "heading"
+              },
+              {
+                "text": "The above post-training examples show how developers can use the released SFT recipe to adapt Alpamayo 2 Edge to their own off-road tasks, embodiments, and environments with modest data and compute. In the separate TartanDrive experiment below, a checkpoint specialized for off-road driving loses accuracy on the on-road driving it was originally trained for. When a single model must handle multiple environments or domains, developers can use the post-hoc Mixture of Experts (MoE) training recipe to combine the additional skills of separately fine-tuned experts through learned routers.",
+                "type": "paragraph"
+              },
+              {
+                "text": "The following experiment evaluates whether the Alpamayo 2 Edge post-hoc MoE training recipe can retain most of an SFT expert’s off-road gains while recovering a significant portion of the on-road accuracy. The off-road expert in this MoE example is fine-tuned on TartanDrive from the original Alpamayo 2 Edge driving checkpoint.",
+                "type": "paragraph"
+              },
+              {
+                "text": "In this experiment, the predicted trajectories are compared with the ground truth trajectories by measuring the minimum average displacement error (minADE@6) over the first 5 seconds.",
+                "type": "paragraph"
+              },
+              {
+                "text": "For each observation, “@6” means taking the lowest average XY distance error among six predicted trajectories. Lower values, measured in meters, are better. Figures 4 and 5 show that across 3,144 TartanDrive 2.0 validation observations, MoE reduces TartanDrive minADE by 13.0% relative to the base checkpoint. On the NVIDIA Physical AI Open Datasets for autonomous vehicles, MoE reduces minADE by 5.6% relative to the off-road expert across 1,055 validation observations. These results show recovery of on-road accuracy while retaining off-road gains.",
+                "type": "paragraph"
+              },
+              {
+                "text": "（原文配图未能获取：Bar chart of TartanDrive 2.0 minADE@6: base driving checkpoint, 2.2296 m; off-road SFT expert, 1.8831 m; and top-1 MoE, 1.9399 m. Lower is better.）",
+                "type": "paragraph"
+              },
+              {
+                "text": "The on-road evaluation examines whether MoE recovers some of the trajectory accuracy lost after off-road SFT.",
+                "type": "paragraph"
+              },
+              {
+                "text": "（原文配图未能获取：Bar chart of on-road minADE@6 on the NVIDIA Physical AI Open Datasets for autonomous vehicles: base driving checkpoint, 0.7439 m; off-road SFT expert, 0.8838 m; and top-1 MoE, 0.8347 m. Lower is better.）",
+                "type": "paragraph"
+              },
+              {
+                "text": "The recipe evaluates the base checkpoint, off-road SFT expert, and top-1 MoE on identical observations with matching sampling settings within each dataset. TartanDrive uses two physical stereo cameras with five causal frames per camera, while the on-road dataset uses its native six-camera input with 22 images. Both use 20 history poses and trajectory-only training and evaluation, without navigation or Chain of Causation (CoC) supervision. Evaluation generates six trajectory candidates using the native 10-step Euler flow-matching sampler.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Videos 6 and 7 illustrate MoE’s ability to balance on-road and off-road trajectory prediction. On the on-road dataset, MoE follows the recorded trajectory more accurately than the off-road SFT expert; on TartanDrive, it improves on the base Alpamayo 2 Edge model.",
+                "type": "paragraph"
+              },
+              {
+                "text": "For the complete workflow, including expert training, router fitting, calibration, and evaluation, see the Alpamayo 2 Edge MoE training recipe.",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "Get started",
+                "type": "heading"
+              },
+              {
+                "text": "For non-vehicle navigation, start with the humanoid navigation post-training recipe and the Alpamayo 2 Edge for robotics checkpoint. Compare the robotics and fine-tuned humanoid checkpoints using the same closed-loop evaluation setup.",
+                "type": "paragraph"
+              },
+              {
+                "text": "For off-road driving tasks, see the Alpamayo 2 Edge SFT recipe and MoE recipe.",
+                "type": "paragraph"
+              },
+              {
+                "text": "For deployment, use the Alpamayo 2 Edge acceleration recipe as a starting point for your checkpoint and target platform.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Explore Jetson AI Lab for additional optimization and deployment resources.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Explore the NVIDIA Alpamayo Developer Hub for recipes and developer examples.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Learn more about the model family on the NVIDIA Alpamayo overview, and join the Alpamayo developer forum to discuss your implementation.",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "Acknowledgments",
+                "type": "heading"
+              },
+              {
+                "text": "Yu Wang, Shuhan Tan, Yuxin Chen, Yuxiao Chen, Wenyan Cong, Zheng Lian, Yulong Cao, Wenjie Luo, Yan Wang, Boris Ivanovic, Marco Pavone and Wonsik Han contributed to this post.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Learn about this news and more by watching the NVIDIA GTC Washington, D.C., spotlight sessions livestream.",
+                "type": "paragraph"
+              }
+            ],
+            "label": "English"
+          },
+          "zh": {
+            "blocks": [
+              {
+                "text": "随着机器人在复杂环境中承担更多样化的任务，推理模型在利用任务意图和场景上下文引导其移动方面变得日益重要。",
+                "type": "paragraph"
+              },
+              {
+                "text": "本文介绍 NVIDIA Alpamayo 从乘用车扩展到更多具身形态和新导航领域的延伸。这些具身形态包括人形机器人、工业车辆、自主移动机器人（AMR）和四足机器人。",
+                "type": "paragraph"
+              },
+              {
+                "text": "导航是迈向更大目标的第一步：为每台机器人构建通用的基于推理的自主栈。初始版本包含两个关键组件：",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "面向机器人技术的 NVIDIA Alpamayo 2 Edge 是一个拥有 20 亿参数的推理视觉语言动作（VLA）模型，用于室内外环境中的具身推理与导航。这一新变体基于原版 Alpamayo 2 Edge 驾驶模型的架构构建，并在真实世界和合成导航数据上训练，以将其能力扩展到乘用车之外。该模型根据相机观测和自然语言指令预测路点（以 x、y、yaw 表示），交由兼容的运动控制器执行。",
+                  "将这些模型应用于新的具身形态，需要考量相机视角、运动约束、任务和运行环境方面的差异。为支持这种适配，NVIDIA 发布了面向机器人技术的新版 Alpamayo 2 Edge 的监督微调（SFT）配方，以及 Alpamayo 2 Edge 的混合专家（MoE）训练配方。机器人 SFT 配方利用任务演示来适配路点预测，而 MoE 配方则通过学习到的路由器组合专门的驾驶专家，以平衡各驾驶领域的性能。"
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "text": "在本文中，你将学习如何将这些模型和配方应用于人形机器人导航和越野驾驶：",
+                "type": "paragraph"
+              },
+              {
+                "text": "非车辆导航：",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "运行面向机器人技术的 Alpamayo 2 Edge 检查点，并建立人形机器人导航基线。",
+                  "利用人形机器人导航演示微调路点预测。",
+                  "在闭环仿真中比较微调前后的目标完成情况，以判断适配是否改善了导航。"
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "text": "越野驾驶：",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "在 NVIDIA Isaac Sim 中探索 Alpamayo 2 Edge 驾驶检查点用于越野车辆导航，分别在有后训练和无后训练的情况下进行。",
+                  "探索学习到的 MoE 路由器如何集成在 TartanDrive 上微调的越野专家，并比较轨迹预测结果。"
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "text": "总体而言，本文展示的工作流提供了通用配方，用于将 Alpamayo 开放平台应用于新的具身形态和领域。",
+                "type": "paragraph"
+              },
+              {
+                "text": "面向机器人技术的 Alpamayo 2 Edge 基于 Alpamayo 2 Edge 的视觉语言主干和动作专家架构构建。在合成和真实世界导航数据上的训练将其能力扩展到室内外环境（包括家庭、办公室、公园和街道）中的具身推理与导航。",
+                "type": "paragraph"
+              },
+              {
+                "text": "该模型解读场景布局和空间关系以遵循导航指令。针对具身形态的微调使路点预测适配机器人的相机配置、动力学和导航任务。",
+                "type": "paragraph"
+              },
+              {
+                "text": "Alpamayo 2 Edge 模型的机器人变体最多支持四个相机，覆盖前、后、左、右视图。相机配置和观测历史可适配目标具身形态的传感器设置和导航需求。通过这种方式，结合 Alpamayo 2 Edge 已提供的优化技术，该模型支持在 NVIDIA Jetson Thor 上进行实时推理。",
+                "type": "paragraph"
+              },
+              {
+                "text": "（原文配图未能获取：运动、视频和文本输入馈入 Cosmos 3 Edge 和动作专家，以生成导航推理和轨迹。）",
+                "type": "paragraph"
+              },
+              {
+                "text": "图 2 和图 3 中的基准测试将机器人变体与其他导航模型在房间到房间、跨房间和物体目标导航任务上进行比较。成功率报告成功完成的导航回合百分比。",
+                "type": "paragraph"
+              },
+              {
+                "text": "（原文配图未能获取：两张柱状图比较了 Room-to-Room 和 Room-Across-Room 导航任务的成功率。用于机器人技术的 Alpamayo 2 Edge 在两项任务中均取得最高成功率。）",
+                "type": "paragraph"
+              },
+              {
+                "text": "图 3 比较了导航至已见和未见物体类别时的性能。尽管在参与比较的模型中规模最小，但拥有 20 亿参数的用于机器人技术的 Alpamayo 2 Edge 在全部四项评估中均取得最高成功率。",
+                "type": "paragraph"
+              },
+              {
+                "text": "（原文配图未能获取：两张柱状图比较了导航至已见和未见物体类别的成功率。用于机器人技术的 Alpamayo 2 Edge 在两项任务中均取得最高成功率。）",
+                "type": "paragraph"
+              },
+              {
+                "text": "对于人形机器人导航，模型接收头部相机帧的历史序列和自然语言指令。其推理能力支持结合所请求的目标解读观测到的场景，并预测合适的导航路径。模型输出八个未来路点。单独的全身体控制器将这些路点转化为协调的人形机器人运动。随着机器人移动，更新后的相机观测为后续预测提供输入，从而闭合导航与执行之间的回路。",
+                "type": "paragraph"
+              },
+              {
+                "text": "按照以下步骤，在人形机器人导航演示数据上微调机器人检查点，并在闭环仿真中评估目标完成情况。",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "步骤 1：选择任务和机器人检查点",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "定义人形机器人导航任务",
+                "type": "heading"
+              },
+              {
+                "text": "本教程利用人形机器人演示数据，将用于机器人技术的 Alpamayo 2 Edge 检查点适配为人形机器人的室内导航。成功意味着到达导航指令指定的目标。",
+                "type": "paragraph"
+              },
+              {
+                "text": "按照仓库 README 中的说明设置环境并下载检查点。以下步骤假设 EDGE_ROBOTICS_MODEL 指向已下载的模型目录。",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "检查检查点配置",
+                "type": "heading"
+              },
+              {
+                "text": "import os\n\nfrom alpamayo2_edge_robotics.config import Alpamayo2EdgeRoboticsConfig\n\nconfig = Alpamayo2EdgeRoboticsConfig.from_pretrained(os.environ[\"EDGE_ROBOTICS_MODEL\"])\nprint(\"model type: \", config.model_type)\nprint(\"embodiments: \", config.embodiment_names)\nprint(\"waypoints: \", config.action_horizon, \"per prediction, each [forward_m, left_m, yaw_rad]\")",
+                "type": "paragraph"
+              },
+              {
+                "text": "模型预测八个未来路点，每个路点包含 x 位置、y 位置和偏航角，因此输出形状为 8 × 3。预测时域由路点之间的时间间隔决定。x 和 y 位置以米为单位，在机器人本体坐标系中表示，偏航角以弧度为单位。",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "步骤 2：建立机器人检查点的基线",
+                "type": "heading"
+              },
+              {
+                "text": "在后训练之前，在 VLN-CE（连续环境中的视觉与语言导航）上评估机器人检查点。VLN-CE 是一个基准，用于评估在仿真室内环境中遵循自然语言指令到达目标的能力。与在预定义图上导航不同，VLN-CE 要求智能体在连续空间中移动。",
+                "type": "paragraph"
+              },
+              {
+                "text": "本评估使用 SONIC 全身体控制器执行模型预测的路点，并由 MuJoCo 仿真人形机器人的物理特性。评估以闭环方式运行：随着人形机器人移动，模型接收更新后的头部相机观测，并预测下一序列路点。",
+                "type": "paragraph"
+              },
+              {
+                "text": "按照评估 README 中的说明设置评估环境：仿真器环境、VLN-CE 数据和 SONIC 控制器。",
+                "type": "paragraph"
+              },
+              {
+                "text": "从推理仓库根目录运行评估脚本，以建立基线性能：",
+                "type": "paragraph"
+              },
+              {
+                "text": "bash data/g1/setup.sh\nbash evaluation/VLN-CE/scripts/eval_g1.sh \"$EDGE_ROBOTICS_MODEL\"",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "步骤 3：准备人形机器人导航演示数据",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "准备数据",
+                "type": "heading"
+              },
+              {
+                "text": "示例数据随仓库提供，位于 data/g1/dataset：包含 1,992 个回合的 Unitree G1 在 Matterport3D 场景中行走路线的 LeRobot 数据集。每个回合都有一条自然语言指令，并且每一步都包含机器人及其头部相机的位姿以及八个未来路点，格式为步骤 1 中定义的输出格式。该数据集不包含图像。请从您自己的 Matterport3D 场景副本渲染头部相机帧：",
+                "type": "paragraph"
+              },
+              {
+                "text": "export DATASET_DIR=/path/to/rendered_dataset\n\"$HABITAT_PYTHON\" -m a2e_robotics_rendering render-lerobot \\\n--dataset data/g1/dataset --scenes \"$VLNCE_DATA_ROOT/scene_datasets\" --out \"$DATASET_DIR\" \\\n--gpus 0,1,2,3,4,5,6,7",
+                "type": "paragraph"
+              },
+              {
+                "text": "该命令会重新写入数据集，这次包含每一步的帧。在八块 GPU 上大约需要六分钟，占用约 15 GB 磁盘空间。",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "检查一个训练回合",
+                "type": "heading"
+              },
+              {
+                "text": "使用可视化脚本采样一个训练回合，并导出 MP4，展示头部相机帧、导航指令以及机器人沿路线行走的第三人称视角。查看视频，以理解视觉观测和指令与演示动作之间的关系。",
+                "type": "paragraph"
+              },
+              {
+                "text": "\"$HABITAT_PYTHON\" data/g1/episode_video.py --episode-index 501 --out sample.mp4",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "第 4 步：在人形导航演示上进行后训练",
+                "type": "heading"
+              },
+              {
+                "text": "人形导航配方基于 Alpamayo 2 Edge SFT 基础设施构建。它从机器人检查点初始化模型，并在提供的人形演示上微调，使用自然语言导航指令和头部相机历史作为输入，以演示的未来路点作为监督。",
+                "type": "paragraph"
+              },
+              {
+                "text": "后训练从 Alpamayo 2 Edge for robotics SFT 配方运行。按其 README 所述设置其环境，然后在该处执行三个步骤：准备渲染数据集用于训练、训练，并将结果导出为推理包可加载的检查点。训练本身只需一条命令：",
+                "type": "paragraph"
+              },
+              {
+                "text": "# After the recipe README's Installation section, before its prepare command:\nexport MODEL_DIR=\"$EDGE_ROBOTICS_MODEL\" # the checkpoint of Step 1\nexport DATASET_DIR=/path/to/rendered_dataset # the dataset rendered in Step 3\n\n# After the prepare step, train:\ntorchrun --standalone --nproc_per_node 8 -m alpamayo2edge_robotics_sft.train \\\n--config-name sft_indoor \\\nmodel.pretrained_model_name_or_path=\"$EDGE_ROBOTICS_MODEL\" \\\ndata.prepared_dir=\"$PREPARED_DIR\" \\\npaths.output_dir=\"$OUTPUT_DIR/run\"",
+                "type": "paragraph"
+              },
+              {
+                "text": "该脚本加载人形导航训练配置并启动 SFT 运行。监控训练损失，并使用微调后的人形检查点在第 5 步中进行闭环评估。有关环境设置、硬件要求以及自定义训练配置的选项，请参阅配方文档。",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "第 5 步：评估微调后人形检查点的性能",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "比较任务性能",
+                "type": "heading"
+              },
+              {
+                "text": "使用微调后的人形检查点运行相同的闭环 VLN-CE 评估，保持评估回合、初始条件、SONIC 控制器和 MuJoCo 物理设置与第 2 步不变。在推理仓库根目录下，保持第 1 至第 4 步的变量仍已设置：",
+                "type": "paragraph"
+              },
+              {
+                "text": "bash evaluation/VLN-CE/scripts/eval_g1.sh \"$EXPORT_DIR\" --out outputs/g1-eval-finetuned",
+                "type": "paragraph"
+              },
+              {
+                "text": "比较任务成功率，以评估后训练后人形机器人是否更频繁地安全到达目标。",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "查看匹配的 rollout",
+                "type": "heading"
+              },
+              {
+                "text": "使用相同的场景、起始位置和导航指令，比较来自机器人检查点和微调后人形检查点的 rollout 视频。为识别仍需改进的行为，查看人形机器人如何遵循指令路线、响应转向并接近目标。",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "第 6 步：为在 NVIDIA Jetson Thor 上部署准备微调后人形检查点",
+                "type": "heading"
+              },
+              {
+                "text": "微调后的人形检查点基于 Alpamayo 2 Edge 构建，可使用其加速工作流作为部署起点。有关模型导出、量化和优化推理，请参阅 Alpamayo 2 Edge 加速配方，并根据你的检查点和目标平台调整配置。",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "使用 Alpamayo 2 Edge 的越野驾驶任务",
+                "type": "heading"
+              },
+              {
+                "text": "Alpamayo 2 Edge 可适配越野车辆导航，涵盖接近并停止动作以及坡道和多样地形行驶。本节展示使用 Alpamayo 2 Edge 检查点的两个仿真示例：在采石场的零样本评测，以及针对矿区的后训练。这些环境在 NVIDIA Isaac Sim 中创建，并放置了此类场景常用的车辆，车辆动力学使用 NVIDIA Newton 仿真。本节还展示了 MoE 训练配方如何通过学习到的路由机制，纳入一个在 TartanDrive 上微调的越野专家。",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "建筑：在采石场评测接近并停止行为",
+                "type": "heading"
+              },
+              {
+                "text": "为接近并停止任务生成了真值轨迹，并用于在未进行任务特定后训练的情况下评测 Alpamayo 2 Edge。模型在闭环仿真中评测，其中预测轨迹引导车辆运动并影响后续观测。",
+                "type": "paragraph"
+              },
+              {
+                "text": "尽管未在越野数据集上训练，Alpamayo 2 Edge 在仿真建筑任务中展现了零样本导航能力，覆盖光照、接近角度、起始距离和方向的变化。视频 4 展示了接近并停止任务。在低角度阳光、强阳光和阴天条件下，平均最小平均位移误差（minADE@6）为 0.335 米，最小最终位移误差（minFDE@6）为 0.828 米。对于每项指标，“@6”表示六条预测轨迹中的最低误差。",
+                "type": "paragraph"
+              },
+              {
+                "text": "开发者可使用已发布的 SFT 配方，在自己的数据上进行后训练，进一步提升任务特定性能。例如，Caterpillar 使用仿真与真实世界演示的组合，针对其一款知名工程机械对 Alpamayo 2 Edge 进行了后训练。",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "采矿：通过后训练适应挑战性地形",
+                "type": "heading"
+              },
+              {
+                "text": "在采矿环境中，坡道和地形变化带来了挑战，适合通过任务特定适配来应对。在 Isaac Sim 中生成了约 60 个带真值轨迹的场景，变化起始位置、接近角度、光照和其他条件，并使用 Alpamayo 2 Edge 监督微调（SFT）配方对驾驶检查点进行后训练。闭环评测显示，后训练帮助车辆到达目标。",
+                "type": "paragraph"
+              },
+              {
+                "text": "如视频 5 所示，模型成功导航该场景。仅在 60 个训练场景上训练 3 个 epoch 后，模型的平均验证 minADE 下降了 67%，从 1.61 米降至 0.53 米。这些结果表明，Alpamayo 2 Edge 能以合理的数据和算力有效适配越野任务。结合已发布的 SFT 配方，开发者可将此工作流应用于自己的具身形态和环境。",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "将越野专家与学习到的路由器集成",
+                "type": "heading"
+              },
+              {
+                "text": "上述后训练示例展示了开发者如何使用已发布的 SFT 配方，以适度的数据和算力将 Alpamayo 2 Edge 适配到自己的越野任务、具身形态和环境。在下面单独的 TartanDrive 实验中，一个专用于越野驾驶的检查点在其最初训练的道路驾驶上损失了精度。当单一模型必须处理多个环境或域时，开发者可使用事后混合专家（MoE）训练配方，通过学习到的路由器组合分别微调的专家的额外技能。",
+                "type": "paragraph"
+              },
+              {
+                "text": "以下实验评估 Alpamayo 2 Edge 事后 MoE 训练配方能否在保留 SFT 专家大部分越野增益的同时，恢复相当一部分道路精度。此 MoE 示例中的越野专家基于原始 Alpamayo 2 Edge 驾驶检查点在 TartanDrive 上微调。",
+                "type": "paragraph"
+              },
+              {
+                "text": "在此实验中，通过测量前 5 秒内的最小平均位移误差（minADE@6），将预测轨迹与真值轨迹进行比较。",
+                "type": "paragraph"
+              },
+              {
+                "text": "对于每个观测，“@6”表示在六条预测轨迹中取最低的平均 XY 距离误差。数值越低越好，单位为米。图 4 和图 5 显示，在 3,144 个 TartanDrive 2.0 验证观测上，MoE 相对基础检查点将 TartanDrive minADE 降低了 13.0%。在 NVIDIA Physical AI Open Datasets 的自动驾驶车辆数据集上，MoE 在 1,055 个验证观测上相对越野专家将 minADE 降低了 5.6%。这些结果表明，在保留越野增益的同时恢复了道路精度。",
+                "type": "paragraph"
+              },
+              {
+                "text": "（原文配图未能获取：TartanDrive 2.0 minADE@6 柱状图：基础驾驶检查点 2.2296 米；越野 SFT 专家 1.8831 米；top-1 MoE 1.9399 米。越低越好。）",
+                "type": "paragraph"
+              },
+              {
+                "text": "道路评估考察 MoE 是否恢复了越野 SFT 后损失的部分轨迹精度。",
+                "type": "paragraph"
+              },
+              {
+                "text": "（原文配图未能获取：NVIDIA Physical AI Open Datasets 自动驾驶车辆数据集上的道路 minADE@6 柱状图：基础驾驶检查点 0.7439 米；越野 SFT 专家 0.8838 米；top-1 MoE 0.8347 米。越低越好。）",
+                "type": "paragraph"
+              },
+              {
+                "text": "该方案在相同观测上评估基础检查点、越野 SFT 专家和 top-1 MoE，并在每个数据集内采用匹配的采样设置。TartanDrive 使用两个物理立体相机，每个相机五帧因果帧，而道路数据集使用其原生六相机输入、共 22 张图像。两者均使用 20 个历史位姿以及仅轨迹的训练和评估，不使用导航或因果链（CoC）监督。评估使用原生 10 步欧拉流匹配采样器生成六条候选轨迹。",
+                "type": "paragraph"
+              },
+              {
+                "text": "视频 6 和 7 展示了 MoE 平衡道路与越野轨迹预测的能力。在道路数据集上，MoE 比越野 SFT 专家更准确地跟随记录轨迹；在 TartanDrive 上，它优于基础 Alpamayo 2 Edge 模型。",
+                "type": "paragraph"
+              },
+              {
+                "text": "完整工作流（包括专家训练、路由器拟合、校准和评估）请参见 Alpamayo 2 Edge MoE 训练方案。",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "开始使用",
+                "type": "heading"
+              },
+              {
+                "text": "对于非车辆导航，请从人形机器人导航后训练方案和 Alpamayo 2 Edge for robotics 检查点开始。使用相同的闭环评估设置比较机器人检查点和微调后的人形机器人检查点。",
+                "type": "paragraph"
+              },
+              {
+                "text": "对于越野驾驶任务，请参见 Alpamayo 2 Edge SFT 方案和 MoE 方案。",
+                "type": "paragraph"
+              },
+              {
+                "text": "对于部署，请以 Alpamayo 2 Edge 加速方案作为您的检查点和目标平台的起点。",
+                "type": "paragraph"
+              },
+              {
+                "text": "浏览 Jetson AI Lab 获取更多优化和部署资源。",
+                "type": "paragraph"
+              },
+              {
+                "text": "浏览 NVIDIA Alpamayo Developer Hub 获取方案和开发者示例。",
+                "type": "paragraph"
+              },
+              {
+                "text": "在 NVIDIA Alpamayo 概览中了解更多关于该模型系列的信息，并加入 Alpamayo 开发者论坛讨论您的实现。",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "致谢",
+                "type": "heading"
+              },
+              {
+                "text": "Yu Wang、Shuhan Tan、Yuxin Chen、Yuxiao Chen、Wenyan Cong、Zheng Lian、Yulong Cao、Wenjie Luo、Yan Wang、Boris Ivanovic、Marco Pavone 和 Wonsik Han 对本文章有所贡献。",
+                "type": "paragraph"
+              },
+              {
+                "text": "通过观看 NVIDIA GTC Washington, D.C. 焦点会议直播，了解此新闻及更多内容。",
+                "type": "paragraph"
+              }
+            ],
+            "label": "中文"
+          }
+        },
+        "schemaVersion": 1,
+        "sourceLanguage": "en",
+        "translationStatus": "complete",
+        "updatedAt": "2026-12-03T23:02:27.121193+00:00"
+      },
+      "axes": {
+        "ACT": 4,
+        "EVI": 5,
+        "IMP": 6,
+        "NOV": 6,
+        "REL": 7
+      },
+      "disclosureRole": "primary",
+      "eventType": "technology",
+      "evidence": [
+        {
+          "quote": "Navigation is the first step toward a larger goal: a generalized reasoning-based",
+          "sourceURL": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/"
+        }
+      ],
+      "factKey": null,
+      "fetchedAt": "2026-12-03T22:05:54.785854+00:00",
+      "id": "robot-b1ace0541b87b519a1480866",
+      "publishedAt": "2026-12-03T15:00:00+00:00",
+      "reason": "属具身VLA导航模型技术进展，机器人价值链位置明确；但验证多为仿真闭环与厂商自测，人形仅仿真、无付费部署，故EVI与ACT中等。；存在待复核项",
+      "relatedSources": [],
+      "relevance": "PASS",
+      "score": 59,
+      "selected": false,
+      "sourceCredibility": "A",
+      "sourceId": "robot-nvidia",
+      "sourceMode": "SIGNAL",
+      "sourceName": "NVIDIA Robotics",
+      "sourceTier": "T1",
+      "sourceType": "research",
+      "sourceURL": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/",
+      "status": "review",
+      "summary": "英伟达发布面向机器人的Alpamayo 2 Edge，20亿参数VLA导航模型，支持人形、AMR、四足等形态，输出8个路点。公司称在VLN-CE闭环仿真中评测人形导航，并提供SFT与MoE训练配方；越野场景在Isaac Sim仿真验证，Caterpillar称用其数据后训练。",
+      "tags": [
+        "具身模型与数据"
+      ],
+      "title": "Enable Reasoning-Based Robotic Navigation with NVIDIA Alpamayo",
+      "verification": {
+        "contentHash": "e3bf71852d4ef0c0d9e5a2bc9bdee51682784e55d38f3dce1e9fe5aa2738ca00",
+        "publisherDateVerified": true
+      }
+    },
     {
       "axes": {
         "ACT": 4,
@@ -71,7 +1581,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-02T22:06:19.652723+00:00",
+      "fetchedAt": "2026-12-03T22:06:47.532000+00:00",
       "id": "robot-80a442b779184cb31b008603",
       "publishedAt": "2026-11-30T23:52:58+00:00",
       "reason": "属机器人感知与数据接入的技术/产品雏形，与具身智能相关；但为个人博客自述，无性能指标、实机验证或客户部署，证据强度与可行动性有限。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
@@ -93,7 +1603,7 @@
       ],
       "title": "I spent Thanksgiving break turning ordinary sensors into intelligent ROS 2 network nodes! 🤖",
       "verification": {
-        "contentHash": "6600ed9b93f99ae1cc9dc432c67a3b353e78d3a9f8c9af0f45fc21aeafb24cfa",
+        "contentHash": "d84ac8e6a8285904d83b6ea07fb643da32e1900ac979c9d89f89f69a5833ea02",
         "publisherDateVerified": true
       }
     },
@@ -118,7 +1628,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-02T22:06:21.558376+00:00",
+      "fetchedAt": "2026-12-03T22:06:49.451128+00:00",
       "id": "robot-7e26b71a940c455ff12a35e2",
       "publishedAt": "2026-11-30T16:02:31+00:00",
       "reason": "属机器人现场数据记录与可复现性工具，明确 ROS 2 与实机测试，但为作者自述、pre-1.0、无量化指标与客户部署，影响限于工程效率。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
@@ -140,7 +1650,7 @@
       ],
       "title": "ROS F.A.I.R.y: a dashcam for your robot's field missions (ROS 2 Jazzy)",
       "verification": {
-        "contentHash": "50ffd3b5d89d70d260a33e2a6100aa709227781ffcb7fb1bac23b1757fb6c0ed",
+        "contentHash": "5583b6fb447a19d98b1f0f627d44c1f87576fbc45d20941162bab09c9c6cbac6",
         "publisherDateVerified": true
       }
     },
@@ -161,7 +1671,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-02T22:06:22.458360+00:00",
+      "fetchedAt": "2026-12-03T22:06:50.366130+00:00",
       "id": "robot-402e12a2165eae6793d14c3e",
       "publishedAt": "2026-11-30T16:01:03+00:00",
       "reason": "属机器人仿真模型数据质量分析，有具体数字与上游合并说法，但为作者自述、单一来源，未独立验证，影响限于仿真与控制器调参。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
@@ -183,7 +1693,7 @@
       ],
       "title": "Robot models vs their makers' own specs: 121 of nearly 400 companies' models didn't match, and some fixes are merged upstream",
       "verification": {
-        "contentHash": "f00d100f6b0a833dccf022d8f4257e629141e69b6f34ead1fbee055d9f49b169",
+        "contentHash": "1a1f4adf046489579683a0b7f2236d56d100fb51c783897ead32201b058b2ad2",
         "publisherDateVerified": true
       }
     },
@@ -204,7 +1714,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-02T22:06:23.419593+00:00",
+      "fetchedAt": "2026-12-03T22:06:51.318867+00:00",
       "id": "robot-c1ea6aa63ab4336952901c8b",
       "publishedAt": "2026-11-30T15:49:28+00:00",
       "reason": "材料披露开源遥操作软件包及其功能，属机器人控制软件技术进展；仅作者自述与演示，无量化指标或商业部署，影响有限。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
@@ -226,7 +1736,7 @@
       ],
       "title": "Teleop2servo: gamepad and keyboard teleoperation for MoveIt 2 Servo",
       "verification": {
-        "contentHash": "23fd8089ce0182993e57d620030441baa7c4b225a0c2eadd1c0101987ec2bfe9",
+        "contentHash": "986cdbab056a5415e142e37c40a5096d83c378a80fdc9debb0de656713d534bc",
         "publisherDateVerified": true
       }
     },
@@ -251,7 +1761,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-03T04:04:27.643582+00:00",
+      "fetchedAt": "2026-12-03T22:06:53.185992+00:00",
       "id": "robot-6ea17111a5b93fe11507fd48",
       "publishedAt": "2026-11-30T07:31:28+00:00",
       "reason": "属机器人开发工具类产品更新，与ROS 2机器人操作直接相关；但为开发者自述，功能演示基于仿真，无实机验证、客户部署或量化指标，影响限于工具生态。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
@@ -273,7 +1783,7 @@
       ],
       "title": "VizMini2: RViz and ROS 2 tools on your phone and PC, now open source, no account, no ads",
       "verification": {
-        "contentHash": "65f96d580704864f919b386e5c2f8e81132a58656326b3b6412a5244646c14a7",
+        "contentHash": "90f5ccc0c5b78fa125afe3aedbc4c0f4b21582fc9dcc7439098132e6e88bd7fe",
         "publisherDateVerified": true
       }
     },
@@ -298,7 +1808,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-03T04:04:28.575007+00:00",
+      "fetchedAt": "2026-12-03T22:06:54.086624+00:00",
       "id": "robot-26b903e0bbca6dce8fc33d5c",
       "publishedAt": "2026-11-30T01:19:57+00:00",
       "reason": "属开源爱好者实机演示，有明确整机、舵机与ROS 2控制细节，但无量化指标、无客户部署，仅个人视频验证，故证据与可行动性偏低。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
@@ -320,7 +1830,7 @@
       ],
       "title": "Cubic Doggo 14A Googboi: An open-source quadruped carrying an SO-101 arm",
       "verification": {
-        "contentHash": "900acbbe773f52746e8f332aa416801166dfd1cd559cff486f990b2c62b692cf",
+        "contentHash": "b9e37676b5430f6f6f876dd5e4ac528d31bee2c7f2def78735cf51016ef89bf0",
         "publisherDateVerified": true
       }
     },
@@ -345,7 +1855,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-03T04:04:29.460055+00:00",
+      "fetchedAt": "2026-12-03T22:06:54.968392+00:00",
       "id": "robot-92922072246a076b37bbcbc0",
       "publishedAt": "2026-11-30T00:37:36+00:00",
       "reason": "属机器人运动规划软件与仿真测试工具更新，价值链位置明确；但仅为开源发布与演示，无量化指标、无客户部署或付费验证，影响有限。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
@@ -367,7 +1877,7 @@
       ],
       "title": "batchplan-ros update: workcell collisions, planner controls, and batchplan 0.15",
       "verification": {
-        "contentHash": "250815460774d9ce024e35c44a38164d36301a0e29dd8c906e5cce88539993c9",
+        "contentHash": "92db07123a5b1f2b760d456f9f2a59caf30cb818063129ab7da9b043c3d9095f",
         "publisherDateVerified": true
       }
     },
@@ -2072,12 +3582,12 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.agibot.com/news",
       "continuation": [
-        "https://www.agibot.com/news?page=12",
-        "https://www.agibot.com/news?page=5",
         "https://www.agibot.com/news?page=3",
         "https://www.agibot.com/news?page=2",
         "https://www.agibot.com/news?page=10",
-        "https://www.agibot.com/news?page=8"
+        "https://www.agibot.com/news?page=8",
+        "https://www.agibot.com/news?page=13",
+        "https://www.agibot.com/news?page=6"
       ],
       "credibility": "A",
       "discovered": 0,
@@ -2088,7 +3598,7 @@
       "fetched": 0,
       "id": "robot-agibot",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T10:03:20.922728+00:00",
+      "lastCheckedAt": "2026-12-03T22:05:33.723111+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -2165,7 +3675,7 @@
       "fetched": 0,
       "id": "robot-unitree",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T10:03:20.923168+00:00",
+      "lastCheckedAt": "2026-12-03T22:05:33.724006+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -2204,7 +3714,7 @@
       "fetched": 0,
       "id": "robot-ubtech",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T10:03:22.682285+00:00",
+      "lastCheckedAt": "2026-12-03T22:05:35.514144+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -2227,18 +3737,25 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.figure.ai/news",
       "continuation": [
-        "https://www.figure.ai/news"
+        "https://www.figure.ai/news/f-03-battery-development",
+        "https://www.figure.ai/news/scaling-helix-logistics",
+        "https://www.figure.ai/news/reinforcement-learning-walking"
       ],
       "credibility": "A",
-      "discovered": 0,
+      "discovered": 21,
       "eligible": 0,
       "enabled": true,
-      "errorReason": null,
-      "errors": [],
-      "fetched": 3,
+      "errorReason": "request_budget_reached",
+      "errors": [
+        {
+          "reason": "request_budget_reached",
+          "url": "https://www.figure.ai/news/f-03-battery-development"
+        }
+      ],
+      "fetched": 18,
       "id": "robot-figure",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T10:03:22.849026+00:00",
+      "lastCheckedAt": "2026-12-03T22:05:35.689763+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -2277,7 +3794,7 @@
       "fetched": 0,
       "id": "robot-physical-intelligence",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T14:05:49.419093+00:00",
+      "lastCheckedAt": "2026-12-03T22:05:41.953173+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -2356,6 +3873,10 @@
         },
         {
           "reason": "publication_date_missing",
+          "url": "https://www.agilityrobotics.com/content/asylon-robotics-wins-multi-million-dollar-u-s-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections"
+        },
+        {
+          "reason": "publication_date_missing",
           "url": "https://www.agilityrobotics.com/content/agility-robotics-evolves-executive-leadership-team-to-support-next-phase-of-growth-as-a-public-company"
         },
         {
@@ -2365,16 +3886,12 @@
         {
           "reason": "publication_date_missing",
           "url": "https://www.agilityrobotics.com/content/agility-becomes-first-u-s-publicly-listed-pure-play-humanoid-robotics-company-begins-trading-today-on-nasdaq-as-aglt"
-        },
-        {
-          "reason": "publication_date_missing",
-          "url": "https://www.agilityrobotics.com/content/agility-robotics-and-churchill-capital-corp-xi-complete-business-combination"
         }
       ],
       "fetched": 16,
       "id": "robot-agility",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T10:03:24.378742+00:00",
+      "lastCheckedAt": "2026-12-03T22:05:42.045459+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -2411,9 +3928,9 @@
       "fetched": 12,
       "id": "robot-boston-dynamics",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T10:03:28.850707+00:00",
+      "lastCheckedAt": "2026-12-03T22:05:43.926414+00:00",
       "lastPublishedAt": "2026-12-02T14:43:57+00:00",
-      "lastSuccessAt": "2026-12-03T10:03:31.817029+00:00",
+      "lastSuccessAt": "2026-12-03T22:05:45.413503+00:00",
       "mode": "SIGNAL",
       "name": "Boston Dynamics",
       "publisher": "Boston Dynamics",
@@ -2484,7 +4001,7 @@
       "fetched": 10,
       "id": "robot-1x",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T10:03:34.031063+00:00",
+      "lastCheckedAt": "2026-12-03T22:05:46.494768+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -2504,26 +4021,21 @@
     {
       "collectionMethod": "direct",
       "collectionPriority": "P0",
-      "collectionStatus": "partial",
+      "collectionStatus": "healthy",
       "collectionUrl": "https://developer.nvidia.com/blog/category/robotics/",
       "continuation": [],
       "credibility": "A",
       "discovered": 100,
-      "eligible": 0,
+      "eligible": 1,
       "enabled": true,
-      "errorReason": "no_recent_valid_content",
-      "errors": [
-        {
-          "reason": "no_recent_valid_content",
-          "url": "https://developer.nvidia.com/blog/category/robotics/"
-        }
-      ],
-      "fetched": 0,
+      "errorReason": null,
+      "errors": [],
+      "fetched": 1,
       "id": "robot-nvidia",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T14:05:49.419546+00:00",
-      "lastPublishedAt": null,
-      "lastSuccessAt": null,
+      "lastCheckedAt": "2026-12-03T22:05:49.442935+00:00",
+      "lastPublishedAt": "2026-12-03T15:00:00+00:00",
+      "lastSuccessAt": "2026-12-03T22:05:54.785854+00:00",
       "mode": "SIGNAL",
       "name": "NVIDIA Robotics",
       "publisher": "NVIDIA Robotics",
@@ -2534,7 +4046,7 @@
       "status": "complete",
       "subsector": "具身模型与数据",
       "tier": "T1",
-      "trialItems": 6,
+      "trialItems": 7,
       "truncated": false,
       "verificationUrl": "https://developer.nvidia.com/blog/category/robotics/"
     },
@@ -2544,47 +4056,101 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.leaderobot.com/",
       "continuation": [
-        "https://www.leaderobot.com/"
+        "https://www.leaderobot.com/news/10264",
+        "https://www.leaderobot.com/news/10259",
+        "https://www.leaderobot.com/news/7800",
+        "https://www.leaderobot.com/news/7790",
+        "https://www.leaderobot.com/news/7788",
+        "https://www.leaderobot.com/news/7784",
+        "https://www.leaderobot.com/news/7778"
       ],
       "credibility": "B",
-      "discovered": 0,
+      "discovered": 25,
       "eligible": 0,
       "enabled": true,
       "errorReason": "publication_date_missing",
       "errors": [
         {
           "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10344"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10343"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10342"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10341"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10340"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10339"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10338"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10323"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10318"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10313"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10312"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10337"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10336"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10315"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10314"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10309"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10308"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.leaderobot.com/news/10276"
+        },
+        {
+          "reason": "request_budget_reached",
           "url": "https://www.leaderobot.com/news/10264"
-        },
-        {
-          "reason": "publication_date_missing",
-          "url": "https://www.leaderobot.com/news/10259"
-        },
-        {
-          "reason": "publication_date_missing",
-          "url": "https://www.leaderobot.com/news/7800"
-        },
-        {
-          "reason": "publication_date_missing",
-          "url": "https://www.leaderobot.com/news/7790"
-        },
-        {
-          "reason": "publication_date_missing",
-          "url": "https://www.leaderobot.com/news/7788"
-        },
-        {
-          "reason": "publication_date_missing",
-          "url": "https://www.leaderobot.com/news/7784"
-        },
-        {
-          "reason": "publication_date_missing",
-          "url": "https://www.leaderobot.com/news/7778"
         }
       ],
-      "fetched": 7,
+      "fetched": 18,
       "id": "robot-leaderobot",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T14:05:49.500749+00:00",
+      "lastCheckedAt": "2026-12-03T22:05:50.133767+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -2602,7 +4168,6 @@
       "verificationUrl": "https://www.leaderobot.com/"
     },
     {
-      "cacheHits": 13,
       "collectionMethod": "direct",
       "collectionPriority": "P0",
       "collectionStatus": "healthy",
@@ -2614,12 +4179,12 @@
       "enabled": true,
       "errorReason": null,
       "errors": [],
-      "fetched": 2,
+      "fetched": 15,
       "id": "robot-zhidx",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T14:05:50.414273+00:00",
+      "lastCheckedAt": "2026-12-03T22:05:54.787192+00:00",
       "lastPublishedAt": "2026-12-03T18:24:21+08:00",
-      "lastSuccessAt": "2026-12-03T14:06:05.730520+00:00",
+      "lastSuccessAt": "2026-12-03T22:06:19.477098+00:00",
       "mode": "SIGNAL",
       "name": "智东西·机器人前瞻",
       "publisher": "智东西",
@@ -2630,7 +4195,7 @@
       "status": "complete",
       "subsector": "产业媒体",
       "tier": "T2",
-      "trialItems": 78,
+      "trialItems": 79,
       "truncated": false,
       "verificationUrl": "https://www.zhidx.com/p/category/%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%97%A0%E4%BA%BA%E6%9C%BA"
     },
@@ -2794,7 +4359,7 @@
       "fetched": 12,
       "id": "robot-universal-robots",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T10:04:03.990482+00:00",
+      "lastCheckedAt": "2026-12-03T22:06:19.478275+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -2860,6 +4425,10 @@
       "errors": [
         {
           "reason": "article_body_incomplete",
+          "url": "https://schunk.com/us/en/news/-quot-only-the-hand-makes-physical-ai-productive-quot-/42112"
+        },
+        {
+          "reason": "article_body_incomplete",
           "url": "https://schunk.com/us/en/news/high-dynamics-in-a-small-space/41984"
         },
         {
@@ -2893,16 +4462,12 @@
         {
           "reason": "article_body_incomplete",
           "url": "https://schunk.com/us/en/news/schunk-and-bosch-launch-development-cooperation-for-humanoid-robot-hands/39424"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://schunk.com/us/en/news/bundled-strength-for-ai-powered-robotics-/38784"
         }
       ],
       "fetched": 0,
       "id": "robot-schunk",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T10:04:06.626711+00:00",
+      "lastCheckedAt": "2026-12-03T22:06:22.880070+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -2927,16 +4492,16 @@
       "continuation": [],
       "credibility": "A",
       "discovered": 10,
-      "eligible": 1,
+      "eligible": 2,
       "enabled": true,
       "errorReason": null,
       "errors": [],
-      "fetched": 1,
+      "fetched": 2,
       "id": "robot-robotiq",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T10:04:07.385544+00:00",
-      "lastPublishedAt": "2026-11-30T16:09:13+00:00",
-      "lastSuccessAt": "2026-12-03T10:04:08.813651+00:00",
+      "lastCheckedAt": "2026-12-03T22:06:24.692509+00:00",
+      "lastPublishedAt": "2026-12-03T15:37:42+00:00",
+      "lastSuccessAt": "2026-12-03T22:06:25.925236+00:00",
       "mode": "SIGNAL",
       "name": "Robotiq",
       "publisher": "Robotiq",
@@ -2947,7 +4512,7 @@
       "status": "complete",
       "subsector": "核心零部件",
       "tier": "T1",
-      "trialItems": 5,
+      "trialItems": 6,
       "truncated": false,
       "verificationUrl": "https://blog.robotiq.com/"
     },
@@ -2971,7 +4536,7 @@
       "fetched": 10,
       "id": "robot-harmonic-drive",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T10:04:08.814615+00:00",
+      "lastCheckedAt": "2026-12-03T22:06:25.926236+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -3032,7 +4597,7 @@
       "fetched": 0,
       "id": "robot-ifr",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T14:06:01.568934+00:00",
+      "lastCheckedAt": "2026-12-03T22:06:36.303245+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -3054,78 +4619,24 @@
       "collectionPriority": "P1",
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://deepmind.google/blog/",
-      "continuation": [],
+      "continuation": [
+        "https://deepmind.google/blog/"
+      ],
       "credibility": "A",
-      "discovered": 16,
+      "discovered": 0,
       "eligible": 0,
       "enabled": true,
       "errorReason": "unsupported_content_encoding",
       "errors": [
         {
           "reason": "unsupported_content_encoding",
-          "url": "https://deepmind.google/blog/alphaearth-foundations-helps-map-our-planet-in-unprecedented-detail/"
-        },
-        {
-          "reason": "listing_title_mismatch",
-          "url": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/"
-        },
-        {
-          "reason": "listing_title_mismatch",
-          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
-        },
-        {
-          "reason": "listing_title_mismatch",
-          "url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/"
-        },
-        {
-          "reason": "listing_title_mismatch",
-          "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/"
-        },
-        {
-          "reason": "listing_title_mismatch",
-          "url": "https://deepmind.google/blog/opening-the-datasets-behind-our-ai-weather-models/"
-        },
-        {
-          "reason": "listing_title_mismatch",
-          "url": "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/"
-        },
-        {
-          "reason": "unsupported_content_encoding",
-          "url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/"
-        },
-        {
-          "reason": "listing_title_mismatch",
-          "url": "https://deepmind.google/blog/introducing-alphaproof-code/"
-        },
-        {
-          "reason": "unsupported_content_encoding",
-          "url": "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity/"
-        },
-        {
-          "reason": "listing_title_mismatch",
-          "url": "https://deepmind.google/blog/speeding-up-planning-decisions-with-ai/"
-        },
-        {
-          "reason": "listing_title_mismatch",
-          "url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/"
-        },
-        {
-          "reason": "unsupported_content_encoding",
-          "url": "https://deepmind.google/blog/beyond-tree-cover-mapping-the-worlds-forest-types/"
-        },
-        {
-          "reason": "listing_title_mismatch",
-          "url": "https://deepmind.google/blog/accelerating-antimicrobial-discovery/"
-        },
-        {
-          "reason": "listing_title_mismatch",
-          "url": "https://deepmind.google/blog/on-device-ai-scam-detection-mddi/"
+          "url": "https://deepmind.google/blog/"
         }
       ],
-      "fetched": 12,
+      "fetched": 0,
       "id": "robot-deepmind",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T14:06:05.737126+00:00",
+      "lastCheckedAt": "2026-12-03T22:06:42.379042+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -3139,11 +4650,10 @@
       "subsector": "具身模型与数据",
       "tier": "T1",
       "trialItems": 0,
-      "truncated": false,
+      "truncated": true,
       "verificationUrl": "https://deepmind.google/blog/"
     },
     {
-      "cacheHits": 3,
       "collectionMethod": "direct",
       "collectionPriority": "P1",
       "collectionStatus": "healthy",
@@ -3155,12 +4665,12 @@
       "enabled": true,
       "errorReason": null,
       "errors": [],
-      "fetched": 1,
+      "fetched": 4,
       "id": "robot-huggingface",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T14:06:06.664517+00:00",
-      "lastPublishedAt": "2026-12-02T15:59:23+00:00",
-      "lastSuccessAt": "2026-12-03T14:06:08.412118+00:00",
+      "lastCheckedAt": "2026-12-03T22:06:42.399791+00:00",
+      "lastPublishedAt": "2026-12-03T15:55:32+00:00",
+      "lastSuccessAt": "2026-12-03T22:06:46.382127+00:00",
       "mode": "SIGNAL",
       "name": "Hugging Face 机器人研究博客",
       "publisher": "Hugging Face",
@@ -3171,7 +4681,7 @@
       "status": "complete",
       "subsector": "具身模型与数据",
       "tier": "T1",
-      "trialItems": 29,
+      "trialItems": 30,
       "truncated": false,
       "verificationUrl": "https://huggingface.co/blog"
     },
@@ -3197,7 +4707,7 @@
       "fetched": 0,
       "id": "robot-ieee-spectrum",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-03T14:06:08.415186+00:00",
+      "lastCheckedAt": "2026-12-03T22:06:45.070597+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -4747,7 +6257,7 @@
       "filtered": 12,
       "id": "robot-open_source-4aa34d6cef65b2",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T14:06:08.495340+00:00",
+      "lastCheckedAt": "2026-12-03T22:06:45.157159+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -4769,35 +6279,21 @@
       "collectionPriority": "P1",
       "collectionStatus": "partial",
       "continuation": [
-        "https://discourse.openrobotics.org/t/i-spent-thanksgiving-break-turning-ordinary-sensors-into-intelligent-ros-2-network-nodes/60442",
-        "https://discourse.openrobotics.org/t/new-packages-for-kilted-kaiju-2026-11-30/60441",
-        "https://discourse.openrobotics.org/t/ros-f-a-i-r-y-a-dashcam-for-your-robots-field-missions-ros-2-jazzy/60430",
-        "https://discourse.openrobotics.org/t/robot-models-vs-their-makers-own-specs-121-of-nearly-400-companies-models-didnt-match-and-some-fixes-are-merged-upstream/60428",
-        "https://discourse.openrobotics.org/t/teleop2servo-gamepad-and-keyboard-teleoperation-for-moveit-2-servo/60425",
-        "https://discourse.openrobotics.org/t/announcement-of-the-upcoming-meeting-on-7-december/60424",
-        "https://discourse.openrobotics.org/t/vizmini2-rviz-and-ros-2-tools-on-your-phone-and-pc-now-open-source-no-account-no-ads/60414",
-        "https://discourse.openrobotics.org/t/cubic-doggo-14a-googboi-an-open-source-quadruped-carrying-an-so-101-arm/60412",
-        "https://discourse.openrobotics.org/t/batchplan-ros-update-workcell-collisions-planner-controls-and-batchplan-0-15/60411",
         "https://discourse.openrobotics.org/latest.rss"
       ],
       "credibility": "B",
       "discovered": 0,
-      "eligible": 11,
+      "eligible": 9,
       "enabled": true,
-      "errorReason": "request_budget_reached",
-      "errors": [
-        {
-          "reason": "request_budget_reached",
-          "url": "https://discourse.openrobotics.org/t/i-spent-thanksgiving-break-turning-ordinary-sensors-into-intelligent-ros-2-network-nodes/60442"
-        }
-      ],
+      "errorReason": null,
+      "errors": [],
       "fallbackUrl": "https://discourse.ros.org/latest.rss",
-      "fetched": 11,
+      "fetched": 9,
       "id": "robot-open_source-1040113abe1b14",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-03T14:06:09.308244+00:00",
+      "lastCheckedAt": "2026-12-03T22:06:45.915069+00:00",
       "lastPublishedAt": "2026-12-03T09:43:05+00:00",
-      "lastSuccessAt": "2026-12-03T14:06:21.616006+00:00",
+      "lastSuccessAt": "2026-12-03T22:06:54.968392+00:00",
       "mode": "SIGNAL",
       "name": "ROS（测试）",
       "publisher": "ROS",
@@ -5488,6 +6984,6 @@
       "verificationUrl": "https://www.gree.com/"
     }
   ],
-  "updatedAt": "2026-12-03T14:07:21.485016+00:00",
+  "updatedAt": "2026-12-03T23:02:27.121193+00:00",
   "windowDays": 7
 }
