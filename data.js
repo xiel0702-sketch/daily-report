@@ -1,6 +1,10 @@
 // 投研日报数据
 const REPORT_DATA = [
-  {"date":"2026-12-06","coverage":"2026-12-05","file":"reports/2026-12-06.md"},
+  {
+    "date": "2026-12-07",
+    "coverage": "2026-11-30 至 2026-12-06（三板块初版）",
+    "file": "reports/2026-12-07.md"
+  },
   {
     "date": "2026-12-06",
     "coverage": "2026-12-05",
@@ -12,24 +16,9 @@ const REPORT_DATA = [
     "file": "reports/2026-12-05.md"
   },
   {
-    "date": "2026-12-05",
-    "coverage": "2026-12-04",
-    "file": "reports/2026-12-05.md"
-  },
-  {
     "date": "2026-12-04",
     "coverage": "2026-12-03",
     "file": "reports/2026-12-04.md"
-  },
-  {
-    "date": "2026-12-04",
-    "coverage": "2026-12-03",
-    "file": "reports/2026-12-04.md"
-  },
-  {
-    "date": "2026-12-03",
-    "coverage": "2026-12-02",
-    "file": "reports/2026-12-03.md"
   },
   {
     "date": "2026-12-03",
