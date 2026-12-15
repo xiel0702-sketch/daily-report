@@ -1,11 +1,11 @@
 {
   "complete": false,
   "counts": {
-    "archived": 29,
-    "assessed": 15,
-    "blocked": 19,
-    "cached": 47,
-    "collected": 62,
+    "archived": 30,
+    "assessed": 8,
+    "blocked": 20,
+    "cached": 57,
+    "collected": 65,
     "invalid": 0,
     "pending": 4
   },
@@ -200,7 +200,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-14T14:05:15.812201+00:00"
+        "updatedAt": "2026-12-14T23:00:00.940740+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -249,13 +249,13 @@
       }
     },
     {
-      "articleBody": "2026-12-14\n\n0 点赞\n\n1043 浏览\n\n过去一年，Agent成为AI行业的关键词，多Agent协同也逐渐成为新的工作模式。但Agent越多，管理多个会话、上下文和任务进度的负担也随之增加，人的协调能力反而成为新的瓶颈。针对这个问题，DeepSeek公开了一个叫做 Super Agent的架构，尝试解决这一问题。\n\n所谓Super Agent，本质上就是一个AI“总管”，负责接收任务、拆解需求、调度多个AI Agent分工执行，并将结果汇总交付。它解决的不是AI能力不足，而是多Agent协作中的管理难题：用户不再需要同时盯着多个AI会话、切换上下文、协调进度，而是由一个Agent统筹，多个Agent各自干活，人只需提出目标、处理关键决策并验收结果。在DeepSeek团队开展的一项初步模拟实验中，Super Agent的任务完成时间中位数为12.4分钟，相较普通单Agent方案的20.4分钟有所缩短。\n\n由此可见，Super Agent所倡导的是从过去人管理多个AI，快进到AI管理多个AI。在提升效率的同时，将人从繁琐的工作中解放出来。最近，这一思路也正在EDA领域落地。\n\n过去，从写模块、跑Lint、调波形，到补断言、追覆盖率、出PPA，这些任务的Agent化都需要工程师在多个Agent之间协调推进。合见工软UDA 3.0推出的「数字员工小组·Agent Manager」则试图改变这种模式——通过统一调度多个数字员工，让AI围绕设计任务自主协作，推动EDA从单点辅助走向团队式智能协作。\n\nSuper-agent到底在解决什么问题？\n\n它不是一个新模型，而是一套让AI从“聊天框”变成“持续在线的协作者”的系统架构。\n\n怎么做到的？底层拆成两套角色：\n\nRouter层（项目经理）：常驻运行，统一接所有入口消息。不写代码、不跑仿真，只做三件事——听懂你要什么、把任务拆给合适的执行者、把结果收回来统一回复你。\n\nWorker层（专项工程师）：每个Worker有独立上下文、完整工具权限，专注一件事。它们之间不互相打扰，不直接对外说话，只把关键结论汇报给Router。\n\n一句话：Session不该是用户要记的东西，是系统自己藏起来的实现细节。\n\n再往上，还有两层工程机制让这套架构真的能跑：\n\n• 事件驱动：群消息、CI失败、PR评论都是“触发器”，先由程序快筛噪音，再让模型判断要不要动\n\n• Watchdog：一个外部“监工”，发现哪个Worker卡死或跑偏，主动介入修复\n\n把这套思想搬进EDA，就是合见工软UDA3.0的“数字员工小组”\n\n芯片设计验证，天生就是多角色协作的活。\n\n你以为在写Verilog，其实你同时在当架构师、编码员、验证工程师、调试工程师、质量负责人、实现工程师。\n\n传统AI助手的做法是：你开一个会话，它陪你写一段代码。\n\nUDA 3.0的Agent Manager模式不一样——你给它一个目标，它拉起一支“数字员工小组”。\n\n比如你说：\n\n启动Agent Manager，参照Spec文档，创建一个可综合的、包含8个通用寄存器的16位单周期CPU核，完成RTL设计、验证和PPA评估。主Agent仅规划调度总结任务，具体执行由执行Agent 完成\n\nUDA3.0会自己做三件事：\n\n1. 拆任务：规格细化→模块生成→Lint→TB→仿真→调试→覆盖率→PPA\n\n2. 派员工：生成多个子Agent，各自独立上下文，可挂不同模型\n\n3. 调工具：每个Agent按需调用UVS+仿真、UVD+调试、VPS回归、Lint、Formal、逻辑综合\n\n主对话就是Router，执行Agent就是Worker。\n\n你面对的不是一个聊天框，而是一个“虚拟设计验证项目组”。\n\n真实案例：多个Agent跑通一个CPU核\n\n在2026湾芯展的EDA智能体沙龙上，合见工软围绕包含8个通用寄存器的16位单周期CPU核设计这一场景，现场演示了这个过程。\n\n第一步：规格拆解与计划\n\nUDA3.0先读入工作区文件，结合Spec和内置工作流，产出指令集边界、模块划分、执行计划。\n\n第二步：拉起多个数字员工\n\n演示中系统一次性生成了11个Agent，分别负责：\n\n需求分析、设计规格细化、模块生成、代码检查/Lint、验证环境生成、调试或结果分析等工作\n\n不同Agent可以挂不同模型——长上下文任务用强推理模型，代码生成用代码向模型。\n\n这不是“一个模型包打天下”，而是“调度系统+工具链+多模型”的组合拳。\n\n第三步：仿真挂了，小组自己修\n\n第一次仿真，失败了。\n\n换成普通AI助手，通常给你一段代码加一句“试试看”。\n\nUDA3.0的数字员工小组会走完整闭环：读日志→拉波形→定位→改RTL→重跑→收覆盖率。\n\n整个过程不是“生成—结束”，而是“生成—反馈—修正—再验证”的工程迭代。\n\n第四步：收口交付\n\n最终给你的不是一段代码，而是一整套工程产物：\n\n• 可综合RTL\n\n• Testbench / SVA断言\n\n• 仿真通过记录\n\n• 调试证据链（日志+波形+信号分析）\n\n• 覆盖率报告（演示目标>95%）\n\n• Lint / Formal / PPA评估结论\n\n工程师要做的，是看证据、做判断、签验收。\n\n两种执行模式，很懂工程痛点\n\n本地模式：多个Agent共享工作区，各自独立上下文。适合设计+验证+调试同时推进。\n\nGit Worktree模式：每个Agent开独立worktree，各自在独立分支上改代码。谁也不覆盖谁，跑完再汇总、比对、合并。\n\n芯片项目最怕“改ALU把访存模块冲了”。Worktree让AI可以大胆并行实验，而主线分支不受并行实验影响。\n\nDeep Seek Super-agent理念\n\nUDA 3.0的落点\n\nRouter全局调度\n\n主对话/Agent Manager分派任务\n\nWorker隔离执行\n\n多个子Agent，独立上下文\n\n事件驱动\n\n仿真结果、Lint结果、覆盖率报告驱动下一步\n\n工具即能力\n\nSkill/MCP调用仿真UVS+、调试UVD+、回归VPS、Lint、Formal工具\n\n人只做验收\n\n工程师Review Spec，基于证据链Signoff\n\n但UDA3.0比通用Super-agent多了一层“领域智能”：\n\n在合见工软EDA工具链，特别是在UniVista Verification GOAT 智能验证EDA工具集的加持下\n\n• 它知道RTL要过Lint、过仿真、过Formal、可综合，每一步都能通过EDA工具获得校验\n\n• 它知道仿真失败要看波形和时序，并能结合Agentic UVD加强具体场景的调试能力\n\n• 它知道覆盖率要对标验证计划，并能结合 Agentic UVS、VPS 加速覆盖率收敛\n\n通用Agent的难点是“不知道业务对不对”。\n\n合见工软AI解决方案的好处是：工具会告诉你对错——编译不过就是不过，仿真fail就是fail，“AI 平台 + Agentic EDA”双向赋能，实现数据可信、执行可闭环、结果可验证。\n\n写在最后\n\n当行业还在为如何有效管理多Agent协同烦恼时，合见工软UDA 3.0的「数字员工小组·Agent Manager」已经将探索推进到更进一步的阶段：让多个AI像工程师团队一样协同完成芯片设计与验证任务。这不仅是Agent能力的升级，更是芯片设计工作方式的转变。\n\n在工具链开始围绕Agent组织，Agent又围绕工程师的设计目标协同运转之后，工程师就有望摆脱更多重复性工作，将精力投入到设计本身，进而推进更多芯片设计、探索更多方案。\n\nAI技术进入芯片研发及验证，必须以工程可信为前提。合见工软将这一原则落实到UniVista Verification GOAT产品中：把任务目标、方案依据、关键修改与真实工具验证结果串联起来，让验证的全过程都可回溯、结论可被工程师完整复核，所有对设计、测试环境以及流程脚本的修改必须经过专业EDA工具复验，最终我们通过智能体技术以人类方便审核、友好的形式呈现给工程师签核。合见工软目标要建立的是一套可信的人机协同机制，将AI的探索能力、EDA的严谨验证与工程师的专业判断结合，让效率提升始终建立在质量可控、决策有据、责任清晰的基础上。\n\n同时，合见工软也是目前国内唯一同时具备数字EDA工具、高端接口IP以及系统和封装工具的平台型公司。合见工软数字验证全流程EDA工具自面世以来，已经过百万量级客户项目用例打磨淬炼和持续迭代优化，并得到了国内头部客户的认可，积累了丰富的行业经验。目前合见工软数字验证核心基础工具及支持大规模芯片设计的高端硬件验证平台，均实现了架构级迭代创新，成为国产EDA技术创新的重大进展，多项性能比肩国际标杆水平，目标打破数字高端大芯片验证EDA的国际厂商垄断。依托验证EDA工具的成熟能力，合见工软数字芯片验证专用的 EDA 智能体体系的深度结合将传统EDA产品能力进一步延伸到面向工程任务的智能协同。\n\n从单点AI辅助到团队式协作，国产EDA正在走向一个新的阶段。\n\n来源： 芯师爷\n\n0\n\n标签：AgentAISuper-agent\n\n0\n\n天成先进完成4.8亿元A轮融资，先进封装产业化布局提速",
+      "articleBody": "2026-12-14\n\n0 点赞\n\n1091 浏览\n\n过去一年，Agent成为AI行业的关键词，多Agent协同也逐渐成为新的工作模式。但Agent越多，管理多个会话、上下文和任务进度的负担也随之增加，人的协调能力反而成为新的瓶颈。针对这个问题，DeepSeek公开了一个叫做 Super Agent的架构，尝试解决这一问题。\n\n所谓Super Agent，本质上就是一个AI“总管”，负责接收任务、拆解需求、调度多个AI Agent分工执行，并将结果汇总交付。它解决的不是AI能力不足，而是多Agent协作中的管理难题：用户不再需要同时盯着多个AI会话、切换上下文、协调进度，而是由一个Agent统筹，多个Agent各自干活，人只需提出目标、处理关键决策并验收结果。在DeepSeek团队开展的一项初步模拟实验中，Super Agent的任务完成时间中位数为12.4分钟，相较普通单Agent方案的20.4分钟有所缩短。\n\n由此可见，Super Agent所倡导的是从过去人管理多个AI，快进到AI管理多个AI。在提升效率的同时，将人从繁琐的工作中解放出来。最近，这一思路也正在EDA领域落地。\n\n过去，从写模块、跑Lint、调波形，到补断言、追覆盖率、出PPA，这些任务的Agent化都需要工程师在多个Agent之间协调推进。合见工软UDA 3.0推出的「数字员工小组·Agent Manager」则试图改变这种模式——通过统一调度多个数字员工，让AI围绕设计任务自主协作，推动EDA从单点辅助走向团队式智能协作。\n\nSuper-agent到底在解决什么问题？\n\n它不是一个新模型，而是一套让AI从“聊天框”变成“持续在线的协作者”的系统架构。\n\n怎么做到的？底层拆成两套角色：\n\nRouter层（项目经理）：常驻运行，统一接所有入口消息。不写代码、不跑仿真，只做三件事——听懂你要什么、把任务拆给合适的执行者、把结果收回来统一回复你。\n\nWorker层（专项工程师）：每个Worker有独立上下文、完整工具权限，专注一件事。它们之间不互相打扰，不直接对外说话，只把关键结论汇报给Router。\n\n一句话：Session不该是用户要记的东西，是系统自己藏起来的实现细节。\n\n再往上，还有两层工程机制让这套架构真的能跑：\n\n• 事件驱动：群消息、CI失败、PR评论都是“触发器”，先由程序快筛噪音，再让模型判断要不要动\n\n• Watchdog：一个外部“监工”，发现哪个Worker卡死或跑偏，主动介入修复\n\n把这套思想搬进EDA，就是合见工软UDA3.0的“数字员工小组”\n\n芯片设计验证，天生就是多角色协作的活。\n\n你以为在写Verilog，其实你同时在当架构师、编码员、验证工程师、调试工程师、质量负责人、实现工程师。\n\n传统AI助手的做法是：你开一个会话，它陪你写一段代码。\n\nUDA 3.0的Agent Manager模式不一样——你给它一个目标，它拉起一支“数字员工小组”。\n\n比如你说：\n\n启动Agent Manager，参照Spec文档，创建一个可综合的、包含8个通用寄存器的16位单周期CPU核，完成RTL设计、验证和PPA评估。主Agent仅规划调度总结任务，具体执行由执行Agent 完成\n\nUDA3.0会自己做三件事：\n\n1. 拆任务：规格细化→模块生成→Lint→TB→仿真→调试→覆盖率→PPA\n\n2. 派员工：生成多个子Agent，各自独立上下文，可挂不同模型\n\n3. 调工具：每个Agent按需调用UVS+仿真、UVD+调试、VPS回归、Lint、Formal、逻辑综合\n\n主对话就是Router，执行Agent就是Worker。\n\n你面对的不是一个聊天框，而是一个“虚拟设计验证项目组”。\n\n真实案例：多个Agent跑通一个CPU核\n\n在2026湾芯展的EDA智能体沙龙上，合见工软围绕包含8个通用寄存器的16位单周期CPU核设计这一场景，现场演示了这个过程。\n\n第一步：规格拆解与计划\n\nUDA3.0先读入工作区文件，结合Spec和内置工作流，产出指令集边界、模块划分、执行计划。\n\n第二步：拉起多个数字员工\n\n演示中系统一次性生成了11个Agent，分别负责：\n\n需求分析、设计规格细化、模块生成、代码检查/Lint、验证环境生成、调试或结果分析等工作\n\n不同Agent可以挂不同模型——长上下文任务用强推理模型，代码生成用代码向模型。\n\n这不是“一个模型包打天下”，而是“调度系统+工具链+多模型”的组合拳。\n\n第三步：仿真挂了，小组自己修\n\n第一次仿真，失败了。\n\n换成普通AI助手，通常给你一段代码加一句“试试看”。\n\nUDA3.0的数字员工小组会走完整闭环：读日志→拉波形→定位→改RTL→重跑→收覆盖率。\n\n整个过程不是“生成—结束”，而是“生成—反馈—修正—再验证”的工程迭代。\n\n第四步：收口交付\n\n最终给你的不是一段代码，而是一整套工程产物：\n\n• 可综合RTL\n\n• Testbench / SVA断言\n\n• 仿真通过记录\n\n• 调试证据链（日志+波形+信号分析）\n\n• 覆盖率报告（演示目标>95%）\n\n• Lint / Formal / PPA评估结论\n\n工程师要做的，是看证据、做判断、签验收。\n\n两种执行模式，很懂工程痛点\n\n本地模式：多个Agent共享工作区，各自独立上下文。适合设计+验证+调试同时推进。\n\nGit Worktree模式：每个Agent开独立worktree，各自在独立分支上改代码。谁也不覆盖谁，跑完再汇总、比对、合并。\n\n芯片项目最怕“改ALU把访存模块冲了”。Worktree让AI可以大胆并行实验，而主线分支不受并行实验影响。\n\nDeep Seek Super-agent理念\n\nUDA 3.0的落点\n\nRouter全局调度\n\n主对话/Agent Manager分派任务\n\nWorker隔离执行\n\n多个子Agent，独立上下文\n\n事件驱动\n\n仿真结果、Lint结果、覆盖率报告驱动下一步\n\n工具即能力\n\nSkill/MCP调用仿真UVS+、调试UVD+、回归VPS、Lint、Formal工具\n\n人只做验收\n\n工程师Review Spec，基于证据链Signoff\n\n但UDA3.0比通用Super-agent多了一层“领域智能”：\n\n在合见工软EDA工具链，特别是在UniVista Verification GOAT 智能验证EDA工具集的加持下\n\n• 它知道RTL要过Lint、过仿真、过Formal、可综合，每一步都能通过EDA工具获得校验\n\n• 它知道仿真失败要看波形和时序，并能结合Agentic UVD加强具体场景的调试能力\n\n• 它知道覆盖率要对标验证计划，并能结合 Agentic UVS、VPS 加速覆盖率收敛\n\n通用Agent的难点是“不知道业务对不对”。\n\n合见工软AI解决方案的好处是：工具会告诉你对错——编译不过就是不过，仿真fail就是fail，“AI 平台 + Agentic EDA”双向赋能，实现数据可信、执行可闭环、结果可验证。\n\n写在最后\n\n当行业还在为如何有效管理多Agent协同烦恼时，合见工软UDA 3.0的「数字员工小组·Agent Manager」已经将探索推进到更进一步的阶段：让多个AI像工程师团队一样协同完成芯片设计与验证任务。这不仅是Agent能力的升级，更是芯片设计工作方式的转变。\n\n在工具链开始围绕Agent组织，Agent又围绕工程师的设计目标协同运转之后，工程师就有望摆脱更多重复性工作，将精力投入到设计本身，进而推进更多芯片设计、探索更多方案。\n\nAI技术进入芯片研发及验证，必须以工程可信为前提。合见工软将这一原则落实到UniVista Verification GOAT产品中：把任务目标、方案依据、关键修改与真实工具验证结果串联起来，让验证的全过程都可回溯、结论可被工程师完整复核，所有对设计、测试环境以及流程脚本的修改必须经过专业EDA工具复验，最终我们通过智能体技术以人类方便审核、友好的形式呈现给工程师签核。合见工软目标要建立的是一套可信的人机协同机制，将AI的探索能力、EDA的严谨验证与工程师的专业判断结合，让效率提升始终建立在质量可控、决策有据、责任清晰的基础上。\n\n同时，合见工软也是目前国内唯一同时具备数字EDA工具、高端接口IP以及系统和封装工具的平台型公司。合见工软数字验证全流程EDA工具自面世以来，已经过百万量级客户项目用例打磨淬炼和持续迭代优化，并得到了国内头部客户的认可，积累了丰富的行业经验。目前合见工软数字验证核心基础工具及支持大规模芯片设计的高端硬件验证平台，均实现了架构级迭代创新，成为国产EDA技术创新的重大进展，多项性能比肩国际标杆水平，目标打破数字高端大芯片验证EDA的国际厂商垄断。依托验证EDA工具的成熟能力，合见工软数字芯片验证专用的 EDA 智能体体系的深度结合将传统EDA产品能力进一步延伸到面向工程任务的智能协同。\n\n从单点AI辅助到团队式协作，国产EDA正在走向一个新的阶段。\n\n来源： 芯师爷\n\n0\n\n标签：AgentAISuper-agent\n\n0\n\n天成先进完成4.8亿元A轮融资，先进封装产业化布局提速\n\n具身智能卡位战：芯片从大脑杀向关节和电池",
       "articleContent": {
         "languages": {
           "original": {
             "blocks": [
               {
-                "text": "2026-12-14\n\n0 点赞\n\n1043 浏览",
+                "text": "2026-12-14\n\n0 点赞\n\n1091 浏览",
                 "type": "paragraph"
               },
               {
@@ -627,6 +627,10 @@
               {
                 "text": "天成先进完成4.8亿元A轮融资，先进封装产业化布局提速",
                 "type": "paragraph"
+              },
+              {
+                "text": "具身智能卡位战：芯片从大脑杀向关节和电池",
+                "type": "paragraph"
               }
             ],
             "label": "中文"
@@ -635,14 +639,14 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-14T10:11:07.295360+00:00"
+        "updatedAt": "2026-12-14T23:00:00.940740+00:00"
       },
       "axes": {
-        "ACT": 4,
+        "ACT": 3,
         "EVI": 2,
-        "IMP": 6,
+        "IMP": 5,
         "NOV": 3,
-        "REL": 7
+        "REL": 6
       },
       "disclosureRole": "community",
       "eventType": "product",
@@ -657,10 +661,10 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-14T04:01:51.213985+00:00",
+      "fetchedAt": "2026-12-14T14:02:27.394512+00:00",
       "id": "semi-f4eb6b7b207e2f52de3f992e",
       "publishedAt": "2026-12-14T10:20:48+08:00",
-      "reason": "材料为媒体转载的厂商演示报道，披露了具体EDA产品、演示场景与工具链环节，具备产业相关性；但性能与客户规模均为公司自述，缺乏第三方验证，故证据强度与可行动性中等。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
+      "reason": "材料披露合见工软EDA智能体产品的具体架构、工具链与CPU核演示，属半导体EDA价值链事实；但为厂商宣传性转载，缺乏独立验证与量产客户数据，证据强度有限。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
       "relatedSources": [],
       "relevance": "PASS",
       "score": 35,
@@ -673,13 +677,13 @@
       "sourceType": "wx",
       "sourceURL": "https://www.gsi24.com/a/3230.html",
       "status": "review",
-      "summary": "据芯师爷报道，合见工软在2026湾芯展EDA智能体沙龙上演示UDA 3.0「数字员工小组·Agent Manager」，以8个通用寄存器的16位单周期CPU核为场景，由主Agent调度多个子Agent完成RTL设计、验证与PPA评估，并称其数字验证EDA工具已过百万量级客户项目用例打磨。",
+      "summary": "合见工软在2026湾芯展EDA智能体沙龙演示UDA 3.0「数字员工小组·Agent Manager」：以Router调度多个子Agent，围绕16位单周期CPU核完成RTL设计、验证与PPA评估，并称演示覆盖率目标>95%。材料为芯师爷转载，属厂商演示，尚待独立核实。",
       "tags": [
         "半导体相关性优先核对；仍须逐篇通过原有事实、证据、时效、去重与评分规则。"
       ],
       "title": "从超级个体到超级协同，AI智能体加持芯片设计",
       "verification": {
-        "contentHash": "592ddc71122d6b9f378e5997e4cfca02db04324642c53d2e3c685dcc4abe493e",
+        "contentHash": "9e4a086b21aca33ff785374870dc9dff048b758b7dd25fea0282767777b98bd9",
         "publisherDateVerified": true
       }
     },
@@ -902,7 +906,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "en",
         "translationStatus": "complete",
-        "updatedAt": "2026-12-14T14:05:15.812201+00:00"
+        "updatedAt": "2026-12-14T23:00:00.940740+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -920,7 +924,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-14T10:03:05.248975+00:00",
+      "fetchedAt": "2026-12-14T22:02:16.641982+00:00",
       "id": "semi-660d02785331426f415ea960",
       "publishedAt": "2026-12-12T23:30:00+00:00",
       "reason": "公司新闻稿披露HBM4供货、HBM4E样品、SOCAMM2量产及产能扩张等具体产品与资本动作，产业相关性强；但属企业自述，获奖本身为品牌信息，财务与扩产细节尚待独立核实。；存在待复核项",
@@ -1131,7 +1135,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-14T14:05:15.812201+00:00"
+        "updatedAt": "2026-12-14T23:00:00.940740+00:00"
       },
       "axes": {
         "ACT": 5,
@@ -1268,7 +1272,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-14T14:05:15.812201+00:00"
+        "updatedAt": "2026-12-14T23:00:00.940740+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -1735,7 +1739,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "en",
         "translationStatus": "complete",
-        "updatedAt": "2026-12-14T14:05:15.812201+00:00"
+        "updatedAt": "2026-12-14T23:00:00.940740+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -1753,7 +1757,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-14T10:03:02.595977+00:00",
+      "fetchedAt": "2026-12-14T22:02:14.165713+00:00",
       "id": "semi-a1b78f08a8d999b1635f401a",
       "publishedAt": "2026-12-10T23:00:00+09:00",
       "reason": "材料披露了具体芯片型号、服务器平台与商用部署及量化性能指标，属可核验的产业技术事件；但数据均出自企业新闻稿，缺乏第三方验证，且对半导体价值链的直接影响限于服务器CPU需求，故各轴中等偏上。；存在待复核项",
@@ -1775,7 +1779,7 @@
       ],
       "title": "Verizon and Samsung Launch Sites With Next-Generation vRAN",
       "verification": {
-        "contentHash": "52ee8eb85d0d6bd96c96f4fff31376c8ae5d0ec5e2e43fa022498944c05ae567",
+        "contentHash": "46e03f674bd54835e498a18b91dda9276ff3f002fc127d5077da4557d7a0aa07",
         "publisherDateVerified": true
       }
     },
@@ -2000,7 +2004,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-14T14:05:15.812201+00:00"
+        "updatedAt": "2026-12-14T23:00:00.940740+00:00"
       },
       "axes": {
         "ACT": 3,
@@ -2197,7 +2201,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-14T14:05:15.812201+00:00"
+        "updatedAt": "2026-12-14T23:00:00.940740+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -2386,7 +2390,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-14T14:05:15.812201+00:00"
+        "updatedAt": "2026-12-14T23:00:00.940740+00:00"
       },
       "axes": {
         "ACT": 3,
@@ -2623,7 +2627,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-14T14:05:15.812201+00:00"
+        "updatedAt": "2026-12-14T23:00:00.940740+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -2937,7 +2941,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-14T14:05:15.812201+00:00"
+        "updatedAt": "2026-12-14T23:00:00.940740+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -2959,7 +2963,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-14T10:04:58.234055+00:00",
+      "fetchedAt": "2026-12-14T22:03:45.868385+00:00",
       "id": "semi-c6d84dc279f8dd834e9568bc",
       "publishedAt": "2026-12-08T10:30:44+08:00",
       "reason": "IPO及招股书披露具体产品、市场排名、客户集中度与财务数据，属可核实的资本事件；但公司体量小、份额1.1%，对行业格局影响有限，短期行动价值一般。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
@@ -2981,7 +2985,7 @@
       ],
       "title": "刚刚，安徽AI芯片公司IPO了！复旦校友创办，开盘大涨99%",
       "verification": {
-        "contentHash": "e2407a813180e22328876fd6633e9c66ba188977552c3f03e6886209ba1a4751",
+        "contentHash": "b474c9dd590b089225c8de219138a557d822cd68a4d2d46d48f29f5099c4961a",
         "publisherDateVerified": true
       }
     },
@@ -57166,7 +57170,7 @@
       "fetched": 13,
       "id": "source-06",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:00:13.182386+00:00",
+      "lastCheckedAt": "2026-12-14T22:00:04.881898+00:00",
       "lastPublishedAt": "2026-11-30T11:22:00+08:00",
       "lastSuccessAt": "2026-12-06T10:01:09.272179+00:00",
       "mode": "SIGNAL",
@@ -57205,7 +57209,7 @@
       "fetched": 0,
       "id": "source-07",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:00:13.183079+00:00",
+      "lastCheckedAt": "2026-12-14T22:00:04.882210+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -57234,17 +57238,17 @@
       "discovered": 0,
       "eligible": 0,
       "enabled": true,
-      "errorReason": "listing_fetch_timeouterror",
+      "errorReason": "response_too_large",
       "errors": [
         {
-          "reason": "listing_fetch_timeouterror",
+          "reason": "response_too_large",
           "url": "https://www.bis.gov/regulations/federal-register-notices"
         }
       ],
       "fetched": 0,
       "id": "source-08",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T14:00:03.195534+00:00",
+      "lastCheckedAt": "2026-12-14T22:00:09.456655+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -57303,7 +57307,7 @@
       "collectionUrl": "https://www.nist.gov/chips/chips-news-releases",
       "continuation": [],
       "credibility": "A",
-      "discovered": 27,
+      "discovered": 29,
       "eligible": 0,
       "enabled": true,
       "errorReason": "article_body_incomplete",
@@ -57342,11 +57346,19 @@
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.nist.gov/news-events/news/2026/09/department-commerce-announces-finalization-chips-rd-award-rigetti"
+          "url": "https://www.nist.gov/news-events/news/2026/09/department-commerce-announces-finalization-chips-rd-award-psiquantum"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.nist.gov/news-events/news/2026/09/department-commerce-announces-finalization-chips-rd-award-quantinuum"
         },
         {
           "reason": "article_body_incomplete",
           "url": "https://www.nist.gov/news-events/news/2026/09/department-commerce-announces-finalization-chips-rd-award-d-wave"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.nist.gov/news-events/news/2026/09/department-commerce-announces-finalization-chips-rd-award-rigetti"
         },
         {
           "reason": "article_body_incomplete",
@@ -57420,7 +57432,7 @@
       "fetched": 0,
       "id": "source-10",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:00:16.638164+00:00",
+      "lastCheckedAt": "2026-12-14T22:00:11.109778+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -57459,7 +57471,7 @@
       "fetched": 0,
       "id": "source-11",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:00:53.950750+00:00",
+      "lastCheckedAt": "2026-12-14T22:00:47.331360+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -57531,7 +57543,7 @@
       "fetched": 0,
       "id": "source-13",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:00:54.524303+00:00",
+      "lastCheckedAt": "2026-12-14T22:00:48.062542+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -57584,7 +57596,7 @@
       "fetched": 9,
       "id": "source-14",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:01:00.110198+00:00",
+      "lastCheckedAt": "2026-12-14T22:00:58.986328+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -57621,7 +57633,7 @@
       "fetched": 0,
       "id": "source-15",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:01:05.061231+00:00",
+      "lastCheckedAt": "2026-12-14T22:01:07.824806+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -57644,38 +57656,51 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.naura.com/news/news.html",
       "continuation": [
-        "https://www.naura.com/content/details_31_2320.html",
-        "https://www.naura.com/content/details_50_2323.html",
-        "https://www.naura.com/content/details_50_2289.html",
-        "https://www.naura.com/content/details_50_2252.html",
-        "https://www.naura.com/content/details_50_2251.html",
-        "https://www.naura.com/content/details_51_2324.html",
-        "https://www.naura.com/content/details_51_2291.html",
-        "https://www.naura.com/content/details_51_2290.html"
+        "https://www.naura.com/news/news.html"
       ],
       "credibility": "A",
-      "discovered": 10,
+      "discovered": 0,
       "eligible": 0,
       "enabled": true,
       "errorReason": "publication_date_missing",
       "errors": [
         {
           "reason": "publication_date_missing",
-          "url": "https://www.naura.com/content/details_31_2322.html"
-        },
-        {
-          "reason": "connection_failed",
-          "url": "https://www.naura.com/content/details_31_2321.html"
-        },
-        {
-          "reason": "source_deadline_reached",
           "url": "https://www.naura.com/content/details_31_2320.html"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.naura.com/content/details_50_2323.html"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.naura.com/content/details_50_2289.html"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.naura.com/content/details_50_2252.html"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.naura.com/content/details_50_2251.html"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.naura.com/content/details_51_2324.html"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.naura.com/content/details_51_2291.html"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.naura.com/content/details_51_2290.html"
         }
       ],
-      "fetched": 1,
+      "fetched": 8,
       "id": "source-16",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:01:10.167762+00:00",
+      "lastCheckedAt": "2026-12-14T22:01:10.210569+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -57714,7 +57739,7 @@
       "fetched": 0,
       "id": "source-17",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-14T10:01:18.026952+00:00",
+      "lastCheckedAt": "2026-12-14T22:01:11.355773+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -57752,7 +57777,7 @@
       "fetched": 0,
       "id": "source-18",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:01:22.144970+00:00",
+      "lastCheckedAt": "2026-12-14T22:01:14.960351+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -57789,7 +57814,7 @@
       "fetched": 0,
       "id": "source-19",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-14T10:01:26.531857+00:00",
+      "lastCheckedAt": "2026-12-14T22:01:18.214339+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -57827,7 +57852,7 @@
       "fetched": 0,
       "id": "source-20",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-14T10:01:36.643275+00:00",
+      "lastCheckedAt": "2026-12-14T22:01:24.251977+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -57865,7 +57890,7 @@
       "fetched": 0,
       "id": "source-21",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:01:41.577204+00:00",
+      "lastCheckedAt": "2026-12-14T22:01:28.606629+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -57904,7 +57929,7 @@
       "fetched": 0,
       "id": "source-22",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T14:00:03.195930+00:00",
+      "lastCheckedAt": "2026-12-14T22:01:29.354425+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -57945,7 +57970,7 @@
       "fetched": 0,
       "id": "source-23",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T14:00:03.287850+00:00",
+      "lastCheckedAt": "2026-12-14T22:01:29.427002+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -57982,7 +58007,7 @@
       "fetched": 0,
       "id": "source-24",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T14:00:08.752875+00:00",
+      "lastCheckedAt": "2026-12-14T22:01:29.497490+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -58021,7 +58046,7 @@
       "fetched": 0,
       "id": "source-25",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T14:00:09.093489+00:00",
+      "lastCheckedAt": "2026-12-14T22:01:29.823901+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -58058,7 +58083,7 @@
       "fetched": 0,
       "id": "source-26",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T14:00:12.226590+00:00",
+      "lastCheckedAt": "2026-12-14T22:01:32.776926+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -58112,38 +58137,52 @@
     {
       "collectionMethod": "direct",
       "collectionPriority": "P0",
-      "collectionStatus": "temporary_error",
+      "collectionStatus": "partial",
       "collectionUrl": "https://www.trendforce.com/presscenter/news/Semiconductors",
       "continuation": [
-        "https://www.trendforce.com/presscenter/news/Semiconductors",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=3",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=9",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=16",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=48",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=11",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=2",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=14",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=34",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=25",
+        "https://www.trendforce.com/presscenter/news/20260507-13036.html",
+        "https://www.trendforce.com/presscenter/news/20250306-12507.html",
+        "https://www.trendforce.com/presscenter/news/20250305-12504.html",
+        "https://www.trendforce.com/presscenter/news/20250303-12494.html",
+        "https://www.trendforce.com/presscenter/news/20250227-12492.html",
+        "https://www.trendforce.com/presscenter/news/20250217-12471.html",
+        "https://www.trendforce.com/presscenter/news/20251021-12753.html",
+        "https://www.trendforce.com/presscenter/news/20251015-12746.html",
+        "https://www.trendforce.com/presscenter/news/20251014-12744.html",
+        "https://www.trendforce.com/presscenter/news/20251013-12741.html",
+        "https://www.trendforce.com/presscenter/news/20250930-12738.html",
         "https://www.trendforce.com/presscenter/news/Semiconductors?page=19",
         "https://www.trendforce.com/presscenter/news/Semiconductors?page=5",
         "https://www.trendforce.com/presscenter/news/Semiconductors?page=8",
         "https://www.trendforce.com/presscenter/news/Semiconductors?page=22",
         "https://www.trendforce.com/presscenter/news/Semiconductors?page=31",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=39"
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=39",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=4",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=10",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=17",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=49",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=12",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=15",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=35",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=26"
       ],
       "credibility": "A",
-      "discovered": 0,
-      "eligible": 0,
+      "discovered": 50,
+      "eligible": 3,
       "enabled": true,
-      "errorReason": null,
-      "errors": [],
-      "fetched": 11,
+      "errorReason": "request_budget_reached",
+      "errors": [
+        {
+          "reason": "request_budget_reached",
+          "url": "https://www.trendforce.com/presscenter/news/20260507-13036.html"
+        }
+      ],
+      "fetched": 39,
       "id": "source-28",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:01:50.007540+00:00",
+      "lastCheckedAt": "2026-12-14T22:01:33.131727+00:00",
       "lastPublishedAt": "2026-12-10T14:30:47+08:00",
-      "lastSuccessAt": "2026-12-13T22:02:46.314013+00:00",
+      "lastSuccessAt": "2026-12-14T22:01:43.797721+00:00",
       "mode": "SIGNAL",
       "name": "TrendForce",
       "publisher": "TrendForce",
@@ -58164,17 +58203,7 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.cinno.com.cn/industry",
       "continuation": [
-        "https://www.cinno.com.cn/industry/news/210917145031206",
-        "https://www.cinno.com.cn/industry/news/210917145054357",
-        "https://www.cinno.com.cn/industry/news/20210901",
-        "https://www.cinno.com.cn/industry/news/210917145048342",
-        "https://www.cinno.com.cn/industry/news/20210820",
-        "https://www.cinno.com.cn/industry/news/20210819",
-        "https://www.cinno.com.cn/industry/news/20210817",
-        "https://www.cinno.com.cn/industry/news/20210816",
-        "https://www.cinno.com.cn/industry/news/230901171127521",
-        "https://www.cinno.com.cn/industry/news/2026_global_foldable_phone_panel_shipments_expected_to_reach_twenty_eight_million_pieces_up_fifty_on",
-        "https://www.cinno.com.cn/industry/news/2026_china_passenger_car_front_cockpit_oled_penetration_expected_up_eighteen_percent_yoy",
+        "https://www.cinno.com.cn/industry",
         "https://www.cinno.com.cn/industry?page=19",
         "https://www.cinno.com.cn/industry?page=29",
         "https://www.cinno.com.cn/industry?page=27",
@@ -58191,72 +58220,60 @@
         "https://www.cinno.com.cn/industry?page=4"
       ],
       "credibility": "B",
-      "discovered": 24,
+      "discovered": 0,
       "eligible": 0,
       "enabled": true,
       "errorReason": "article_body_incomplete",
       "errors": [
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210618"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210613"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210609"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210608"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/210531"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210525"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/210520"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210511"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210414"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210413"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/2020-2025_china_smartphone_composite_back_cover_market_trend_analysis"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/2024globalpanel250228"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/210917145010282"
-        },
-        {
-          "reason": "source_deadline_reached",
           "url": "https://www.cinno.com.cn/industry/news/210917145031206"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/210917145054357"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/20210901"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/210917145048342"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/20210820"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/20210819"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/20210817"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/20210816"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/230901171127521"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/2026_global_foldable_phone_panel_shipments_expected_to_reach_twenty_eight_million_pieces_up_fifty_on"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/2026_china_passenger_car_front_cockpit_oled_penetration_expected_up_eighteen_percent_yoy"
         }
       ],
       "fetched": 0,
       "id": "source-29",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-14T14:00:12.673623+00:00",
+      "lastCheckedAt": "2026-12-14T22:01:34.246088+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -58294,7 +58311,7 @@
       "fetched": 0,
       "id": "source-30",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-14T14:00:16.367350+00:00",
+      "lastCheckedAt": "2026-12-14T22:01:53.557046+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -58365,7 +58382,7 @@
       "fetched": 9,
       "id": "source-32",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:02:52.143640+00:00",
+      "lastCheckedAt": "2026-12-14T22:01:53.745524+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -58404,7 +58421,7 @@
       "fetched": 0,
       "id": "source-33",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:03:00.324846+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:11.947454+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -58443,7 +58460,7 @@
       "fetched": 0,
       "id": "source-34",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:03:01.131232+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:12.775423+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -58461,7 +58478,6 @@
       "verificationUrl": "https://www.intel.com/content/www/us/en/newsroom/home.html"
     },
     {
-      "cacheHits": 2,
       "collectionMethod": "direct",
       "collectionPriority": "P0",
       "collectionStatus": "partial",
@@ -58486,12 +58502,12 @@
           "url": "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth"
         }
       ],
-      "fetched": 3,
+      "fetched": 5,
       "id": "source-35",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-14T14:00:16.401439+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:12.807134+00:00",
       "lastPublishedAt": "2026-12-10T23:00:00+09:00",
-      "lastSuccessAt": "2026-12-14T10:03:02.816094+00:00",
+      "lastSuccessAt": "2026-12-14T22:02:14.497367+00:00",
       "mode": "SIGNAL",
       "name": "三星半导体",
       "publisher": "Samsung Semiconductor",
@@ -58506,7 +58522,6 @@
       "truncated": false
     },
     {
-      "cacheHits": 5,
       "collectionMethod": "direct",
       "collectionPriority": "P0",
       "collectionStatus": "partial",
@@ -58539,12 +58554,12 @@
           "url": "https://news.skhynix.com/en/tech-note-series-ep4-2/"
         }
       ],
-      "fetched": 0,
+      "fetched": 5,
       "id": "source-36",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-14T14:00:18.177871+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:14.670803+00:00",
       "lastPublishedAt": "2026-12-12T23:30:00+00:00",
-      "lastSuccessAt": "2026-12-14T10:03:09.571177+00:00",
+      "lastSuccessAt": "2026-12-14T22:02:20.580595+00:00",
       "mode": "SIGNAL",
       "name": "SK 海力士",
       "publisher": "SK 海力士",
@@ -58578,7 +58593,7 @@
       "fetched": 0,
       "id": "source-37",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:03:09.572464+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:18.710701+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -58617,7 +58632,7 @@
       "fetched": 0,
       "id": "source-38",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:03:10.040175+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:19.160394+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -58656,7 +58671,7 @@
       "fetched": 0,
       "id": "source-39",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:03:10.244877+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:19.367724+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -58693,7 +58708,7 @@
       "fetched": 0,
       "id": "source-40",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:03:10.281908+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:19.625073+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -58730,7 +58745,7 @@
       "fetched": 0,
       "id": "source-41",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:03:11.241265+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:20.364260+00:00",
       "lastPublishedAt": "2026-11-25T18:00:00-05:00",
       "lastSuccessAt": "2026-12-02T22:02:39.924688+00:00",
       "mode": "SIGNAL",
@@ -58771,7 +58786,7 @@
       "fetched": 1,
       "id": "source-42",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:03:11.830521+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:20.581854+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -58810,7 +58825,7 @@
       "fetched": 0,
       "id": "source-43",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:03:12.475369+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:20.953989+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -58828,7 +58843,6 @@
       "verificationUrl": "https://nvidianews.nvidia.com/"
     },
     {
-      "cacheHits": 1,
       "collectionMethod": "direct",
       "collectionPriority": "P1",
       "collectionStatus": "healthy",
@@ -58840,12 +58854,12 @@
       "enabled": true,
       "errorReason": null,
       "errors": [],
-      "fetched": 0,
+      "fetched": 1,
       "id": "source-44",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-14T14:00:22.135030+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:21.292081+00:00",
       "lastPublishedAt": "2026-12-08T16:05:00-05:00",
-      "lastSuccessAt": "2026-12-14T10:03:13.520202+00:00",
+      "lastSuccessAt": "2026-12-14T22:02:21.996395+00:00",
       "mode": "SIGNAL",
       "name": "AMD",
       "publisher": "AMD",
@@ -58874,9 +58888,9 @@
       "fetched": 1,
       "id": "source-45",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-14T14:00:22.542533+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:21.298332+00:00",
       "lastPublishedAt": "2026-12-14T13:56:47+00:00",
-      "lastSuccessAt": "2026-12-14T14:00:24.089534+00:00",
+      "lastSuccessAt": "2026-12-14T22:02:22.506094+00:00",
       "mode": "SIGNAL",
       "name": "Arm",
       "publisher": "Arm",
@@ -58910,7 +58924,7 @@
       "fetched": 0,
       "id": "source-46",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:03:14.544533+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:21.997156+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -58947,7 +58961,7 @@
       "fetched": 0,
       "id": "source-47",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:03:15.256735+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:22.507570+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -58984,7 +58998,7 @@
       "fetched": 0,
       "id": "source-48",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:03:18.305510+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:22.620198+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -59057,7 +59071,7 @@
       "fetched": 1,
       "id": "source-49",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:03:20.440577+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:24.537408+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -59094,7 +59108,7 @@
       "fetched": 0,
       "id": "source-50",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:03:25.652268+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:33.112282+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -59442,7 +59456,7 @@
       "fetched": 0,
       "id": "source-54",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T14:01:00.083597+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:34.198817+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -59516,7 +59530,7 @@
       "fetched": 0,
       "id": "source-56",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-14T14:01:03.415724+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:37.929184+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -59538,20 +59552,40 @@
       "collectionStatus": "partial",
       "collectionUrl": "https://semiengineering.com/feed/",
       "continuation": [
-        "https://semiengineering.com/feed/"
+        "https://semiengineering.com/designing-for-less-memory/",
+        "https://semiengineering.com/signal-and-power-integrity-in-the-era-of-ai-and-chiplets/",
+        "https://semiengineering.com/rethinking-humanoid-control/",
+        "https://semiengineering.com/data-center-evolution-ddr5-dual-in-line-memory-modules-advance-server-performance/",
+        "https://semiengineering.com/efficient-computer-a-data-flow-approach-to-edge-ais-energy-problem/",
+        "https://semiengineering.com/chimera-gpnpu-versus-simt-for-edge-inference/",
+        "https://semiengineering.com/optimize-ai-data-center-compute-from-chip-to-rack/",
+        "https://semiengineering.com/accelerate-semiconductor-ip-verification-with-agentic-ai/",
+        "https://semiengineering.com/blog-review-dec-9-3/",
+        "https://semiengineering.com/extending-advanced-inspection-and-metrology-into-front-end-process-control/",
+        "https://semiengineering.com/keeping-pace-with-advanced-packaging-the-case-for-adaptable-x-ray-metrology/",
+        "https://semiengineering.com/photonics-qualification-faces-high-volume-test/",
+        "https://semiengineering.com/new-frontiers-in-multimodal-analytics/",
+        "https://semiengineering.com/re-architecting-analytics-around-workflows-semiconductor-specific-compute-engine/",
+        "https://semiengineering.com/beyond-the-silicon-age-part-1/",
+        "https://semiengineering.com/agentic-ai-accelerates-test-and-data-analytics/"
       ],
       "credibility": "B",
-      "discovered": 0,
-      "eligible": 14,
+      "discovered": 40,
+      "eligible": 18,
       "enabled": true,
-      "errorReason": null,
-      "errors": [],
-      "fetched": 14,
+      "errorReason": "source_deadline_reached",
+      "errors": [
+        {
+          "reason": "source_deadline_reached",
+          "url": "https://semiengineering.com/designing-for-less-memory/"
+        }
+      ],
+      "fetched": 18,
       "id": "source-57",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-14T14:01:04.447903+00:00",
-      "lastPublishedAt": "2026-12-14T08:01:03+00:00",
-      "lastSuccessAt": "2026-12-14T14:01:52.692971+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:38.957084+00:00",
+      "lastPublishedAt": "2026-12-14T21:36:42+00:00",
+      "lastSuccessAt": "2026-12-14T22:03:40.356263+00:00",
       "mode": "SIGNAL",
       "name": "Semiconductor Engineering",
       "publisher": "Semiconductor Engineering",
@@ -59562,7 +59596,7 @@
       "status": "partial",
       "subsector": "专业媒体和数据通道",
       "tier": "T2",
-      "trialItems": 203,
+      "trialItems": 206,
       "truncated": true
     },
     {
@@ -59571,7 +59605,6 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.eetimes.com/feed/",
       "continuation": [
-        "https://www.eetimes.com/why-sk-hynix-shelved-plan-to-build-nand-fab-in-new-york/",
         "https://www.eetimes.com/feed/"
       ],
       "credibility": "B",
@@ -59582,33 +59615,13 @@
       "errors": [
         {
           "reason": "article_fetch_timeouterror",
-          "url": "https://www.eetimes.com/silicon-100-20-ai-accelerator-startups-to-watch-in-2027/"
-        },
-        {
-          "reason": "article_fetch_timeouterror",
-          "url": "https://www.eetimes.com/designing-pcbs-for-signal-and-power-integrity-a-practical-workflow-from-stackup-to-signoff/"
-        },
-        {
-          "reason": "article_fetch_timeouterror",
-          "url": "https://www.eetimes.com/opto-triac-operation-and-design-guide/"
-        },
-        {
-          "reason": "article_fetch_timeouterror",
-          "url": "https://www.eetimes.com/2027-semiconductor-predictions-complexity-ai-and-human-ingenuity/"
-        },
-        {
-          "reason": "article_fetch_timeouterror",
-          "url": "https://www.eetimes.com/more-power-less-current-why-automakers-are-exploring-48v-architectures/"
-        },
-        {
-          "reason": "source_deadline_reached",
           "url": "https://www.eetimes.com/why-sk-hynix-shelved-plan-to-build-nand-fab-in-new-york/"
         }
       ],
       "fetched": 0,
       "id": "source-58",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-14T14:01:13.989169+00:00",
+      "lastCheckedAt": "2026-12-14T22:02:48.742373+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -59665,134 +59678,83 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.eefocus.com/",
       "continuation": [
-        "https://www.eefocus.com/article/2134974.html",
-        "https://www.eefocus.com/article/2134976.html",
-        "https://www.eefocus.com/article/2134988.html",
-        "https://www.eefocus.com/article/2132406.html",
-        "https://www.eefocus.com/article/2134151.html",
-        "https://www.eefocus.com/article/2135083.html",
-        "https://www.eefocus.com/article/2131816.html",
-        "https://www.eefocus.com/article/2134393.html",
-        "https://www.eefocus.com/article/2135148.html",
-        "https://www.eefocus.com/article/2135000.html",
-        "https://www.eefocus.com/article/2134465.html",
-        "https://www.eefocus.com/article/2134332.html",
-        "https://www.eefocus.com/article/2134495.html",
-        "https://www.eefocus.com/article/2135180.html",
-        "https://www.eefocus.com/article/2134009.html",
-        "https://www.eefocus.com/article/2132529.html"
+        "https://www.eefocus.com/"
       ],
       "credibility": "B",
-      "discovered": 40,
+      "discovered": 0,
       "eligible": 0,
       "enabled": true,
       "errorReason": "host_not_allowed",
       "errors": [
         {
           "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2132601.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2131332.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2131365.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2130241.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2135292.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2134268.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2133880.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2133755.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2134956.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2134950.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2134966.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2134993.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2135003.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2135005.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2135007.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2135014.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2135016.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2135018.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2135025.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2135027.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2135033.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2135036.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2135041.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2134986.html"
-        },
-        {
-          "reason": "source_deadline_reached",
           "url": "https://www.eefocus.com/article/2134974.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2134976.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2134988.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2132406.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2134151.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2135083.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2131816.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2134393.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2135148.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2135000.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2134465.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2134332.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2134495.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2135180.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2134009.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2132529.html"
         }
       ],
       "fetched": 0,
       "id": "source-60",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T14:01:52.694767+00:00",
+      "lastCheckedAt": "2026-12-14T22:03:01.092615+00:00",
       "lastPublishedAt": "2026-12-14T09:44:21+08:00",
       "lastSuccessAt": "2026-12-14T04:01:48.772872+00:00",
       "mode": "SIGNAL",
@@ -60182,33 +60144,27 @@
     {
       "collectionMethod": "associated",
       "collectionPriority": "P1",
-      "collectionStatus": "partial",
+      "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.gsi24.com/addons/cms/channel/newarticle.html",
       "continuation": [
-        "https://www.gsi24.com/a/2110.html",
-        "https://www.gsi24.com/a/2111.html",
-        "https://www.gsi24.com/a/2112.html",
-        "https://www.gsi24.com/a/2114.html",
-        "https://www.gsi24.com/a/2117.html",
-        "https://www.gsi24.com/a/2123.html",
-        "https://www.gsi24.com/a/2124.html"
+        "https://www.gsi24.com/addons/cms/channel/newarticle.html"
       ],
       "credibility": "B",
-      "discovered": 20,
-      "eligible": 10,
+      "discovered": 0,
+      "eligible": 0,
       "enabled": true,
-      "errorReason": "source_deadline_reached",
+      "errorReason": "connection_failed",
       "errors": [
         {
-          "reason": "source_deadline_reached",
+          "reason": "connection_failed",
           "url": "https://www.gsi24.com/a/2110.html"
         }
       ],
       "fallbackUrl": "https://www.gsi24.com/addons/cms/channel/newarticle.html",
-      "fetched": 13,
+      "fetched": 6,
       "id": "wechat-xhs-12",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-14T14:02:14.705132+00:00",
+      "lastCheckedAt": "2026-12-14T22:03:24.487691+00:00",
       "lastPublishedAt": "2026-12-14T16:39:59+08:00",
       "lastSuccessAt": "2026-12-14T14:03:00.487496+00:00",
       "mode": "SIGNAL",
@@ -60295,40 +60251,33 @@
     {
       "collectionMethod": "associated",
       "collectionPriority": "P2",
-      "collectionStatus": "temporary_error",
+      "collectionStatus": "healthy",
       "collectionUrl": "https://zhidx.com/aichip001",
-      "continuation": [
-        "https://zhidx.com/aichip001"
-      ],
+      "continuation": [],
       "credibility": "C",
-      "discovered": 0,
-      "eligible": 0,
+      "discovered": 7,
+      "eligible": 1,
       "enabled": true,
-      "errorReason": "listing_fetch_timeouterror",
-      "errors": [
-        {
-          "reason": "listing_fetch_timeouterror",
-          "url": "https://zhidx.com/aichip001"
-        }
-      ],
+      "errorReason": null,
+      "errors": [],
       "fallbackUrl": "https://zhidx.com/aichip001",
-      "fetched": 0,
+      "fetched": 7,
       "id": "wechat-xhs-15",
       "identityStatus": "pending",
-      "lastCheckedAt": "2026-12-14T14:02:59.763083+00:00",
+      "lastCheckedAt": "2026-12-14T22:03:40.358203+00:00",
       "lastPublishedAt": "2026-12-08T10:30:44+08:00",
-      "lastSuccessAt": "2026-12-14T10:04:58.234055+00:00",
+      "lastSuccessAt": "2026-12-14T22:03:45.868385+00:00",
       "mode": "SIGNAL",
       "name": "芯东西（测试）",
       "publisher": "芯东西",
       "publisherId": "pub-2b1741aa98809e",
       "region": "国内",
       "sourceType": "wx",
-      "status": "partial",
+      "status": "complete",
       "subsector": "产业媒体",
       "tier": "T2",
       "trialItems": 12,
-      "truncated": true,
+      "truncated": false,
       "verificationUrl": "https://openi.cn/sites/158096.html"
     },
     {
@@ -62110,8 +62059,7 @@
       "collectionPriority": "P0",
       "collectionStatus": "temporary_error",
       "continuation": [
-        "https://www.evgroup.com/company/news/detail/ev-group-and-teramount-announce-collaboration-to-implement-innovative-packaging-technologies-for-photonic-integrated-circuits",
-        "https://www.evgroup.com/company/news/detail/korea-national-nanofab-center-recognizes-ev-group-with-supplier-excellence-award",
+        "https://www.evgroup.com/company/news/",
         "https://www.evgroup.com/company/news/6",
         "https://www.evgroup.com/company/news/5",
         "https://www.evgroup.com/company/news/4",
@@ -62120,32 +62068,24 @@
         "https://www.evgroup.com/company/news/8"
       ],
       "credibility": "A",
-      "discovered": 18,
+      "discovered": 0,
       "eligible": 0,
       "enabled": true,
       "errorReason": "publication_date_missing",
       "errors": [
         {
           "reason": "publication_date_missing",
-          "url": "https://www.evgroup.com/company/news/detail/ntt-at-and-evg-demonstrate-the-feasibility-of-applying-high-refractive-index-resins-to-ar-optical-devices-using-the-smartnil-process"
+          "url": "https://www.evgroup.com/company/news/detail/ev-group-and-teramount-announce-collaboration-to-implement-innovative-packaging-technologies-for-photonic-integrated-circuits"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.evgroup.com/ja/company/news/7"
-        },
-        {
-          "reason": "publication_date_missing",
-          "url": "https://www.evgroup.com/company/news/detail/ev-group-and-toppan-photomask-join-forces-to-accelerate-market-adoption-of-nanoimprint-lithography-for-photonics-manufacturing"
-        },
-        {
-          "reason": "request_budget_reached",
-          "url": "https://www.evgroup.com/company/news/detail/ev-group-and-teramount-announce-collaboration-to-implement-innovative-packaging-technologies-for-photonic-integrated-circuits"
+          "url": "https://www.evgroup.com/company/news/6"
         }
       ],
-      "fetched": 14,
+      "fetched": 2,
       "id": "semi-official-6ac6e412933ca7",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:04:58.401164+00:00",
+      "lastCheckedAt": "2026-12-14T22:04:02.623926+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62167,25 +62107,25 @@
       "collectionPriority": "P0",
       "collectionStatus": "temporary_error",
       "continuation": [
-        "https://www.suss.com/en/news?page=6",
         "https://www.suss.com/en/news?page=5",
         "https://www.suss.com/en/news?page=4",
         "https://www.suss.com/en/news?page=3",
         "https://www.suss.com/en/news?page=2",
         "https://www.suss.com/en/news?page=10",
         "https://www.suss.com/en/news?page=9",
-        "https://www.suss.com/en/news?page=8"
+        "https://www.suss.com/en/news?page=8",
+        "https://www.suss.com/en/news?page=7"
       ],
       "credibility": "A",
-      "discovered": 9,
+      "discovered": 8,
       "eligible": 0,
       "enabled": true,
       "errorReason": null,
       "errors": [],
-      "fetched": 9,
+      "fetched": 8,
       "id": "semi-official-01c8736564fa2d",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T10:05:21.309833+00:00",
+      "lastCheckedAt": "2026-12-14T22:04:03.356613+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63295,7 +63235,7 @@
       "fetched": 0,
       "id": "semi-newsletter-a72af740e4e104",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-14T14:03:19.733226+00:00",
+      "lastCheckedAt": "2026-12-14T22:04:06.677900+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -64062,6 +64002,6 @@
       "verificationUrl": "https://lightmatter.co/"
     }
   ],
-  "updatedAt": "2026-12-14T14:05:15.812201+00:00",
+  "updatedAt": "2026-12-14T23:00:00.940740+00:00",
   "windowDays": 7
 }
