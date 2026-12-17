@@ -2,16 +2,417 @@
   "complete": false,
   "counts": {
     "archived": 22,
-    "assessed": 6,
-    "blocked": 30,
-    "cached": 53,
-    "collected": 59,
+    "assessed": 15,
+    "blocked": 32,
+    "cached": 48,
+    "collected": 63,
     "historicalWithdrawn": 0,
-    "invalid": 0,
-    "pending": 4
+    "invalid": 1,
+    "pending": 5
   },
   "coverageStart": "2026-11-02T17:00:00+00:00",
   "items": [
+    {
+      "articleBody": "A few weeks ago we brought Atlas to Hyundai Motor Group Metaplant America (HMGMA) for a week-long proof-of-concept deployment. We recently shared an early look at that work at CoRL, and we’d like to unpack what we ran, how the behavior stack works, and what it told us about the bottlenecks we expect ahead.\n\nMost robotics demos you see today focus on short-horizon tasks or few-second short cyclic loops. Real factory work rarely looks like that: it is multi-step, with logic rules, and with exceptions. The job we tackled is sequencing—a core logistics workflow where parts arriving from suppliers in single-part containers are regrouped on demand into sequencing dollies, ordered to match the lineup of cars heading down the assembly line. Sequencing, like many other logistic workflows, has historically resisted traditional automation because of the constant variability in parts, vehicle models, and containers. It is one of the many tasks where a general-purpose solution to automation makes sense.\n\nIn our deployment, Atlas served orders in a testing environment designed to replicate real-world factory conditions, sequencing 10-20 automotive trim pieces at a time in 20+ minute-long jobs. This involves both complex reasoning and complex physical work. Sequencing a single part can take anywhere between 1 to 2 minutes, and means chaining together several physical skills and logical decisions:\n\ninterpret the Manufacturing Execution System (MES) order to identify the next part to sequence,\n\nextract the right part variant, from the right slot, in the right supplier cart,\n\ncarry the part across the cell while navigating to the sequencing dolly,\n\nlocate and scan the part’s barcode before inserting it,\n\ninsert the part into the right slot on the sequencing dolly,\n\nverify completion and report status back to the factory’s MES\n\nhandle exceptions along the way, like picking dropped parts off the floor, placing them on a designated discard shelf, and pausing safely whenever a person steps within two meters of the robot.\n\nAll of these are executed by a single VLM-VLA architecture. Across our evaluation on the floor, Atlas achieved a 98% end-to-end part sequence completion rate, bringing the right parts into the right slots. This included a 9.5% end-to-end intervention rate, on average one intervention every ~20 minutes (roughly once per full sequenced dolly). The majority of these interventions were directly through prompting in natural language (e.g. “Atlas, you dropped a part of the floor, turn around and pick it up” or “Atlas, you went to the wrong container”) and did not require teleoperation or prevent the full sequence from being completed.\n\nOrbit dashboard with average performance over the last two days of the deployment exercise\n\nA Three-Tier Architecture for Long-Horizon Jobs\n\nToday, supporting long-horizon workflows that require both complex reasoning and complex physical skill benefits from separating fast physical skill from slower structured reasoning. Our stack is organized around three separate layers. The separation between systems comes from differences in how they are trained (RL in simulation vs. BC from demonstration, vs. intelligence pre-training). It is reasonable to expect that the lines between them will blur. But importantly, their separation also answers to the different natural frequencies at which decisions have to be made to accomplish a job, spanning between 1-50Hz. The need for architectures that support fast and slow decision making will likely not go away.\n\nSystem 0 – Universal Whole-Body Controller (50Hz): This universal layer handles balance and safety across the whole body. No matter if it carries a lightweight object like a trim piece, or something as heavy as a fridge, Atlas has to stay balanced, move with agility, and slow down safely when approached by people. This layer is learned across the industry with RL in simulation.\n\nSystem 1 – Unified Action Model (5Hz): A single action model, trained from a large corpus of multi-task industrial Atlas data. This drives all perceptual bimanual mobile manipulation for the complete robot: how the robot steps, how it manipulates, where it looks. For this deployment, we post-trained the model with ~400 hours of in-distribution data across the physical variety of behaviors. It is very important that this model runs on the robot, at rate, with low latency, and reliably.\n\nSystem 2 – Agentic Reasoning + Job Harness (~0.33Hz): A reasoning VLM that runs in our job harness in Orbit, Boston Dynamics’ physical AI Operating System. We provide the job description to Atlas directly as a natural-language prompt, alongside JSON factory orders from the MES. The job harness and agent break the order into subgoals, steer Atlas by conditioning the action model, manage exceptions, and monitor progress toward completing the job. For this deployment we used Gemini ER fine-tuned to high performance with in-distribution data from failures. We ablated a large number of existing off-the-shelf VLMs, showing that all struggle along one or more of the axes of reliability, cost, and latency.\n\nPerformance vs. cost per robot-year of off-the-shelf VLMs in our internal System2 benchmark, assuming two shifts per day.\n\nA job harness that the user can interact through natural language and that is connected directly to the factory’s MES system is one of the biggest unlocks to simplify deployments. Tasking the robot through directly specifying a job description and how to handle edge cases is key to this. Importantly, this type of tasking is rarely captured by a single demonstration or a video, because the factory floor is nuanced and has logic rules and exceptions. This type of work is also not necessarily amenable to zero-shot capabilities, because each factory has their preferred version of the workflow. There is no right answer to when a barcode should be scanned, or how to handle dropped parts. Those are customer choices that are ideally handled through in-context adaptation.\n\nIntro of the prompt to task the robot to sequence. It follows to provide a rough description of the sequencing happy path, the distribution of containers to expect, where to find each type of part, and how to handle exceptions when they happen (e.g. what to do in the case of dropping a part, when a person approaches, or when there are not enough parts).\n\nWhat the Factory Floor Teaches You\n\nRunning this architecture in a real plant has sharpened our opinions about where humanoid AI needs to go to enable the humanoid product:\n\n1. The division into discrete skills is a fallacy\n\nThe wholeness of all of mobile manipulation is vast, and it is tempting to imagine building a library of specialist models—one for walking, one for bin picking, one for barcode scanning, one for inserting parts—and calling them on demand. However, hard divisions between skills is a fallacy because skills blend into each other. Within mobile manipulation, everything happens at once: reaching high while stepping, shifting the grip on a part while adjusting the gaze, and avoiding collisions while pushing on a heavy cart, all skills bleed continuously into one another.\n\nThat is how we’ve built Atlas’ action model, with all physical capability in one unified model, with a single on-board compute path that integrates all perceptual physical intelligence: whole-body manipulation, dexterity, terrain navigation, collision avoidance, and safety, without artificial handoffs. The actual important challenges are: steerability of that model, compositionality of the skills that we infuse into it, and the infrastructure necessary to verify gains and prevent regressions as it grows in capability.\n\n2. In robotics, data scale is not a replacement for quality\n\nWe have witnessed the exciting gains in data efficiency when bringing up a new task on top of a base model pre-trained with relevant data diversity, going from hundreds of hours to tens of hours of post-training to bring up a new task to 99% reliability. Data scale is unquestionably a key piece to scaling the humanoid future.\n\nHowever, that increasingly seems like the easy part. The bigger bottleneck to get to valuable deployments in the next few years is going to be behavior quality. The deployments we show today are arguably faster and more nimble than most other humanoids. However, they are still too slow for real production. We are targeting speeds about twice as fast as Atlas is today, and it is not hard to trace the root of this problem: the data and the separation between systems 1 and 0.\n\nSimply scaling up the collection of mediocre data is not going to cut it. It is not sufficient to collect teleoperation or UMI or egocentric data. For data to be high quality, it has to capture the dynamics of fast, crisp, reliable physical work, and it has to do it for the full humanoid form factor. We also have to push toward more integrated System 1-0 architectures that support higher inference rates, that support the modeling of more dynamic data, and that allow to jointly optimize physical reasoning with controls. These will get us to real deployments, the kind that produce value for both customer and provider.\n\n3. Hillclimbing model performance\n\nOne of the most exciting things in the horizon is to wrap an agentic harness around the improvement loop, guiding the identification of failures and the process to fix them. Decades of engineering have taught us that to hillclimb performance efficiently, we need to let failures happen, build statistics around them, and squeeze value out of them, in our case using RL or targeted data collection to attack them.\n\nUsing teleoperation interventional data from deployed robots to hillclimb model performance is very much in vogue. In practice, it runs out of steam fast. Learning from deployments is clearly important, and DAgger-style interventional data is useful in the early stages of improving model performance. However, the better the model gets, the less efficient the approach becomes. It is simple arithmetic. Let’s call it the success-starvation paradox. At a failure rate of one per 30 minutes, you only see 16 failures across an entire shift, often spread across different failure modes. Today’s algorithms are data-hungry, and if post-training needs to see a failure tens of times to pick up the right signal, the math simply doesn’t work.\n\nAre We Ready for Production?\n\nThe technology is close. We are expanding early deployments beyond automotive to a large number of customer sites as part of Atlas’ Early Access Program. At this pace, Atlas will be ready for in real production in 2027, equipped to do its job 24/7.\n\nStill, the laws of economics apply: deploying a humanoid has to cost less than the value it creates. That brings us to the one metric that defines the humanoid value proposition: minimize the cost and time it takes to bring up a new deployment to the required high reliability. The bottleneck to hitting that bar today is not raw data scaling, and realistically it is not chasing zero-shot perfection. A strong base model gives you a great head start, but expecting a generalist model to walk into a new factory and run zero-shot at 99% reliability is not the most productive approach today.\n\nGetting humanoids into real production comes down to these investments:\n\nStarting from genuinely high-quality behavioral data to build a high quality base model.\n\nBuilding strong post-training infrastructure to adapt models quickly to specific jobs, beyond teleoperation interventions.\n\nBuilding rigorous evaluation infrastructure to verify real gains and prevent regressions as you accumulate all that experience across hundreds of deployments.\n\nSo, are we ready for production? We are past the point of asking that question. The question now is how fast we can get to a defensible scale of deployments that helps customers understand that there is no better time than now.\n\nThis article was written by Alberto Rodriguez, Director of Robot Behavior for Atlas with the support of Gordon Finnie, Associate Director, Machine Learning Software Engineering, and Daniel Martin, Tech Lead for Data Flywheel – Atlas.",
+      "articleBodyZh": "几周前，我们将 Atlas 带到 Hyundai Motor Group Metaplant America（HMGMA），进行为期一周的概念验证部署。我们最近在 CoRL 上分享了这项工作的初步情况，现在我们想详细解读我们运行了什么、行为栈如何工作，以及它告诉了我们未来预期会遇到的瓶颈。\n\n如今你看到的大多数机器人演示都聚焦于短时程任务或几秒钟的短周期循环。真实的工厂工作很少是这样的：它是多步骤的，带有逻辑规则，并且存在异常情况。我们攻克的工作是排序——这是一项核心物流工作流，来自供应商的单件容器中的零件会按需重新分组到排序推车上，其顺序与即将进入装配线的车辆排产相匹配。排序与许多其他物流工作流一样，历来难以实现传统自动化，因为零件、车型和容器不断变化。这是通用自动化解决方案具有意义的众多任务之一。\n\n在我们的部署中，Atlas 在一个旨在复现真实工厂条件的测试环境中执行订单，每次对 10-20 个汽车饰件进行排序，单个作业时长超过 20 分钟。这既涉及复杂推理，也涉及复杂的物理工作。对单个零件进行排序可能需要 1 到 2 分钟，这意味着要将多项物理技能和逻辑决策串联起来：\n\n解读制造执行系统（MES）订单，以确定下一个要排序的零件，\n\n从正确的供应商推车中的正确槽位取出正确的零件变体，\n\n搬运零件穿过工作单元，同时导航至排序推车，\n\n在插入前定位并扫描零件的条形码，\n\n将零件插入排序推车上的正确槽位，\n\n验证完成情况并将状态回报给工厂的 MES\n\n处理过程中的异常情况，例如从地面捡起掉落的零件、将其放到指定的废弃搁架上，以及当有人进入机器人两米范围内时安全暂停。\n\n所有这些都由单一的 VLM-VLA 架构执行。在我们于现场的评估中，Atlas 实现了 98% 的端到端零件排序完成率，将正确的零件放入正确的槽位。这其中包括 9.5% 的端到端干预率，平均每约 20 分钟一次干预（大致相当于每完成一整辆排序推车一次）。这些干预大多直接通过自然语言提示完成（例如“Atlas，你把一个零件掉在地上了，转过身去把它捡起来”或“Atlas，你去了错误的容器”），不需要遥操作，也没有阻止完整序列的完成。\n\n面向长时程作业的三层架构\n\n如今，支持既需要复杂推理又需要复杂物理技能的长时程工作流，受益于将快速物理技能与较慢的结构化推理分离。我们的技术栈围绕三个独立层组织。系统之间的分离源于它们训练方式的差异（仿真中的强化学习 vs. 基于示教的模仿学习 vs. 智能预训练）。可以合理预期，它们之间的界限将会模糊。但重要的是，它们的分离也对应着完成一项工作所需决策的不同自然频率，跨度在 1-50Hz 之间。对支持快速和慢速决策的架构的需求很可能不会消失。\n\n系统 0——通用全身控制器（50Hz）：这一通用层负责全身的平衡与安全。无论 Atlas 搬运的是像饰件这样的轻质物体，还是像冰箱这样重的物体，它都必须保持平衡、敏捷移动，并在有人靠近时安全减速。这一层在业界通过仿真中的强化学习进行学习。\n\n系统 1 – 统一动作模型（5Hz）：一个单一动作模型，基于大量多任务工业 Atlas 数据训练而成。它驱动整台机器人的全部感知双手机器人移动操作：机器人如何迈步、如何操作、看向何处。在此次部署中，我们使用约 400 小时的分布内数据对该模型进行了后训练，覆盖了物理行为的多样性。该模型在机器人上以规定频率、低延迟且可靠地运行，这一点非常重要。\n\n系统 2 – 智能体推理 + 作业框架（约 0.33Hz）：一个推理视觉语言模型，运行于我们在 Orbit（Boston Dynamics 的物理 AI 操作系统）中的作业框架内。我们直接以自然语言提示的形式向 Atlas 提供作业描述，同时提供来自 MES 的 JSON 工厂订单。作业框架和智能体将订单分解为子目标，通过调节动作模型来引导 Atlas，管理异常，并监控作业完成进度。在此次部署中，我们使用了 Gemini ER，并用来自失败的分布内数据对其进行微调以达到高性能。我们对大量现有的现成视觉语言模型进行了消融实验，结果表明它们在可靠性、成本和延迟中的一个或多个维度上均表现不佳。\n\n一个用户可通过自然语言交互、并直接连接工厂 MES 系统的作业框架，是简化部署的最大突破点之一。直接指定作业描述以及如何处理边缘情况来给机器人分配任务，是其中的关键。重要的是，这类任务分配很少能通过单次演示或视频来捕捉，因为工厂车间存在细微差别，并且有逻辑规则和例外情况。这类工作也不一定适合零样本能力，因为每个工厂都有自己偏好的工作流程版本。何时应扫描条码，或如何处理掉落的零件，并没有标准答案。这些是客户的选择，理想情况下应通过上下文内自适应来处理。\n\n工厂车间教会你的事\n\n在真实工厂中运行这一架构，让我们对类人机器人 AI 需要走向何方以实现类人机器人产品有了更清晰的认识：\n\n1. 将能力划分为离散技能是一种谬误\n\n移动操作的整体性极为庞大，人们很容易想象构建一个专家模型库——一个用于行走，一个用于料箱拣选，一个用于条码扫描，一个用于零件插入——并按需调用。然而，技能之间的硬性划分是一种谬误，因为技能彼此交融。在移动操作中，一切同时发生：一边迈步一边向高处伸展，一边调整视线一边改变对零件的抓握，一边推重型推车一边避免碰撞，所有技能都持续不断地相互渗透。\n\n这正是我们构建 Atlas 动作模型的方式：将所有物理能力整合在一个统一模型中，通过单一的车载计算路径整合全部感知物理智能：全身操作、灵巧性、地形导航、碰撞避免和安全性，无需人为交接。真正重要的挑战在于：该模型的可引导性、我们注入其中的技能的可组合性，以及随着能力增长而验证收益并防止性能回退所需的基础设施。\n\n2. 在机器人领域，数据规模不能替代质量\n\n我们见证了在基于相关数据多样性预训练的基础模型之上引入新任务时，数据效率带来的令人振奋的提升：将新任务提升至 99% 可靠性所需的后训练数据从数百小时降至数十小时。数据规模无疑是扩展类人机器人未来的关键一环。\n\n然而，这似乎越来越像是容易的部分。未来几年要实现有价值的部署，更大的瓶颈将是行为质量。我们今天展示的部署可以说比大多数其他人形机器人更快、更灵活。然而，对于真正的生产而言，它们仍然太慢。我们的目标速度大约是 Atlas 当前速度的两倍，而这一问题的根源并不难追溯：数据，以及系统 1 与系统 0 之间的分离。\n\n仅仅扩大平庸数据的收集规模是不够的。收集遥操作、UMI 或第一人称视角数据并不足够。数据要成为高质量数据，就必须捕捉快速、干脆、可靠的物理作业的动态特性，而且必须针对完整的人形机器人形态完成这一捕捉。我们还必须推动更集成的系统 1-0 架构，使其支持更高的推理速率、支持对更具动态性的数据建模，并允许将物理推理与控制进行联合优化。这些将使我们实现真正的部署，即能为客户和提供商双方创造价值的部署。\n\n3. 模型性能的爬山式提升\n\n未来最令人兴奋的事情之一，是在改进循环周围套上一个智能体框架，引导故障的识别以及修复故障的流程。数十年的工程经验告诉我们，要高效地爬山式提升性能，我们需要让故障发生、围绕故障建立统计数据，并从中榨取价值——在我们的场景中，就是使用强化学习或有针对性的数据收集来攻克这些故障。\n\n利用已部署机器人的遥操作干预数据来爬山式提升模型性能，目前非常流行。但在实践中，这种方法很快就会失去动力。从部署中学习显然很重要，DAgger 风格的干预数据在提升模型性能的早期阶段是有用的。然而，模型越好，这种方法就越低效。这是简单的算术。我们称之为成功饥饿悖论。在每 30 分钟出现一次故障的故障率下，整个班次中你只能看到 16 次故障，而且往往分散在不同的故障模式中。当今的算法对数据极度渴求，如果后训练需要看到某个故障数十次才能捕捉到正确的信号，那么这笔账根本算不过来。\n\n我们准备好进入生产了吗？\n\n技术已经接近成熟。作为 Atlas 早期访问计划的一部分，我们正在将早期部署从汽车行业扩展到大量客户站点。按照这一速度，Atlas 将在 2027 年准备好投入真正的生产，具备 7×24 小时执行其工作的能力。\n\n不过，经济学规律依然适用：部署人形机器人的成本必须低于其创造的价值。这就引出了定义人形机器人价值主张的那一个指标：将一次新部署提升到所需的高可靠性水平所需的成本和时间最小化。如今达到这一标准的瓶颈不是原始数据的规模化，现实地说，也不是追求零样本完美。强大的基础模型能给你一个很好的起点，但指望一个通用模型走进新工厂并以 99% 的可靠性零样本运行，在今天并不是最高效的做法。\n\n让人形机器人进入真正的生产，归结为以下几项投入：\n\n从真正高质量的行为数据出发，构建高质量的基础模型。\n\n构建强大的后训练基础设施，以便快速让模型适配特定工作，而不仅限于遥操作干预。\n\n构建严格的评测基础设施，以验证真实收益，并在数百次部署中积累所有这些经验时防止性能回退。\n\n那么，我们准备好进入生产了吗？我们已经过了问这个问题的阶段。现在的问题是，我们能以多快的速度达到一个站得住脚的部署规模，帮助客户理解：没有比现在更好的时机了。\n\n本文由Atlas机器人行为总监Alberto Rodriguez撰写，并得到机器学习软件工程副总监Gordon Finnie和Atlas数据飞轮技术负责人Daniel Martin的支持。",
+      "articleContent": {
+        "languages": {
+          "original": {
+            "blocks": [
+              {
+                "text": "A few weeks ago we brought Atlas to Hyundai Motor Group Metaplant America (HMGMA) for a week-long proof-of-concept deployment. We recently shared an early look at that work at CoRL, and we’d like to unpack what we ran, how the behavior stack works, and what it told us about the bottlenecks we expect ahead.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Most robotics demos you see today focus on short-horizon tasks or few-second short cyclic loops. Real factory work rarely looks like that: it is multi-step, with logic rules, and with exceptions. The job we tackled is sequencing—a core logistics workflow where parts arriving from suppliers in single-part containers are regrouped on demand into sequencing dollies, ordered to match the lineup of cars heading down the assembly line. Sequencing, like many other logistic workflows, has historically resisted traditional automation because of the constant variability in parts, vehicle models, and containers. It is one of the many tasks where a general-purpose solution to automation makes sense.",
+                "type": "paragraph"
+              },
+              {
+                "text": "In our deployment, Atlas served orders in a testing environment designed to replicate real-world factory conditions, sequencing 10-20 automotive trim pieces at a time in 20+ minute-long jobs. This involves both complex reasoning and complex physical work. Sequencing a single part can take anywhere between 1 to 2 minutes, and means chaining together several physical skills and logical decisions:",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "interpret the Manufacturing Execution System (MES) order to identify the next part to sequence,",
+                  "extract the right part variant, from the right slot, in the right supplier cart,",
+                  "carry the part across the cell while navigating to the sequencing dolly,",
+                  "locate and scan the part’s barcode before inserting it,",
+                  "insert the part into the right slot on the sequencing dolly,",
+                  "verify completion and report status back to the factory’s MES",
+                  "handle exceptions along the way, like picking dropped parts off the floor, placing them on a designated discard shelf, and pausing safely whenever a person steps within two meters of the robot."
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "text": "All of these are executed by a single VLM-VLA architecture. Across our evaluation on the floor, Atlas achieved a 98% end-to-end part sequence completion rate, bringing the right parts into the right slots. This included a 9.5% end-to-end intervention rate, on average one intervention every ~20 minutes (roughly once per full sequenced dolly). The majority of these interventions were directly through prompting in natural language (e.g. “Atlas, you dropped a part of the floor, turn around and pick it up” or “Atlas, you went to the wrong container”) and did not require teleoperation or prevent the full sequence from being completed.",
+                "type": "paragraph"
+              },
+              {
+                "alt": "",
+                "caption": "Orbit dashboard with average performance over the last two days of the deployment exercise",
+                "height": 681,
+                "src": "robotics/media/c74b59acbd23ce12b58fc4f2c8bbb583606560cd55f8907bdc3a917dd3affb70.webp",
+                "type": "image",
+                "width": 1024
+              },
+              {
+                "level": 2,
+                "text": "A Three-Tier Architecture for Long-Horizon Jobs",
+                "type": "heading"
+              },
+              {
+                "text": "Today, supporting long-horizon workflows that require both complex reasoning and complex physical skill benefits from separating fast physical skill from slower structured reasoning. Our stack is organized around three separate layers. The separation between systems comes from differences in how they are trained (RL in simulation vs. BC from demonstration, vs. intelligence pre-training). It is reasonable to expect that the lines between them will blur. But importantly, their separation also answers to the different natural frequencies at which decisions have to be made to accomplish a job, spanning between 1-50Hz. The need for architectures that support fast and slow decision making will likely not go away.",
+                "type": "paragraph"
+              },
+              {
+                "alt": "",
+                "caption": "",
+                "height": 373,
+                "src": "robotics/media/5f0eb7e70e35183ab6ec3c029203640f53ebcaa5c8362f0fa2423744ea30b1a1.webp",
+                "type": "image",
+                "width": 1024
+              },
+              {
+                "items": [
+                  "System 0 – Universal Whole-Body Controller (50Hz): This universal layer handles balance and safety across the whole body. No matter if it carries a lightweight object like a trim piece, or something as heavy as a fridge, Atlas has to stay balanced, move with agility, and slow down safely when approached by people. This layer is learned across the industry with RL in simulation.",
+                  "System 1 – Unified Action Model (5Hz): A single action model, trained from a large corpus of multi-task industrial Atlas data. This drives all perceptual bimanual mobile manipulation for the complete robot: how the robot steps, how it manipulates, where it looks. For this deployment, we post-trained the model with ~400 hours of in-distribution data across the physical variety of behaviors. It is very important that this model runs on the robot, at rate, with low latency, and reliably.",
+                  "System 2 – Agentic Reasoning + Job Harness (~0.33Hz): A reasoning VLM that runs in our job harness in Orbit, Boston Dynamics’ physical AI Operating System. We provide the job description to Atlas directly as a natural-language prompt, alongside JSON factory orders from the MES. The job harness and agent break the order into subgoals, steer Atlas by conditioning the action model, manage exceptions, and monitor progress toward completing the job. For this deployment we used Gemini ER fine-tuned to high performance with in-distribution data from failures. We ablated a large number of existing off-the-shelf VLMs, showing that all struggle along one or more of the axes of reliability, cost, and latency."
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "alt": "",
+                "caption": "Performance vs. cost per robot-year of off-the-shelf VLMs in our internal System2 benchmark, assuming two shifts per day.",
+                "height": 543,
+                "src": "robotics/media/f48c0b15bbdc8b7fdcbad64449c773a355ccc4f7150ffbb0ce385bcf351fd9ff.webp",
+                "type": "image",
+                "width": 1024
+              },
+              {
+                "text": "A job harness that the user can interact through natural language and that is connected directly to the factory’s MES system is one of the biggest unlocks to simplify deployments. Tasking the robot through directly specifying a job description and how to handle edge cases is key to this. Importantly, this type of tasking is rarely captured by a single demonstration or a video, because the factory floor is nuanced and has logic rules and exceptions. This type of work is also not necessarily amenable to zero-shot capabilities, because each factory has their preferred version of the workflow. There is no right answer to when a barcode should be scanned, or how to handle dropped parts. Those are customer choices that are ideally handled through in-context adaptation.",
+                "type": "paragraph"
+              },
+              {
+                "alt": "",
+                "caption": "Intro of the prompt to task the robot to sequence. It follows to provide a rough description of the sequencing happy path, the distribution of containers to expect, where to find each type of part, and how to handle exceptions when they happen (e.g. what to do in the case of dropping a part, when a person approaches, or when there are not enough parts).",
+                "height": 500,
+                "src": "robotics/media/4193b7abb8038cc75d29be4acc2aa84ac4d82a67d6a4e4ab60f634f4f80a62ba.webp",
+                "type": "image",
+                "width": 703
+              },
+              {
+                "level": 2,
+                "text": "What the Factory Floor Teaches You",
+                "type": "heading"
+              },
+              {
+                "text": "Running this architecture in a real plant has sharpened our opinions about where humanoid AI needs to go to enable the humanoid product:",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "1. The division into discrete skills is a fallacy",
+                "type": "heading"
+              },
+              {
+                "text": "The wholeness of all of mobile manipulation is vast, and it is tempting to imagine building a library of specialist models—one for walking, one for bin picking, one for barcode scanning, one for inserting parts—and calling them on demand. However, hard divisions between skills is a fallacy because skills blend into each other. Within mobile manipulation, everything happens at once: reaching high while stepping, shifting the grip on a part while adjusting the gaze, and avoiding collisions while pushing on a heavy cart, all skills bleed continuously into one another.",
+                "type": "paragraph"
+              },
+              {
+                "text": "That is how we’ve built Atlas’ action model, with all physical capability in one unified model, with a single on-board compute path that integrates all perceptual physical intelligence: whole-body manipulation, dexterity, terrain navigation, collision avoidance, and safety, without artificial handoffs. The actual important challenges are: steerability of that model, compositionality of the skills that we infuse into it, and the infrastructure necessary to verify gains and prevent regressions as it grows in capability.",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "2. In robotics, data scale is not a replacement for quality",
+                "type": "heading"
+              },
+              {
+                "text": "We have witnessed the exciting gains in data efficiency when bringing up a new task on top of a base model pre-trained with relevant data diversity, going from hundreds of hours to tens of hours of post-training to bring up a new task to 99% reliability. Data scale is unquestionably a key piece to scaling the humanoid future.",
+                "type": "paragraph"
+              },
+              {
+                "text": "However, that increasingly seems like the easy part. The bigger bottleneck to get to valuable deployments in the next few years is going to be behavior quality. The deployments we show today are arguably faster and more nimble than most other humanoids. However, they are still too slow for real production. We are targeting speeds about twice as fast as Atlas is today, and it is not hard to trace the root of this problem: the data and the separation between systems 1 and 0.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Simply scaling up the collection of mediocre data is not going to cut it. It is not sufficient to collect teleoperation or UMI or egocentric data. For data to be high quality, it has to capture the dynamics of fast, crisp, reliable physical work, and it has to do it for the full humanoid form factor. We also have to push toward more integrated System 1-0 architectures that support higher inference rates, that support the modeling of more dynamic data, and that allow to jointly optimize physical reasoning with controls. These will get us to real deployments, the kind that produce value for both customer and provider.",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "3. Hillclimbing model performance",
+                "type": "heading"
+              },
+              {
+                "text": "One of the most exciting things in the horizon is to wrap an agentic harness around the improvement loop, guiding the identification of failures and the process to fix them. Decades of engineering have taught us that to hillclimb performance efficiently, we need to let failures happen, build statistics around them, and squeeze value out of them, in our case using RL or targeted data collection to attack them.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Using teleoperation interventional data from deployed robots to hillclimb model performance is very much in vogue. In practice, it runs out of steam fast. Learning from deployments is clearly important, and DAgger-style interventional data is useful in the early stages of improving model performance. However, the better the model gets, the less efficient the approach becomes. It is simple arithmetic. Let’s call it the success-starvation paradox. At a failure rate of one per 30 minutes, you only see 16 failures across an entire shift, often spread across different failure modes. Today’s algorithms are data-hungry, and if post-training needs to see a failure tens of times to pick up the right signal, the math simply doesn’t work.",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "Are We Ready for Production?",
+                "type": "heading"
+              },
+              {
+                "text": "The technology is close. We are expanding early deployments beyond automotive to a large number of customer sites as part of Atlas’ Early Access Program. At this pace, Atlas will be ready for in real production in 2027, equipped to do its job 24/7.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Still, the laws of economics apply: deploying a humanoid has to cost less than the value it creates. That brings us to the one metric that defines the humanoid value proposition: minimize the cost and time it takes to bring up a new deployment to the required high reliability. The bottleneck to hitting that bar today is not raw data scaling, and realistically it is not chasing zero-shot perfection. A strong base model gives you a great head start, but expecting a generalist model to walk into a new factory and run zero-shot at 99% reliability is not the most productive approach today.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Getting humanoids into real production comes down to these investments:",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "Starting from genuinely high-quality behavioral data to build a high quality base model.",
+                  "Building strong post-training infrastructure to adapt models quickly to specific jobs, beyond teleoperation interventions.",
+                  "Building rigorous evaluation infrastructure to verify real gains and prevent regressions as you accumulate all that experience across hundreds of deployments."
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "text": "So, are we ready for production? We are past the point of asking that question. The question now is how fast we can get to a defensible scale of deployments that helps customers understand that there is no better time than now.",
+                "type": "paragraph"
+              },
+              {
+                "text": "This article was written by Alberto Rodriguez, Director of Robot Behavior for Atlas with the support of Gordon Finnie, Associate Director, Machine Learning Software Engineering, and Daniel Martin, Tech Lead for Data Flywheel – Atlas.",
+                "type": "paragraph"
+              }
+            ],
+            "label": "English"
+          },
+          "zh": {
+            "blocks": [
+              {
+                "text": "几周前，我们将 Atlas 带到 Hyundai Motor Group Metaplant America（HMGMA），进行为期一周的概念验证部署。我们最近在 CoRL 上分享了这项工作的初步情况，现在我们想详细解读我们运行了什么、行为栈如何工作，以及它告诉了我们未来预期会遇到的瓶颈。",
+                "type": "paragraph"
+              },
+              {
+                "text": "如今你看到的大多数机器人演示都聚焦于短时程任务或几秒钟的短周期循环。真实的工厂工作很少是这样的：它是多步骤的，带有逻辑规则，并且存在异常情况。我们攻克的工作是排序——这是一项核心物流工作流，来自供应商的单件容器中的零件会按需重新分组到排序推车上，其顺序与即将进入装配线的车辆排产相匹配。排序与许多其他物流工作流一样，历来难以实现传统自动化，因为零件、车型和容器不断变化。这是通用自动化解决方案具有意义的众多任务之一。",
+                "type": "paragraph"
+              },
+              {
+                "text": "在我们的部署中，Atlas 在一个旨在复现真实工厂条件的测试环境中执行订单，每次对 10-20 个汽车饰件进行排序，单个作业时长超过 20 分钟。这既涉及复杂推理，也涉及复杂的物理工作。对单个零件进行排序可能需要 1 到 2 分钟，这意味着要将多项物理技能和逻辑决策串联起来：",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "解读制造执行系统（MES）订单，以确定下一个要排序的零件，",
+                  "从正确的供应商推车中的正确槽位取出正确的零件变体，",
+                  "搬运零件穿过工作单元，同时导航至排序推车，",
+                  "在插入前定位并扫描零件的条形码，",
+                  "将零件插入排序推车上的正确槽位，",
+                  "验证完成情况并将状态回报给工厂的 MES",
+                  "处理过程中的异常情况，例如从地面捡起掉落的零件、将其放到指定的废弃搁架上，以及当有人进入机器人两米范围内时安全暂停。"
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "text": "所有这些都由单一的 VLM-VLA 架构执行。在我们于现场的评估中，Atlas 实现了 98% 的端到端零件排序完成率，将正确的零件放入正确的槽位。这其中包括 9.5% 的端到端干预率，平均每约 20 分钟一次干预（大致相当于每完成一整辆排序推车一次）。这些干预大多直接通过自然语言提示完成（例如“Atlas，你把一个零件掉在地上了，转过身去把它捡起来”或“Atlas，你去了错误的容器”），不需要遥操作，也没有阻止完整序列的完成。",
+                "type": "paragraph"
+              },
+              {
+                "alt": "",
+                "caption": "Orbit dashboard with average performance over the last two days of the deployment exercise",
+                "height": 681,
+                "src": "robotics/media/c74b59acbd23ce12b58fc4f2c8bbb583606560cd55f8907bdc3a917dd3affb70.webp",
+                "type": "image",
+                "width": 1024
+              },
+              {
+                "level": 2,
+                "text": "面向长时程作业的三层架构",
+                "type": "heading"
+              },
+              {
+                "text": "如今，支持既需要复杂推理又需要复杂物理技能的长时程工作流，受益于将快速物理技能与较慢的结构化推理分离。我们的技术栈围绕三个独立层组织。系统之间的分离源于它们训练方式的差异（仿真中的强化学习 vs. 基于示教的模仿学习 vs. 智能预训练）。可以合理预期，它们之间的界限将会模糊。但重要的是，它们的分离也对应着完成一项工作所需决策的不同自然频率，跨度在 1-50Hz 之间。对支持快速和慢速决策的架构的需求很可能不会消失。",
+                "type": "paragraph"
+              },
+              {
+                "alt": "",
+                "caption": "",
+                "height": 373,
+                "src": "robotics/media/5f0eb7e70e35183ab6ec3c029203640f53ebcaa5c8362f0fa2423744ea30b1a1.webp",
+                "type": "image",
+                "width": 1024
+              },
+              {
+                "items": [
+                  "系统 0——通用全身控制器（50Hz）：这一通用层负责全身的平衡与安全。无论 Atlas 搬运的是像饰件这样的轻质物体，还是像冰箱这样重的物体，它都必须保持平衡、敏捷移动，并在有人靠近时安全减速。这一层在业界通过仿真中的强化学习进行学习。",
+                  "系统 1 – 统一动作模型（5Hz）：一个单一动作模型，基于大量多任务工业 Atlas 数据训练而成。它驱动整台机器人的全部感知双手机器人移动操作：机器人如何迈步、如何操作、看向何处。在此次部署中，我们使用约 400 小时的分布内数据对该模型进行了后训练，覆盖了物理行为的多样性。该模型在机器人上以规定频率、低延迟且可靠地运行，这一点非常重要。",
+                  "系统 2 – 智能体推理 + 作业框架（约 0.33Hz）：一个推理视觉语言模型，运行于我们在 Orbit（Boston Dynamics 的物理 AI 操作系统）中的作业框架内。我们直接以自然语言提示的形式向 Atlas 提供作业描述，同时提供来自 MES 的 JSON 工厂订单。作业框架和智能体将订单分解为子目标，通过调节动作模型来引导 Atlas，管理异常，并监控作业完成进度。在此次部署中，我们使用了 Gemini ER，并用来自失败的分布内数据对其进行微调以达到高性能。我们对大量现有的现成视觉语言模型进行了消融实验，结果表明它们在可靠性、成本和延迟中的一个或多个维度上均表现不佳。"
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "alt": "",
+                "caption": "Performance vs. cost per robot-year of off-the-shelf VLMs in our internal System2 benchmark, assuming two shifts per day.",
+                "height": 543,
+                "src": "robotics/media/f48c0b15bbdc8b7fdcbad64449c773a355ccc4f7150ffbb0ce385bcf351fd9ff.webp",
+                "type": "image",
+                "width": 1024
+              },
+              {
+                "text": "一个用户可通过自然语言交互、并直接连接工厂 MES 系统的作业框架，是简化部署的最大突破点之一。直接指定作业描述以及如何处理边缘情况来给机器人分配任务，是其中的关键。重要的是，这类任务分配很少能通过单次演示或视频来捕捉，因为工厂车间存在细微差别，并且有逻辑规则和例外情况。这类工作也不一定适合零样本能力，因为每个工厂都有自己偏好的工作流程版本。何时应扫描条码，或如何处理掉落的零件，并没有标准答案。这些是客户的选择，理想情况下应通过上下文内自适应来处理。",
+                "type": "paragraph"
+              },
+              {
+                "alt": "",
+                "caption": "Intro of the prompt to task the robot to sequence. It follows to provide a rough description of the sequencing happy path, the distribution of containers to expect, where to find each type of part, and how to handle exceptions when they happen (e.g. what to do in the case of dropping a part, when a person approaches, or when there are not enough parts).",
+                "height": 500,
+                "src": "robotics/media/4193b7abb8038cc75d29be4acc2aa84ac4d82a67d6a4e4ab60f634f4f80a62ba.webp",
+                "type": "image",
+                "width": 703
+              },
+              {
+                "level": 2,
+                "text": "工厂车间教会你的事",
+                "type": "heading"
+              },
+              {
+                "text": "在真实工厂中运行这一架构，让我们对类人机器人 AI 需要走向何方以实现类人机器人产品有了更清晰的认识：",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "1. 将能力划分为离散技能是一种谬误",
+                "type": "heading"
+              },
+              {
+                "text": "移动操作的整体性极为庞大，人们很容易想象构建一个专家模型库——一个用于行走，一个用于料箱拣选，一个用于条码扫描，一个用于零件插入——并按需调用。然而，技能之间的硬性划分是一种谬误，因为技能彼此交融。在移动操作中，一切同时发生：一边迈步一边向高处伸展，一边调整视线一边改变对零件的抓握，一边推重型推车一边避免碰撞，所有技能都持续不断地相互渗透。",
+                "type": "paragraph"
+              },
+              {
+                "text": "这正是我们构建 Atlas 动作模型的方式：将所有物理能力整合在一个统一模型中，通过单一的车载计算路径整合全部感知物理智能：全身操作、灵巧性、地形导航、碰撞避免和安全性，无需人为交接。真正重要的挑战在于：该模型的可引导性、我们注入其中的技能的可组合性，以及随着能力增长而验证收益并防止性能回退所需的基础设施。",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "2. 在机器人领域，数据规模不能替代质量",
+                "type": "heading"
+              },
+              {
+                "text": "我们见证了在基于相关数据多样性预训练的基础模型之上引入新任务时，数据效率带来的令人振奋的提升：将新任务提升至 99% 可靠性所需的后训练数据从数百小时降至数十小时。数据规模无疑是扩展类人机器人未来的关键一环。",
+                "type": "paragraph"
+              },
+              {
+                "text": "然而，这似乎越来越像是容易的部分。未来几年要实现有价值的部署，更大的瓶颈将是行为质量。我们今天展示的部署可以说比大多数其他人形机器人更快、更灵活。然而，对于真正的生产而言，它们仍然太慢。我们的目标速度大约是 Atlas 当前速度的两倍，而这一问题的根源并不难追溯：数据，以及系统 1 与系统 0 之间的分离。",
+                "type": "paragraph"
+              },
+              {
+                "text": "仅仅扩大平庸数据的收集规模是不够的。收集遥操作、UMI 或第一人称视角数据并不足够。数据要成为高质量数据，就必须捕捉快速、干脆、可靠的物理作业的动态特性，而且必须针对完整的人形机器人形态完成这一捕捉。我们还必须推动更集成的系统 1-0 架构，使其支持更高的推理速率、支持对更具动态性的数据建模，并允许将物理推理与控制进行联合优化。这些将使我们实现真正的部署，即能为客户和提供商双方创造价值的部署。",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "3. 模型性能的爬山式提升",
+                "type": "heading"
+              },
+              {
+                "text": "未来最令人兴奋的事情之一，是在改进循环周围套上一个智能体框架，引导故障的识别以及修复故障的流程。数十年的工程经验告诉我们，要高效地爬山式提升性能，我们需要让故障发生、围绕故障建立统计数据，并从中榨取价值——在我们的场景中，就是使用强化学习或有针对性的数据收集来攻克这些故障。",
+                "type": "paragraph"
+              },
+              {
+                "text": "利用已部署机器人的遥操作干预数据来爬山式提升模型性能，目前非常流行。但在实践中，这种方法很快就会失去动力。从部署中学习显然很重要，DAgger 风格的干预数据在提升模型性能的早期阶段是有用的。然而，模型越好，这种方法就越低效。这是简单的算术。我们称之为成功饥饿悖论。在每 30 分钟出现一次故障的故障率下，整个班次中你只能看到 16 次故障，而且往往分散在不同的故障模式中。当今的算法对数据极度渴求，如果后训练需要看到某个故障数十次才能捕捉到正确的信号，那么这笔账根本算不过来。",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "我们准备好进入生产了吗？",
+                "type": "heading"
+              },
+              {
+                "text": "技术已经接近成熟。作为 Atlas 早期访问计划的一部分，我们正在将早期部署从汽车行业扩展到大量客户站点。按照这一速度，Atlas 将在 2027 年准备好投入真正的生产，具备 7×24 小时执行其工作的能力。",
+                "type": "paragraph"
+              },
+              {
+                "text": "不过，经济学规律依然适用：部署人形机器人的成本必须低于其创造的价值。这就引出了定义人形机器人价值主张的那一个指标：将一次新部署提升到所需的高可靠性水平所需的成本和时间最小化。如今达到这一标准的瓶颈不是原始数据的规模化，现实地说，也不是追求零样本完美。强大的基础模型能给你一个很好的起点，但指望一个通用模型走进新工厂并以 99% 的可靠性零样本运行，在今天并不是最高效的做法。",
+                "type": "paragraph"
+              },
+              {
+                "text": "让人形机器人进入真正的生产，归结为以下几项投入：",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "从真正高质量的行为数据出发，构建高质量的基础模型。",
+                  "构建强大的后训练基础设施，以便快速让模型适配特定工作，而不仅限于遥操作干预。",
+                  "构建严格的评测基础设施，以验证真实收益，并在数百次部署中积累所有这些经验时防止性能回退。"
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "text": "那么，我们准备好进入生产了吗？我们已经过了问这个问题的阶段。现在的问题是，我们能以多快的速度达到一个站得住脚的部署规模，帮助客户理解：没有比现在更好的时机了。",
+                "type": "paragraph"
+              },
+              {
+                "text": "本文由Atlas机器人行为总监Alberto Rodriguez撰写，并得到机器学习软件工程副总监Gordon Finnie和Atlas数据飞轮技术负责人Daniel Martin的支持。",
+                "type": "paragraph"
+              }
+            ],
+            "label": "中文"
+          }
+        },
+        "schemaVersion": 1,
+        "sourceLanguage": "en",
+        "translationStatus": "complete",
+        "updatedAt": "2026-12-16T23:00:51.330038+00:00"
+      },
+      "axes": {
+        "ACT": 5,
+        "EVI": 4,
+        "IMP": 7,
+        "NOV": 6,
+        "REL": 9
+      },
+      "disclosureRole": "primary",
+      "eventType": "deployment",
+      "evidence": [
+        {
+          "quote": "Atlas achieved a 98% end-to-end part sequence completion rate, bringing the righ",
+          "sourceURL": "https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/"
+        }
+      ],
+      "factKey": null,
+      "fetchedAt": "2026-12-16T22:05:30.254751+00:00",
+      "id": "robot-fbd386c886831f276afb45b2",
+      "publishedAt": "2026-12-16T14:51:56+00:00",
+      "reason": "材料披露Atlas在工厂测试环境的概念验证、量化完成率与干预率及三层架构，属明确机器人部署与工程事实；但为测试环境非付费生产，数据由公司自报，2027年量产为预期。；存在待复核项",
+      "relatedSources": [],
+      "relevance": "PASS",
+      "score": 51,
+      "selected": false,
+      "sourceCredibility": "A",
+      "sourceId": "robot-boston-dynamics",
+      "sourceMode": "SIGNAL",
+      "sourceName": "Boston Dynamics",
+      "sourceTier": "T1",
+      "sourceType": "official",
+      "sourceURL": "https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/",
+      "status": "review",
+      "summary": "波士顿动力称，Atlas在Hyundai Metaplant America的测试环境完成为期一周的概念验证，以单一VLM-VLA架构执行汽车饰件排序，端到端完成率98%、干预率9.5%，多数干预为自然语言提示。公司称正扩大早期部署，预计2027年可进入实际生产。",
+      "tags": [
+        "人形与通用本体"
+      ],
+      "title": "Actions and Agents for Long-Horizon Work",
+      "verification": {
+        "contentHash": "81b2ce9b3c394f84f8178254699cf3e43de12fe61b396a538fb2e3f3abbb8191",
+        "publisherDateVerified": true
+      }
+    },
     {
       "axes": {
         "ACT": 4,
@@ -4138,7 +4539,7 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.agibot.com/news",
       "continuation": [
-        "https://www.agibot.com/news?page=10"
+        "https://www.agibot.com/news?page=13"
       ],
       "credibility": "A",
       "discovered": 0,
@@ -4149,7 +4550,7 @@
       "fetched": 0,
       "id": "robot-agibot",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:08:06.650904+00:00",
+      "lastCheckedAt": "2026-12-16T22:05:18.481669+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -4230,7 +4631,7 @@
       "fetched": 0,
       "id": "robot-unitree",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:08:06.651072+00:00",
+      "lastCheckedAt": "2026-12-16T22:05:18.482086+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -4269,7 +4670,7 @@
       "fetched": 0,
       "id": "robot-ubtech",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:08:08.138982+00:00",
+      "lastCheckedAt": "2026-12-16T22:05:19.908904+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -4291,11 +4692,7 @@
       "collectionPriority": "P0",
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.figure.ai/news",
-      "continuation": [
-        "https://www.figure.ai/news/f-03-battery-development",
-        "https://www.figure.ai/news/scaling-helix-logistics",
-        "https://www.figure.ai/news/reinforcement-learning-walking"
-      ],
+      "continuation": [],
       "credibility": "A",
       "discovered": 21,
       "eligible": 0,
@@ -4304,13 +4701,13 @@
       "errors": [
         {
           "reason": "request_budget_reached",
-          "url": "https://www.figure.ai/news/f-03-battery-development"
+          "url": "https://www.figure.ai/news/series-c"
         }
       ],
       "fetched": 18,
       "id": "robot-figure",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:08:08.310912+00:00",
+      "lastCheckedAt": "2026-12-16T22:05:20.083753+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -4349,7 +4746,7 @@
       "fetched": 0,
       "id": "robot-physical-intelligence",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:08:15.080325+00:00",
+      "lastCheckedAt": "2026-12-16T22:05:27.343602+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -4374,7 +4771,7 @@
       "continuation": [],
       "credibility": "A",
       "discovered": 16,
-      "eligible": 1,
+      "eligible": 2,
       "enabled": true,
       "errorReason": "listing_title_mismatch",
       "errors": [
@@ -4402,9 +4799,9 @@
       "fetched": 16,
       "id": "robot-agility",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:08:15.163791+00:00",
-      "lastPublishedAt": "2026-12-15T00:00:00+00:00",
-      "lastSuccessAt": "2026-12-16T14:08:18.878319+00:00",
+      "lastCheckedAt": "2026-12-16T22:05:27.428693+00:00",
+      "lastPublishedAt": "2026-12-16T00:00:00+00:00",
+      "lastSuccessAt": "2026-12-16T22:05:31.319435+00:00",
       "mode": "SIGNAL",
       "name": "Agility Robotics",
       "publisher": "Agility Robotics",
@@ -4415,37 +4812,33 @@
       "status": "complete",
       "subsector": "人形与通用本体",
       "tier": "T1",
-      "trialItems": 3,
+      "trialItems": 4,
       "truncated": false,
       "verificationUrl": "https://www.agilityrobotics.com/resources"
     },
     {
       "collectionMethod": "direct",
       "collectionPriority": "P0",
-      "collectionStatus": "temporary_error",
+      "collectionStatus": "healthy",
       "collectionUrl": "https://bostondynamics.com/blog/",
       "continuation": [],
       "credibility": "A",
       "discovered": 12,
-      "eligible": 0,
+      "eligible": 1,
       "enabled": true,
       "errorReason": "listing_title_mismatch",
       "errors": [
         {
           "reason": "listing_title_mismatch",
           "url": "https://bostondynamics.com/blog/robot-hands-for-modern-ai-and-real-work/"
-        },
-        {
-          "reason": "no_recent_valid_content",
-          "url": "https://bostondynamics.com/blog/"
         }
       ],
       "fetched": 12,
       "id": "robot-boston-dynamics",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:08:16.676977+00:00",
-      "lastPublishedAt": "2026-12-08T21:48:15+00:00",
-      "lastSuccessAt": "2026-12-15T10:06:17.588038+00:00",
+      "lastCheckedAt": "2026-12-16T22:05:27.923027+00:00",
+      "lastPublishedAt": "2026-12-16T14:51:56+00:00",
+      "lastSuccessAt": "2026-12-16T22:05:30.254751+00:00",
       "mode": "SIGNAL",
       "name": "Boston Dynamics",
       "publisher": "Boston Dynamics",
@@ -4456,7 +4849,7 @@
       "status": "complete",
       "subsector": "人形与通用本体",
       "tier": "T1",
-      "trialItems": 4,
+      "trialItems": 5,
       "truncated": false,
       "verificationUrl": "https://bostondynamics.com/blog/"
     },
@@ -4480,7 +4873,7 @@
       "fetched": 10,
       "id": "robot-1x",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:08:19.596450+00:00",
+      "lastCheckedAt": "2026-12-16T22:05:31.815663+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -4517,7 +4910,7 @@
       "fetched": 0,
       "id": "robot-nvidia",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:08:22.461394+00:00",
+      "lastCheckedAt": "2026-12-16T22:05:34.824071+00:00",
       "lastPublishedAt": "2026-12-03T15:00:00+00:00",
       "lastSuccessAt": "2026-12-10T10:06:01.812489+00:00",
       "mode": "SIGNAL",
@@ -4539,28 +4932,22 @@
       "collectionPriority": "P0",
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.leaderobot.com/",
-      "continuation": [
-        "https://www.leaderobot.com/"
-      ],
+      "continuation": [],
       "credibility": "B",
       "discovered": 25,
       "eligible": 0,
       "enabled": true,
-      "errorReason": "connection_failed",
+      "errorReason": "request_budget_reached",
       "errors": [
         {
-          "reason": "connection_failed",
-          "url": "https://www.leaderobot.com/news/10343"
-        },
-        {
-          "reason": "source_deadline_reached",
-          "url": "https://www.leaderobot.com/news/10340"
+          "reason": "request_budget_reached",
+          "url": "https://www.leaderobot.com/news/10318"
         }
       ],
-      "fetched": 4,
+      "fetched": 8,
       "id": "robot-leaderobot",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:08:24.234634+00:00",
+      "lastCheckedAt": "2026-12-16T22:05:35.096948+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -4578,7 +4965,6 @@
       "verificationUrl": "https://www.leaderobot.com/"
     },
     {
-      "cacheHits": 1,
       "collectionMethod": "direct",
       "collectionPriority": "P0",
       "collectionStatus": "partial",
@@ -4590,13 +4976,13 @@
       "enabled": true,
       "errorReason": null,
       "errors": [],
-      "fetched": 2,
+      "fetched": 3,
       "filtered": 6,
       "id": "robot-zhidx",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:08:24.838697+00:00",
+      "lastCheckedAt": "2026-12-16T22:05:36.995053+00:00",
       "lastPublishedAt": "2026-12-15T17:00:58+08:00",
-      "lastSuccessAt": "2026-12-16T14:08:33.660310+00:00",
+      "lastSuccessAt": "2026-12-16T22:05:43.004448+00:00",
       "mode": "SIGNAL",
       "name": "智东西·机器人前瞻官网",
       "publisher": "智东西·机器人前瞻官网",
@@ -4771,7 +5157,7 @@
       "fetched": 12,
       "id": "robot-universal-robots",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:08:36.235332+00:00",
+      "lastCheckedAt": "2026-12-16T22:05:52.479853+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -4879,7 +5265,7 @@
       "fetched": 0,
       "id": "robot-schunk",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:08:40.917765+00:00",
+      "lastCheckedAt": "2026-12-16T22:05:56.333098+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -4911,9 +5297,9 @@
       "fetched": 2,
       "id": "robot-robotiq",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:08:56.621980+00:00",
+      "lastCheckedAt": "2026-12-16T22:05:59.341140+00:00",
       "lastPublishedAt": "2026-12-14T16:27:30+00:00",
-      "lastSuccessAt": "2026-12-16T14:08:59.443428+00:00",
+      "lastSuccessAt": "2026-12-16T22:06:00.848564+00:00",
       "mode": "SIGNAL",
       "name": "Robotiq",
       "publisher": "Robotiq",
@@ -4948,7 +5334,7 @@
       "fetched": 10,
       "id": "robot-harmonic-drive",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:08:59.444704+00:00",
+      "lastCheckedAt": "2026-12-16T22:06:00.849839+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -5009,7 +5395,7 @@
       "fetched": 0,
       "id": "robot-ifr",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:09:04.728422+00:00",
+      "lastCheckedAt": "2026-12-16T22:06:11.176768+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -5033,7 +5419,7 @@
       "collectionUrl": "https://deepmind.google/blog/",
       "continuation": [],
       "credibility": "A",
-      "discovered": 15,
+      "discovered": 14,
       "eligible": 0,
       "enabled": true,
       "errorReason": "listing_title_mismatch",
@@ -5087,18 +5473,14 @@
           "url": "https://deepmind.google/blog/speeding-up-planning-decisions-with-ai/"
         },
         {
-          "reason": "listing_title_mismatch",
-          "url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/"
-        },
-        {
           "reason": "no_recent_valid_content",
           "url": "https://deepmind.google/blog/"
         }
       ],
-      "fetched": 15,
+      "fetched": 14,
       "id": "robot-deepmind",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:09:09.520643+00:00",
+      "lastCheckedAt": "2026-12-16T22:06:12.688644+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -5122,17 +5504,17 @@
       "collectionUrl": "https://huggingface.co/blog",
       "continuation": [],
       "credibility": "A",
-      "discovered": 939,
-      "eligible": 8,
+      "discovered": 941,
+      "eligible": 9,
       "enabled": true,
       "errorReason": null,
       "errors": [],
-      "fetched": 8,
+      "fetched": 9,
       "id": "robot-huggingface",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:09:10.815622+00:00",
-      "lastPublishedAt": "2026-12-15T00:00:00.792000+00:00",
-      "lastSuccessAt": "2026-12-16T14:09:15.485813+00:00",
+      "lastCheckedAt": "2026-12-16T22:06:15.403584+00:00",
+      "lastPublishedAt": "2026-12-16T00:00:00.793000+00:00",
+      "lastSuccessAt": "2026-12-16T22:06:20.304542+00:00",
       "mode": "SIGNAL",
       "name": "Hugging Face 机器人研究博客",
       "publisher": "Hugging Face",
@@ -5143,7 +5525,7 @@
       "status": "complete",
       "subsector": "具身模型与数据",
       "tier": "T1",
-      "trialItems": 43,
+      "trialItems": 44,
       "truncated": false,
       "verificationUrl": "https://huggingface.co/blog"
     },
@@ -5169,7 +5551,7 @@
       "fetched": 0,
       "id": "robot-ieee-spectrum",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-16T14:09:15.488222+00:00",
+      "lastCheckedAt": "2026-12-16T22:06:20.307362+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -5713,7 +6095,7 @@
       "fetched": 0,
       "id": "robot-official-7a05675cff8e58",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:09:15.506352+00:00",
+      "lastCheckedAt": "2026-12-16T22:06:20.389222+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -5771,12 +6153,7 @@
       "collectionPriority": "P0",
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.maxongroup.com/en/news-and-events/news",
-      "continuation": [
-        "https://www.maxongroup.com/en/news-and-events/news/maxon-at-the-sps-2025-new-drive-solutions-for-robotics-automation-and-mobility-287846",
-        "https://www.maxongroup.com/en/news-and-events/news/maxon-acquires-strategic-minority-stake-in-synapticon-285238",
-        "https://www.maxongroup.com/en/news-and-events/news/maxon-achieves-a-respectable-result-with-chf-594-7-million-revenue-despite-challenging-conditions-283946",
-        "https://www.maxongroup.com/en/news-and-events/news/bikedrive-air-s-light-integrated-full-power-282950"
-      ],
+      "continuation": [],
       "credibility": "A",
       "discovered": 9,
       "eligible": 0,
@@ -5785,14 +6162,14 @@
       "errors": [
         {
           "reason": "request_budget_reached",
-          "url": "https://www.maxongroup.com/en/news-and-events/news/maxon-at-the-sps-2025-new-drive-solutions-for-robotics-automation-and-mobility-287846"
+          "url": "https://www.maxongroup.com/en/news-and-events/news/leadership-change-at-the-maxon-group-ceo-eugen-elmiger-hands-over-operational-management-to-andreas-richter-306082"
         }
       ],
       "fallbackUrl": "https://www.maxongroup.com/en-us/news-and-events",
       "fetched": 5,
       "id": "robot-official-d7b30cd38561a7",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:09:17.455179+00:00",
+      "lastCheckedAt": "2026-12-16T22:06:22.179706+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -5903,7 +6280,7 @@
       "filtered": 2,
       "id": "robot-official-aeb2b44d9b9e6e",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:09:21.394364+00:00",
+      "lastCheckedAt": "2026-12-16T22:06:25.749274+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -6034,12 +6411,6 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.thk.com/us/en/news/products/",
       "continuation": [
-        "https://www.thk.com/us/en/news/products/article-22112022-1.html",
-        "https://www.thk.com/us/en/news/products/article-07112022-1.html",
-        "https://www.thk.com/us/en/news/products/article-19102022-1.html",
-        "https://www.thk.com/us/en/news/products/article-19102022-2.html",
-        "https://www.thk.com/us/en/news/products/article-15062022-1.html",
-        "https://www.thk.com/us/en/news/products/article-23052022-1.html",
         "https://www.thk.com/us/en/news/products/article-20012022-1.html",
         "https://www.thk.com/us/en/news/products/article-22112021-1.html",
         "https://www.thk.com/us/en/news/products/article-22112021-2.html",
@@ -6075,38 +6446,38 @@
         },
         {
           "reason": "robots_unavailable",
-          "url": "https://www.thk.com/us/en/news/products/article-03122024-1.html"
+          "url": "https://www.thk.com/us/en/news/products/article-22112022-1.html"
+        },
+        {
+          "reason": "article_fetch_timeouterror",
+          "url": "https://www.thk.com/us/en/news/products/article-07112022-1.html"
         },
         {
           "reason": "robots_unavailable",
-          "url": "https://www.thk.com/us/en/news/products/article-30102024-1.html"
+          "url": "https://www.thk.com/us/en/news/products/article-19102022-1.html"
+        },
+        {
+          "reason": "article_fetch_timeouterror",
+          "url": "https://www.thk.com/us/en/news/products/article-19102022-2.html"
         },
         {
           "reason": "robots_unavailable",
-          "url": "https://www.thk.com/us/en/news/products/article-30102024-2.html"
+          "url": "https://www.thk.com/us/en/news/products/article-15062022-1.html"
         },
         {
-          "reason": "robots_unavailable",
-          "url": "https://www.thk.com/us/en/news/products/article-30102024-3.html"
-        },
-        {
-          "reason": "robots_unavailable",
-          "url": "https://www.thk.com/us/en/news/products/article-02022023-1.html"
-        },
-        {
-          "reason": "robots_unavailable",
-          "url": "https://www.thk.com/us/en/news/products/article-07122022-1.html"
+          "reason": "article_fetch_timeouterror",
+          "url": "https://www.thk.com/us/en/news/products/article-23052022-1.html"
         },
         {
           "reason": "request_budget_reached",
-          "url": "https://www.thk.com/us/en/news/products/article-22112022-1.html"
+          "url": "https://www.thk.com/us/en/news/products/article-20012022-1.html"
         }
       ],
       "fallbackUrl": "https://www.thk.com/jp/en/news/",
       "fetched": 0,
       "id": "robot-official-3bdc1041b48c3b",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:09:24.016363+00:00",
+      "lastCheckedAt": "2026-12-16T22:06:31.298432+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -6211,7 +6582,7 @@
       "fetched": 1,
       "id": "robot-official-e9b1e12221ad0e",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:09:45.967280+00:00",
+      "lastCheckedAt": "2026-12-16T22:07:09.795181+00:00",
       "lastPublishedAt": "2026-12-02T00:00:00+09:00",
       "lastSuccessAt": "2026-12-08T14:08:38.387399+00:00",
       "mode": "SIGNAL",
@@ -6518,9 +6889,116 @@
     {
       "collectionMethod": "direct",
       "collectionPriority": "P0",
-      "collectionStatus": "partial",
+      "collectionStatus": "temporary_error",
       "collectionUrl": "https://rss.arxiv.org/rss/cs.RO",
       "continuation": [
+        "https://arxiv.org/abs/2612.23116",
+        "https://arxiv.org/abs/2612.23185",
+        "https://arxiv.org/abs/2612.23203",
+        "https://arxiv.org/abs/2612.23210",
+        "https://arxiv.org/abs/2612.23233",
+        "https://arxiv.org/abs/2612.23281",
+        "https://arxiv.org/abs/2612.23382",
+        "https://arxiv.org/abs/2612.23404",
+        "https://arxiv.org/abs/2612.23479",
+        "https://arxiv.org/abs/2612.23524",
+        "https://arxiv.org/abs/2612.23528",
+        "https://arxiv.org/abs/2612.23596",
+        "https://arxiv.org/abs/2612.23627",
+        "https://arxiv.org/abs/2612.23648",
+        "https://arxiv.org/abs/2612.23672",
+        "https://arxiv.org/abs/2612.23701",
+        "https://arxiv.org/abs/2612.23704",
+        "https://arxiv.org/abs/2612.23708",
+        "https://arxiv.org/abs/2612.23722",
+        "https://arxiv.org/abs/2612.23728",
+        "https://arxiv.org/abs/2612.23736",
+        "https://arxiv.org/abs/2612.23741",
+        "https://arxiv.org/abs/2612.23745",
+        "https://arxiv.org/abs/2612.23756",
+        "https://arxiv.org/abs/2612.23763",
+        "https://arxiv.org/abs/2612.23809",
+        "https://arxiv.org/abs/2612.23821",
+        "https://arxiv.org/abs/2612.23828",
+        "https://arxiv.org/abs/2612.23841",
+        "https://arxiv.org/abs/2612.23888",
+        "https://arxiv.org/abs/2612.23894",
+        "https://arxiv.org/abs/2612.23913",
+        "https://arxiv.org/abs/2612.23926",
+        "https://arxiv.org/abs/2612.23979",
+        "https://arxiv.org/abs/2612.24003",
+        "https://arxiv.org/abs/2612.24029",
+        "https://arxiv.org/abs/2612.24035",
+        "https://arxiv.org/abs/2612.24042",
+        "https://arxiv.org/abs/2612.24082",
+        "https://arxiv.org/abs/2612.24127",
+        "https://arxiv.org/abs/2612.24176",
+        "https://arxiv.org/abs/2612.24210",
+        "https://arxiv.org/abs/2612.24235",
+        "https://arxiv.org/abs/2612.24257",
+        "https://arxiv.org/abs/2612.24268",
+        "https://arxiv.org/abs/2612.24271",
+        "https://arxiv.org/abs/2612.24430",
+        "https://arxiv.org/abs/2612.24470",
+        "https://arxiv.org/abs/2612.24500",
+        "https://arxiv.org/abs/2612.24553",
+        "https://arxiv.org/abs/2612.24555",
+        "https://arxiv.org/abs/2612.24575",
+        "https://arxiv.org/abs/2612.24579",
+        "https://arxiv.org/abs/2612.24602",
+        "https://arxiv.org/abs/2612.24612",
+        "https://arxiv.org/abs/2612.24621",
+        "https://arxiv.org/abs/2612.24638",
+        "https://arxiv.org/abs/2612.24678",
+        "https://arxiv.org/abs/2612.24688",
+        "https://arxiv.org/abs/2612.24717",
+        "https://arxiv.org/abs/2612.24777",
+        "https://arxiv.org/abs/2612.24804",
+        "https://arxiv.org/abs/2612.24820",
+        "https://arxiv.org/abs/2612.24826",
+        "https://arxiv.org/abs/2612.24829",
+        "https://arxiv.org/abs/2612.24836",
+        "https://arxiv.org/abs/2612.24847",
+        "https://arxiv.org/abs/2612.24852",
+        "https://arxiv.org/abs/2612.24864",
+        "https://arxiv.org/abs/2612.24933",
+        "https://arxiv.org/abs/2612.24939",
+        "https://arxiv.org/abs/2612.24940",
+        "https://arxiv.org/abs/2612.24982",
+        "https://arxiv.org/abs/2612.24998",
+        "https://arxiv.org/abs/2612.24999",
+        "https://arxiv.org/abs/2612.25122",
+        "https://arxiv.org/abs/2612.25144",
+        "https://arxiv.org/abs/2612.23092",
+        "https://arxiv.org/abs/2612.23105",
+        "https://arxiv.org/abs/2612.23433",
+        "https://arxiv.org/abs/2612.23458",
+        "https://arxiv.org/abs/2612.23883",
+        "https://arxiv.org/abs/2612.23996",
+        "https://arxiv.org/abs/2612.24290",
+        "https://arxiv.org/abs/2612.24428",
+        "https://arxiv.org/abs/2612.24711",
+        "https://arxiv.org/abs/2612.24835",
+        "https://arxiv.org/abs/2612.25045",
+        "https://arxiv.org/abs/2510.10912",
+        "https://arxiv.org/abs/2510.10975",
+        "https://arxiv.org/abs/2603.07143",
+        "https://arxiv.org/abs/2604.03730",
+        "https://arxiv.org/abs/2606.25939",
+        "https://arxiv.org/abs/2607.04652",
+        "https://arxiv.org/abs/2607.15620",
+        "https://arxiv.org/abs/2608.07005",
+        "https://arxiv.org/abs/2609.37602",
+        "https://arxiv.org/abs/2611.19196",
+        "https://arxiv.org/abs/2611.26341",
+        "https://arxiv.org/abs/2611.37034",
+        "https://arxiv.org/abs/2612.03242",
+        "https://arxiv.org/abs/2612.04581",
+        "https://arxiv.org/abs/2612.10606",
+        "https://arxiv.org/abs/2603.24584",
+        "https://arxiv.org/abs/2607.14005",
+        "https://arxiv.org/abs/2607.22014",
+        "https://arxiv.org/abs/2611.12870",
         "https://arxiv.org/abs/2612.19314",
         "https://arxiv.org/abs/2612.19323",
         "https://arxiv.org/abs/2612.19325",
@@ -7355,22 +7833,22 @@
         "https://arxiv.org/abs/2612.03897"
       ],
       "credibility": "A",
-      "discovered": 273,
-      "eligible": 2,
+      "discovered": 149,
+      "eligible": 0,
       "enabled": true,
       "errorReason": "source_deadline_reached",
       "errors": [
         {
           "reason": "source_deadline_reached",
-          "url": "https://arxiv.org/abs/2612.19314"
+          "url": "https://arxiv.org/abs/2612.23116"
         }
       ],
       "fallbackUrl": "https://rss.arxiv.org/rss/cs.RO",
       "fetched": 2,
-      "filtered": 56,
+      "filtered": 28,
       "id": "robot-research-7bcb6f4982e114",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-15T22:06:59.775697+00:00",
+      "lastCheckedAt": "2026-12-16T22:07:11.611224+00:00",
       "lastPublishedAt": "2026-12-11T00:00:00+00:00",
       "lastSuccessAt": "2026-12-15T22:07:30.546198+00:00",
       "mode": "SIGNAL",
@@ -7402,7 +7880,7 @@
       "fetched": 0,
       "id": "robot-conference-c4613bde033ce4",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:09:47.620148+00:00",
+      "lastCheckedAt": "2026-12-16T22:07:11.945805+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -7495,19 +7973,6 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.roboticsproceedings.org/",
       "continuation": [
-        "https://www.roboticsproceedings.org/rss22/p131.html",
-        "https://www.roboticsproceedings.org/rss22/p132.html",
-        "https://www.roboticsproceedings.org/rss22/p133.html",
-        "https://www.roboticsproceedings.org/rss22/p134.html",
-        "https://www.roboticsproceedings.org/rss22/p135.html",
-        "https://www.roboticsproceedings.org/rss22/p136.html",
-        "https://www.roboticsproceedings.org/rss22/p137.html",
-        "https://www.roboticsproceedings.org/rss22/p138.html",
-        "https://www.roboticsproceedings.org/rss22/p139.html",
-        "https://www.roboticsproceedings.org/rss22/p140.html",
-        "https://www.roboticsproceedings.org/rss22/p141.html",
-        "https://www.roboticsproceedings.org/rss22/p142.html",
-        "https://www.roboticsproceedings.org/rss22/p143.html",
         "https://www.roboticsproceedings.org/rss22/p144.html",
         "https://www.roboticsproceedings.org/rss22/p145.html",
         "https://www.roboticsproceedings.org/rss22/p146.html",
@@ -7584,13 +8049,13 @@
       "errors": [
         {
           "reason": "request_budget_reached",
-          "url": "https://www.roboticsproceedings.org/rss22/p131.html"
+          "url": "https://www.roboticsproceedings.org/rss22/p144.html"
         }
       ],
       "fetched": 13,
       "id": "robot-conference-19df3c86f9df1b",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-15T22:07:05.438955+00:00",
+      "lastCheckedAt": "2026-12-16T22:07:12.907559+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -7648,9 +8113,6 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://rail.eecs.berkeley.edu/publications.html",
       "continuation": [
-        "https://arxiv.org/abs/1912.13360",
-        "https://arxiv.org/abs/1905.13402",
-        "https://arxiv.org/abs/1910.02910",
         "https://arxiv.org/abs/1810.01128",
         "https://arxiv.org/abs/2004.12570",
         "https://arxiv.org/abs/2004.11935",
@@ -7847,17 +8309,21 @@
       "discovered": 320,
       "eligible": 0,
       "enabled": true,
-      "errorReason": "source_deadline_reached",
+      "errorReason": "listing_title_mismatch",
       "errors": [
         {
+          "reason": "listing_title_mismatch",
+          "url": "https://arxiv.org/abs/1905.13402"
+        },
+        {
           "reason": "source_deadline_reached",
-          "url": "https://arxiv.org/abs/1912.13360"
+          "url": "https://arxiv.org/abs/1810.01128"
         }
       ],
       "fetched": 3,
       "id": "robot-research-ab9f06f259fc5a",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:09:48.588317+00:00",
+      "lastCheckedAt": "2026-12-16T22:07:25.510968+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -7880,21 +8346,6 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.csail.mit.edu/sitemap.xml",
       "continuation": [
-        "https://www.csail.mit.edu/news/helping-robots-assemble-furniture-fly",
-        "https://www.csail.mit.edu/news/video-game-changer-daniela-rus-developing-next-generation-robots",
-        "https://www.csail.mit.edu/news/video-worker-robots-can-think-their-feet",
-        "https://www.csail.mit.edu/news/our-atlas-robot-back",
-        "https://www.csail.mit.edu/news/human-robot-teams-rescue",
-        "https://www.csail.mit.edu/news/toward-printable-sensor-laden-skin-robots",
-        "https://www.csail.mit.edu/news/security-multirobot-systems",
-        "https://www.csail.mit.edu/news/risk-reward-and-robots",
-        "https://www.csail.mit.edu/news/teaching-robots-lateral-thinking",
-        "https://www.csail.mit.edu/news/self-assembling-robot-can-fly-jump-and-roll",
-        "https://www.csail.mit.edu/news/irobot-rescue",
-        "https://www.csail.mit.edu/news/furniture-disappears-profile-csail-spin-rock-paper-robot",
-        "https://www.csail.mit.edu/news/helping-robots-handle-uncertainty",
-        "https://www.csail.mit.edu/news/bbc-profiles-csails-diversity-robots",
-        "https://www.csail.mit.edu/news/could-scene-recognition-system-help-robots-detect-individual-objects-too",
         "https://www.csail.mit.edu/news/why-robots-still-cant-fold-your-laundry",
         "https://www.csail.mit.edu/news/want-personal-robot-new-object-recognition-algorithm-could-help"
       ],
@@ -7902,19 +8353,23 @@
       "discovered": 2351,
       "eligible": 0,
       "enabled": true,
-      "errorReason": "request_budget_reached",
+      "errorReason": "publisher_primary_body_missing_or_ambiguous",
       "errors": [
         {
+          "reason": "publisher_primary_body_missing_or_ambiguous",
+          "url": "https://www.csail.mit.edu/news/toward-printable-sensor-laden-skin-robots"
+        },
+        {
           "reason": "request_budget_reached",
-          "url": "https://www.csail.mit.edu/news/helping-robots-assemble-furniture-fly"
+          "url": "https://www.csail.mit.edu/news/why-robots-still-cant-fold-your-laundry"
         }
       ],
       "fallbackUrl": "https://www.csail.mit.edu/news",
-      "fetched": 15,
+      "fetched": 14,
       "filtered": 2110,
       "id": "robot-research-15b6de7a424171",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:10:09.721543+00:00",
+      "lastCheckedAt": "2026-12-16T22:07:42.400297+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -7952,7 +8407,7 @@
       "fetched": 0,
       "id": "robot-research-905ff76168198a",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-15T22:08:08.136041+00:00",
+      "lastCheckedAt": "2026-12-16T22:08:16.742181+00:00",
       "lastPublishedAt": "2026-12-07T18:11:40+00:00",
       "lastSuccessAt": "2026-12-09T10:04:07.641947+00:00",
       "mode": "SIGNAL",
@@ -7985,9 +8440,9 @@
       "filtered": 12,
       "id": "robot-open_source-4aa34d6cef65b2",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:10:38.947860+00:00",
+      "lastCheckedAt": "2026-12-16T22:08:23.224969+00:00",
       "lastPublishedAt": "2026-12-10T15:58:04+00:00",
-      "lastSuccessAt": "2026-12-16T14:10:39.651048+00:00",
+      "lastSuccessAt": "2026-12-16T22:08:23.926721+00:00",
       "mode": "SIGNAL",
       "name": "Hugging Face LeRobot",
       "publisher": "Hugging Face",
@@ -8007,6 +8462,26 @@
       "collectionPriority": "P1",
       "collectionStatus": "partial",
       "continuation": [
+        "https://discourse.openrobotics.org/t/preparing-for-lyrical-patch-release-2026-12-17/60970",
+        "https://discourse.openrobotics.org/t/internship-gnc-engineer-rover-drone-for-contact-ndt-inspection-outrevol-merignac-france/60959",
+        "https://discourse.openrobotics.org/t/flight-autonomy-engineer-stratospheric-autonomous-aircraft/60957",
+        "https://discourse.openrobotics.org/t/so101-hybrid-manipulation-so-101-on-ros-2-jazzy-with-a-c-ros2-control-interface-moveit-2-and-aruco-cube-pick-place-stacking/60940",
+        "https://discourse.openrobotics.org/t/robofacts-declare-robot-experiments-once-and-count-only-the-trials-that-pass-their-checks-ros-2-or-plain-python/60936",
+        "https://discourse.openrobotics.org/t/hybrid-ros-2-jazzy-gazebo-harmonic-virgl-3d-gui-px4-sitl-macos-pytorch-mps-on-apple-silicon-16-gb-8-gb/60931",
+        "https://discourse.openrobotics.org/t/moveit-2-ik-plugin-for-any-6r-arm-all-solutions-no-generated-code/60927",
+        "https://discourse.openrobotics.org/t/measuring-stopping-distance-on-a-small-rover/60925",
+        "https://discourse.openrobotics.org/t/bagwatch-a-lightweight-pure-python-o-1-ram-cli-for-auditing-ros-2-mcap-bags-sensor-freezes-system-hitches-stalls-crash-bag-recovery/60924",
+        "https://discourse.openrobotics.org/t/interested-in-open-robotics-and-gsoc-2027/60922",
+        "https://discourse.openrobotics.org/t/proposal-improving-frame-id-management-in-gazebo-and-ros-2/60904",
+        "https://discourse.openrobotics.org/t/robot-fleet-simulator-with-vda-5050-support/60896",
+        "https://discourse.openrobotics.org/t/ros2-agent-kit-agent-skills-and-policy-gates-for-ai-assisted-ros-2-development/60884",
+        "https://discourse.openrobotics.org/t/nav2-lyrical-1-5-4-breaking-api-change/60876",
+        "https://discourse.openrobotics.org/t/aerial-robotics-meeting-december-17th-2026/60853",
+        "https://discourse.openrobotics.org/t/ros-news-for-the-week-of-december-7th-2026/60850",
+        "https://discourse.openrobotics.org/t/tf2-shm-one-tf-buffer-per-machine/60848",
+        "https://discourse.openrobotics.org/t/mang-dang-creators-of-the-mini-pupper-joins-the-osra-a-mini-pupper-4-giveaway/60843",
+        "https://discourse.openrobotics.org/t/un-releasing-never-built-packages-from-rolling-and-lyrical/60842",
+        "https://discourse.openrobotics.org/t/werob-turning-operator-shift-descriptions-into-ros-compatible-action-graphs-for-service-robots/60837",
         "https://discourse.ros.org/"
       ],
       "credibility": "B",
@@ -8021,16 +8496,16 @@
         },
         {
           "reason": "request_budget_reached",
-          "url": "https://discourse.openrobotics.org/t/flight-autonomy-engineer-stratospheric-autonomous-aircraft/60957"
+          "url": "https://discourse.openrobotics.org/t/preparing-for-lyrical-patch-release-2026-12-17/60970"
         }
       ],
       "fallbackUrl": "https://discourse.ros.org/latest.rss",
       "fetched": 10,
       "id": "robot-open_source-1040113abe1b14",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:10:39.652898+00:00",
-      "lastPublishedAt": "2026-12-16T01:36:32+00:00",
-      "lastSuccessAt": "2026-12-16T14:10:51.233599+00:00",
+      "lastCheckedAt": "2026-12-16T22:08:23.928126+00:00",
+      "lastPublishedAt": "2026-12-16T17:54:37+00:00",
+      "lastSuccessAt": "2026-12-16T22:08:33.176563+00:00",
       "mode": "SIGNAL",
       "name": "ROS",
       "publisher": "ROS",
@@ -8041,7 +8516,7 @@
       "status": "partial",
       "subsector": "中间件与工具",
       "tier": "T1",
-      "trialItems": 111,
+      "trialItems": 116,
       "truncated": true,
       "verificationUrl": "https://discourse.ros.org/latest.rss"
     },
@@ -8310,7 +8785,7 @@
       "fetched": 0,
       "id": "robot-customer-08bec4c8747cb5",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:10:51.234917+00:00",
+      "lastCheckedAt": "2026-12-16T22:08:28.001809+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -8721,9 +9196,7 @@
       "collectionMethod": "official_html_listing",
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://apptronik.com/company/press-releases",
-      "continuation": [
-        "https://apptronik.com/news-collection/apptronik-unveils-apollo"
-      ],
+      "continuation": [],
       "credibility": "A",
       "discovered": 16,
       "eligible": 0,
@@ -8732,33 +9205,25 @@
       "errors": [
         {
           "reason": "publication_date_missing",
-          "url": "https://apptronik.com/news-collection/apptronik-partners-with-google-deepmind-robotics"
+          "url": "https://apptronik.com/news-collection/apptronik-unveils-apollo"
         },
         {
           "reason": "publication_date_missing",
-          "url": "https://apptronik.com/news-collection/gxo-advances-humanoid-strategy-with-apptronik"
+          "url": "https://apptronik.com/news-collection/apptronik-accelerates-commercialization-with-key-executive-hires"
         },
         {
           "reason": "publication_date_missing",
-          "url": "https://apptronik.com/news-collection/apptroniks-apollo-named-finalist-in-fast-companys-2024-world-changing-ideas-awards"
-        },
-        {
-          "reason": "publication_date_missing",
-          "url": "https://apptronik.com/news-collection/apptronik-collaborates-with-nvidia"
-        },
-        {
-          "reason": "publication_date_missing",
-          "url": "https://apptronik.com/news-collection/apptronik-and-mercedes-benz-enter-commercial-agreement"
+          "url": "https://apptronik.com/news-collection/apptronik-closes-over-935-million-series-a"
         },
         {
           "reason": "request_budget_reached",
-          "url": "https://apptronik.com/news-collection/apptronik-unveils-apollo"
+          "url": "https://apptronik.com/news-collection/apptronik-dominates-industry-awards"
         }
       ],
       "fetched": 5,
       "id": "robot-official-3b39ea84905975",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:10:51.573804+00:00",
+      "lastCheckedAt": "2026-12-16T22:08:28.342716+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -8777,28 +9242,38 @@
       "collectionMethod": "official_html_listing",
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.skild.ai/blogs",
-      "continuation": [
-        "https://www.skild.ai/blogs/learning-by-watching",
-        "https://www.skild.ai/blogs/omni-bodied",
-        "https://www.skild.ai/blogs/one-policy-all-scenarios",
-        "https://www.skild.ai/blogs/building-the-general-purpose-robotic-brain",
-        "https://www.skild.ai/blogs/announcing-our-300m-series-a"
-      ],
+      "continuation": [],
       "credibility": "A",
       "discovered": 15,
       "eligible": 0,
       "enabled": true,
-      "errorReason": "request_budget_reached",
+      "errorReason": "publication_date_missing",
       "errors": [
         {
+          "reason": "publication_date_missing",
+          "url": "https://www.skild.ai/blogs/omni-bodied"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.skild.ai/blogs/one-policy-all-scenarios"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.skild.ai/blogs/building-the-general-purpose-robotic-brain"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.skild.ai/blogs/announcing-our-300m-series-a"
+        },
+        {
           "reason": "request_budget_reached",
-          "url": "https://www.skild.ai/blogs/learning-by-watching"
+          "url": "https://www.skild.ai/blogs/steel"
         }
       ],
       "fetched": 5,
       "id": "robot-official-09ac7d151bb021",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:10:53.214987+00:00",
+      "lastCheckedAt": "2026-12-16T22:08:29.970181+00:00",
       "lastPublishedAt": "2026-12-09T00:00:00+00:00",
       "lastSuccessAt": "2026-12-15T04:07:24.049182+00:00",
       "mode": "SIGNAL",
@@ -8817,14 +9292,7 @@
       "collectionMethod": "direct",
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://ai.stanford.edu/blog/",
-      "continuation": [
-        "https://ai.stanford.edu/blog/modeling-risky-humans/",
-        "https://ai.stanford.edu/blog/robonet/",
-        "https://ai.stanford.edu/blog/assistive-latent-spaces/",
-        "https://ai.stanford.edu/blog/roboturk/",
-        "https://ai.stanford.edu/blog/learning-from-partners/",
-        "https://ai.stanford.edu/blog/influencelead/"
-      ],
+      "continuation": [],
       "discovered": 161,
       "eligible": 0,
       "enabled": true,
@@ -8832,13 +9300,13 @@
       "errors": [
         {
           "reason": "request_budget_reached",
-          "url": "https://ai.stanford.edu/blog/modeling-risky-humans/"
+          "url": "https://ai.stanford.edu/blog/robopanoptes/"
         }
       ],
       "fetched": 8,
       "filtered": 147,
       "id": "robot-stanford-blog-html",
-      "lastCheckedAt": "2026-12-16T14:10:54.930057+00:00",
+      "lastCheckedAt": "2026-12-16T22:08:31.935067+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -8855,7 +9323,7 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://bair.berkeley.edu/blog/",
       "continuation": [
-        "https://bair.berkeley.edu/blog/page3/"
+        "https://bair.berkeley.edu/blog/page4/"
       ],
       "discovered": 20,
       "eligible": 0,
@@ -8865,7 +9333,7 @@
       "fetched": 2,
       "filtered": 18,
       "id": "robot-berkeley-bair-html",
-      "lastCheckedAt": "2026-12-16T14:10:59.371705+00:00",
+      "lastCheckedAt": "2026-12-16T22:08:33.178971+00:00",
       "lastPublishedAt": "2026-12-02T00:00:00+00:00",
       "lastSuccessAt": "2026-12-08T22:07:30.301769+00:00",
       "mode": "SIGNAL",
@@ -8879,25 +9347,27 @@
     },
     {
       "collectionMethod": "direct",
-      "collectionStatus": "partial",
+      "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.qbitai.com/feed",
-      "continuation": [
-        "https://www.qbitai.com/feed?paged=4"
-      ],
-      "discovered": 22,
-      "eligible": 1,
+      "continuation": [],
+      "discovered": 40,
+      "eligible": 0,
       "enabled": true,
       "errorReason": "publisher_primary_date_or_title_missing_or_ambiguous",
       "errors": [
         {
           "reason": "publisher_primary_date_or_title_missing_or_ambiguous",
+          "url": "https://www.qbitai.com/2026/12/516244.html"
+        },
+        {
+          "reason": "publisher_primary_date_or_title_missing_or_ambiguous",
           "url": "https://www.qbitai.com/2026/12/517395.html"
         }
       ],
-      "fetched": 1,
-      "filtered": 20,
+      "fetched": 0,
+      "filtered": 37,
       "id": "robot-qbitai-rss",
-      "lastCheckedAt": "2026-12-16T14:11:04.107652+00:00",
+      "lastCheckedAt": "2026-12-16T22:08:37.396083+00:00",
       "lastPublishedAt": "2026-12-14T12:28:21+08:00",
       "lastSuccessAt": "2026-12-16T14:11:17.842872+00:00",
       "mode": "SIGNAL",
@@ -8907,31 +9377,31 @@
       "status": "partial",
       "tier": "T2",
       "trialItems": 10,
-      "truncated": true
+      "truncated": false
     },
     {
       "collectionMethod": "direct",
       "collectionStatus": "partial",
       "collectionUrl": "https://www.dmrobot.com/news/",
       "continuation": [
-        "https://www.dmrobot.com/news/page_6.html"
+        "https://www.dmrobot.com/news/page_7.html"
       ],
       "credibility": "A",
-      "discovered": 15,
+      "discovered": 16,
       "eligible": 2,
       "enabled": true,
       "errorReason": "request_budget_reached",
       "errors": [
         {
           "reason": "request_budget_reached",
-          "url": "https://www.dmrobot.com/news/257.html"
+          "url": "https://www.dmrobot.com/news/265.html"
         }
       ],
       "fetched": 8,
       "id": "robot-domestic-dmrobot",
-      "lastCheckedAt": "2026-12-16T14:11:10.967026+00:00",
+      "lastCheckedAt": "2026-12-16T22:08:40.319189+00:00",
       "lastPublishedAt": "2026-12-14T00:00:00+08:00",
-      "lastSuccessAt": "2026-12-16T14:11:46.245824+00:00",
+      "lastSuccessAt": "2026-12-16T22:09:11.016501+00:00",
       "mode": "SIGNAL",
       "name": "戴盟机器人",
       "publisher": "戴盟机器人",
@@ -8947,28 +9417,22 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.inspire-robots.com/news/company%20news/",
       "continuation": [
-        "https://www.inspire-robots.com/news/company%20news/2023-05-25/159.html",
-        "https://www.inspire-robots.com/news/company%20news/2022-09-29/138.html",
         "https://www.inspire-robots.com/news/company%20news/index_4.html"
       ],
       "credibility": "A",
       "discovered": 24,
       "eligible": 0,
       "enabled": true,
-      "errorReason": "connection_failed",
+      "errorReason": "request_budget_reached",
       "errors": [
         {
-          "reason": "connection_failed",
-          "url": "https://www.inspire-robots.com/news/company%20news/2023-05-26/160.html"
-        },
-        {
-          "reason": "source_deadline_reached",
-          "url": "https://www.inspire-robots.com/news/company%20news/2023-05-25/159.html"
+          "reason": "request_budget_reached",
+          "url": "https://www.inspire-robots.com/news/company%20news/2026-08-21/325.html"
         }
       ],
-      "fetched": 5,
+      "fetched": 9,
       "id": "robot-domestic-inspire",
-      "lastCheckedAt": "2026-12-16T14:11:17.843708+00:00",
+      "lastCheckedAt": "2026-12-16T22:08:47.859654+00:00",
       "lastPublishedAt": "2026-12-01T00:00:00+08:00",
       "lastSuccessAt": "2026-12-07T00:33:41.449366+00:00",
       "mode": "SIGNAL",
@@ -8986,17 +9450,17 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.oymotion.com/news8",
       "continuation": [
-        "https://www.oymotion.com/news8/index2"
+        "https://www.oymotion.com/news8/index3"
       ],
       "credibility": "A",
-      "discovered": 1,
+      "discovered": 2,
       "eligible": 0,
       "enabled": true,
       "errorReason": null,
       "errors": [],
-      "fetched": 1,
+      "fetched": 2,
       "id": "robot-domestic-oymotion",
-      "lastCheckedAt": "2026-12-16T14:11:48.521204+00:00",
+      "lastCheckedAt": "2026-12-16T22:09:10.437347+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -9027,7 +9491,7 @@
       ],
       "fetched": 8,
       "id": "robot-domestic-leading",
-      "lastCheckedAt": "2026-12-16T14:11:53.768228+00:00",
+      "lastCheckedAt": "2026-12-16T22:09:11.017439+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -9064,7 +9528,7 @@
       ],
       "fetched": 5,
       "id": "robot-domestic-moons",
-      "lastCheckedAt": "2026-12-16T14:12:00.240309+00:00",
+      "lastCheckedAt": "2026-12-16T22:09:17.332196+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -9082,7 +9546,6 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.henglihydraulics.com/col39/list",
       "continuation": [
-        "https://www.henglihydraulics.com/col39/4618",
         "https://www.henglihydraulics.com/col39/4616",
         "https://www.henglihydraulics.com/col39/4612"
       ],
@@ -9094,12 +9557,12 @@
       "errors": [
         {
           "reason": "source_deadline_reached",
-          "url": "https://www.henglihydraulics.com/col39/4618"
+          "url": "https://www.henglihydraulics.com/col39/4616"
         }
       ],
       "fetched": 1,
       "id": "robot-domestic-hengli",
-      "lastCheckedAt": "2026-12-16T14:12:03.018360+00:00",
+      "lastCheckedAt": "2026-12-16T22:09:19.692555+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -9130,7 +9593,7 @@
       ],
       "fetched": 6,
       "id": "robot-domestic-shuanghuan",
-      "lastCheckedAt": "2026-12-16T14:12:27.776705+00:00",
+      "lastCheckedAt": "2026-12-16T22:09:35.605802+00:00",
       "lastPublishedAt": "2026-11-30T00:00:00+08:00",
       "lastSuccessAt": "2026-12-06T10:09:00.155643+00:00",
       "mode": "SIGNAL",
@@ -9148,23 +9611,22 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.kelichina.com/news/keli_news/",
       "continuation": [
-        "https://www.kelichina.com/news/keli_news/955.html",
         "https://www.kelichina.com/news/keli_news/lists_10_18.html"
       ],
       "credibility": "A",
-      "discovered": 18,
+      "discovered": 9,
       "eligible": 0,
       "enabled": true,
       "errorReason": "request_budget_reached",
       "errors": [
         {
           "reason": "request_budget_reached",
-          "url": "https://www.kelichina.com/news/keli_news/955.html"
+          "url": "https://www.kelichina.com/news/keli_news/2801.html"
         }
       ],
-      "fetched": 8,
+      "fetched": 9,
       "id": "robot-domestic-keli",
-      "lastCheckedAt": "2026-12-16T14:12:34.464019+00:00",
+      "lastCheckedAt": "2026-12-16T22:09:51.289316+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -9199,7 +9661,7 @@
       ],
       "fetched": 2,
       "id": "robot-domestic-wuzhou",
-      "lastCheckedAt": "2026-12-16T14:12:48.501944+00:00",
+      "lastCheckedAt": "2026-12-16T22:09:54.506441+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -9230,7 +9692,7 @@
       ],
       "fetched": 5,
       "id": "robot-domestic-leaderdrive",
-      "lastCheckedAt": "2026-12-16T14:12:57.544726+00:00",
+      "lastCheckedAt": "2026-12-16T22:10:09.916516+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -9248,22 +9710,22 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.zwgear.com/zwdt",
       "continuation": [
-        "https://www.zwgear.com/zwdt/page/4"
+        "https://www.zwgear.com/zwdt/page/5"
       ],
       "credibility": "A",
-      "discovered": 11,
+      "discovered": 12,
       "eligible": 0,
       "enabled": true,
       "errorReason": "request_budget_reached",
       "errors": [
         {
           "reason": "request_budget_reached",
-          "url": "https://www.zwgear.com/zwdt/%E8%BD%BD%E8%AA%89%E5%89%8D%E8%A1%8C%E5%85%86%E5%A8%81%E6%9C%BA%E7%94%B5%E6%96%A9%E8%8E%B7%E7%AC%AC%E5%85%AB%E5%B1%8A%E5%B9%BF%E4%B8%9C%E7%9C%81%E6%94%BF%E5%BA%9C%E8%B4%A8%E9%87%8F%E5%A5%96.html"
+          "url": "https://www.zwgear.com/zwdt/nh"
         }
       ],
       "fetched": 8,
       "id": "robot-domestic-zhaowei",
-      "lastCheckedAt": "2026-12-16T14:13:00.385047+00:00",
+      "lastCheckedAt": "2026-12-16T22:10:12.686835+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -9696,26 +10158,26 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.paxini.com/cn/news",
       "continuation": [
-        "https://www.paxini.com/api/trends?page=1&pageSize=1&status=active&offset=1&language=",
         "https://www.paxini.com/api/trends?page=5&pageSize=1&status=active&offset=1&language=",
         "https://www.paxini.com/api/trends?page=3&pageSize=1&status=active&offset=1&language=",
         "https://www.paxini.com/api/trends?page=2&pageSize=1&status=active&offset=1&language="
       ],
       "credibility": "A",
-      "discovered": 0,
+      "discovered": 2,
       "eligible": 0,
       "enabled": true,
       "errorReason": "paxini_fetch_collectionerror",
       "errors": [
         {
           "reason": "paxini_fetch_collectionerror",
-          "url": "https://www.paxini.com/api/trends?page=1&pageSize=1&status=active&offset=1&language="
+          "url": "https://www.paxini.com/api/trends?page=5&pageSize=1&status=active&offset=1&language="
         }
       ],
       "fetched": 0,
+      "filtered": 2,
       "id": "robot-domestic-paxini",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-16T14:13:31.818028+00:00",
+      "lastCheckedAt": "2026-12-16T22:10:30.764557+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -9951,6 +10413,6 @@
       "truncated": false
     }
   ],
-  "updatedAt": "2026-12-16T14:21:01.139033+00:00",
+  "updatedAt": "2026-12-16T23:00:51.330038+00:00",
   "windowDays": 7
 }
