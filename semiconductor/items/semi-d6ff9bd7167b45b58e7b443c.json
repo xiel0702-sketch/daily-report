@@ -1,0 +1,591 @@
+{
+  "articleBody": "▪ SK hynix-led global industry-academia research presented at IEDM 2026, a premier semiconductor conference\n\n▪ Integrated STCO platform connects device-level physical characteristics with 16-Hi HBM stack and LLM serving system\n\n▪ AOS 3D DRAM for premium services and AOS 3D FeRAM for large-scale free-tier services: A vision for next-generation HBM tailored to different AI services\n\n[About the Paper] \n\n∙ Title: “System-Technology Co-Optimization Platform for Next-Generation High-Bandwidth Memory on Server-Scale LLM Serving System”\n\n∙ Published in: 2026 IEEE International Electron Devices Meeting (IEDM)\n\n∙ Authors: Jungmin Choi (Team Leader, AI System Research at SK hynix US); Professor Shimeng Yu, Georgia Institute of Technology; Po-Kai Hsu (Technical Leader, AI System Research at SK hynix US)\n\nAI server performance is not determined by compute capability alone. In large-scale AI environments, factors such as memory capacity, bandwidth, and energy efficiency serve as critical variables that determine overall system performance. Memory technology must therefore be approached from a perspective that goes beyond the specifications of individual chips to consider how the physical characteristics of devices affect the performance of the entire AI system.\n\nIn line with this trend, SK hynix has collaborated with a global research team to introduce a System-Technology Co-Optimization (STCO) platform that analyzes and optimizes the relationship between the physical characteristics of next-generation memory and AI server performance.\n\nThe company presented a research paper detailing the development of this platform and its performance analysis results, titled “System-Technology Co-Optimization Platform for Next-Generation High-Bandwidth Memory on Server-Scale LLM Serving System,” on December 15 (local time) at IEDM 2026 in San Francisco. Po-Kai Hsu, Technical Leader in the AI System Research at SK hynix US, presented the research findings in the “Memory, Device and System-Technology Co-Optimization” session.\n\nThe research is the result of a global industry-academia collaboration led by Jungmin Choi, Team Leader of the AI System Research at SK hynix US, and Professor Shimeng Yu of the Georgia Institute of Technology, together with the University of California San Diego.\n\nUsing the STCO platform, the researchers applied three next-generation memory technologies — silicon 3D DRAM, AOS* 3D DRAM, and AOS 3D FeRAM* — to 16-Hi HBM and analyzed how subtle differences at the device level impact the performance and energy efficiency of large language model (LLM)* services. Rather than simply evaluating the physical specifications of new devices, the study quantitatively demonstrates that optimal memory architecture differs by AI service type, presenting a vision for next-generation HBM design.\n\n* Amorphous oxide semiconductor (AOS): A semiconductor based on metal-oxide materials with a non-crystalline atomic structure. AOS materials are used in applications such as display transistors.\n\n* Ferroelectric random access memory (FeRAM): A type of non-volatile memory that stores data using the polarization properties of a ferroelectric material.\n\n* Large language model (LLM): An AI model trained on large volumes of text data to understand and generate natural-language content.\n\nMemory holds the key to AI performance\n\nThe decoding* phase, in which an LLM generates responses, is heavily memory-bound. Each time a single token is generated, the system must retrieve billions of model weights as well as the KV cache*, which stores information from previously generated tokens, resulting in the “memory wall”* phenomenon.\n\nIt is therefore essential to continuously improve the capacity and efficiency of High Bandwidth Memory (HBM). However, further scaling of memory cells in conventional 2D DRAM has become increasingly challenging. Monolithic* 3D DRAM, which significantly increases integration density by vertically stacking the memory cells themselves, has emerged as a potential alternative. Conventional HBM stacks multiple separately fabricated DRAM dies vertically, whereas monolithic* 3D DRAM stacks memory cells vertically within each die. Combining these two approaches is expected to further increase HBM integration density to the next level.\n\n* Decoding: The stage at which an LLM generates an answer one token at a time after processing an input.\n\n* Key-value cache (KV cache): Memory used to store attention results from previously processed tokens so they can be reused when generating subsequent tokens. Longer contexts increase KV cache requirements, placing greater pressure on memory capacity and bandwidth.\n\n* Memory wall: A system-performance bottleneck that occurs when memory cannot supply data fast enough to keep pace with processor compute.\n\n* Monolithic: An integration approach in which multiple device layers are built sequentially within a single die, rather than bonding separately fabricated chips together.\n\n▲ Memory cells composed of capacitors and transistors are vertically stacked within each DRAM die that makes up HBM, increasing capacity and energy efficiency.\n\nAmong the 3D DRAM technologies examined in this study, silicon 3D DRAM offers advantages in speed, while AOS 3D DRAM features low leakage current. Thanks to its wide bandgap, AOS has extremely low leakage current, allowing data to be retained for longer periods and significantly reducing the need for refresh operations, in which DRAM periodically rewrites stored data. Its relatively low processing temperature also makes it advantageous for stacking additional memory layers.\n\nAnother promising candidate, AOS 3D FeRAM, uses a ferroelectric capacitor to retain data even without power. Although somewhat slower than DRAM, it requires no refresh power and can provide greater capacity within the same area, attracting attention as a potential architecture for next-generation HBM.\n\nBeyond DTCO to STCO: Connecting devices to servers end to end\n\nThe existing approach to evaluating new memory technologies is Design-Technology Co-Optimization (DTCO). However, DTCO mainly provides device- and circuit-level metrics, making it difficult to predict how the advantages and disadvantages of a new device will translate into actual AI server performance.\n\nTo address this limitation, STCO was established as a bottom-up integrated platform that takes device design parameters such as gate length, channel width, and capacitor length as inputs and directly calculates their impact through the circuit and HBM levels to LLM serving performance.\n\n“Next-generation memory technologies each have different strengths and weaknesses in terms of integration density, speed, data retention, and energy efficiency,” Professor Shimeng Yu said, explaining the motivation behind the research. “We needed to evaluate these trade-offs against actual AI workloads before deciding which technological direction to pursue.”\n\nJungmin Choi illustrated the difference between DTCO and STCO using an analogy from automobile development. “If DTCO is about improving an automobile engine’s performance and fuel efficiency, STCO goes one step further by optimizing the entire vehicle based on real-world driving conditions and its intended purpose,” he explained. Just as a vehicle for city driving and a long-haul freight vehicle require different performance characteristics, memory also needs to be optimized for its intended purpose from the perspective of the entire AI system.\n\n▲ STCO platform framework. When device design parameters are input, analytical models calibrated using TCAD and SPICE estimate HBM performance, which is then fed into an LLM serving simulation to derive system performance metrics such as token throughput and energy efficiency.\n\nThe STCO platform consists of four stages:\n\n1. Device modeling (TCAD*): Simulation models were precisely calibrated based on measurements from fabricated silicon and AOS transistors and HZO* ferroelectric capacitors. This serves as the starting point for the entire validation process, ensuring that the physical characteristics of fabricated devices are reflected as accurately as possible in computer models.\n\n2. Circuit modeling (SPICE*): The calibrated device characteristics were applied to circuits based on the OpenDRAM PDK* to reproduce actual cell operations, including word-line drivers and sense amplifiers. In this stage, simulations were used to verify whether circuits could operate as they would in actual memory products, incorporating word-line drivers that control access to memory cells, much like opening and closing a door, and sense amplifiers that amplify and read the tiny electrical signals representing the data stored in each cell.\n\n3. Cascaded analytical modeling: Detailed simulations offer high accuracy but are time-consuming. A two-stage analytical model was introduced to avoid having to run simulations for every design point. The first stage calculates electrical characteristics such as device speed and current flow. The second stage translates these results into array timing — the time required for memory cells to read and write data — and then maps them to the performance of the entire 16-Hi HBM stack. This approach provides analytical equations with accuracy comparable to detailed simulations, enabling rapid comparisons across numerous design candidates. The reliability of these equations was verified against the preceding TCAD and SPICE simulation results.\n\n4. System simulation: The resulting performance of the 16-Hi HBM stack was evaluated under real-world AI service workloads. Using LLMServingSim, a simulator that reproduces AI serving performance, the researchers simulated server performance based on a configuration with two NVIDIA H200 GPUs equipped with HBM3E, actual user conversation data from ShareGPT, and the Llama-3.1-70B model. During this process, GPU compute energy was excluded from calculations to evaluate the independent contribution of the memory subsystem, HBM, to overall system performance.\n\nThe cascaded analytical model in the third stage significantly shortened the design space exploration. The validation process that previously took several months for actual chip fabrication and several weeks for DTCO was shortened to within a few days. Such a process makes it possible to predict how changes in device characteristics will affect the performance of an entire AI system early in the development of next-generation memory and to objectively evaluate the optimal direction for memory design.\n\n* Technology computer-aided design (TCAD): Device-level design and simulation tools used to model the physical behavior of semiconductor devices such as transistors and capacitors.\n\n* Hafnium zirconium oxide (HZO): A ferroelectric material composed of oxides of hafnium (Hf) and zirconium (Zr).\n\n* Simulation Program with Integrated Circuit Emphasis (SPICE): A circuit simulation framework used to analyze how circuits composed of transistors, capacitors, drivers, sense amplifiers, and other components behave over time, including voltage and current waveforms and timing.\n\n* Process design kit (PDK): A collection of models, design rules, and parameters used to design and verify chips for a specific semiconductor manufacturing process.\n\nAOS 3D DRAM for latency-sensitive AI services, AOS 3D FeRAM for high-concurrency services\n\nUsing simulations on the STCO platform, the researchers compared the characteristics of silicon 3D DRAM, AOS 3D DRAM, and AOS 3D FeRAM in a 16-Hi HBM environment. The results revealed distinct advantages for each device technology.\n\n▲ AOS 3D FeRAM achieved the largest stack capacity by scaling the capacitor length down to 40 nm, although its random access latency was relatively longer.\n\nSilicon 3D DRAM delivered the fastest read performance. Its charge-sharing latency (tcs)* — the time required to actually read data from a cell — was the shortest at 0.9 ns, while the corresponding latencies of AOS 3D DRAM and AOS 3D FeRAM were 1.92 and 2.27 times that of silicon 3D DRAM, respectively, indicating relatively slower read performance.\n\nOn the other hand, AOS 3D DRAM and AOS 3D FeRAM offered superior data retention characteristics, making them much more advantageous for reducing capacitor length and increasing capacity. In particular, thanks to its non-volatile characteristics and lack of refresh requirements, AOS 3D FeRAM retained data even when the capacitor length was reduced to 40 nm, enabling significantly greater stack capacity. Its relatively high operating energy, however, remains an area for improvement.\n\n* Charge-sharing latency (tcs): The time required during a DRAM read operation for charge stored in the cell to move to, or share with, the bitline and create a voltage difference large enough for the sense amplifier to detect.\n\n▲ AOS 3D FeRAM-based HBM delivered the highest energy efficiency in large-scale free-tier services with many concurrent users, while AOS 3D DRAM-based HBM performed best in premium services where fast response was critical. Conventional HBM was unable to increase batch size beyond a certain point due to capacity limitations.\n\nWhat is notable is that the strengths of each device led to different optimal outcomes depending on the type of AI service. AOS 3D DRAM was the most efficient for small-batch premium services that need to provide users with immediate responses. In an optimized configuration, energy efficiency, measured by token throughput per joule (TPJ), was improved by up to 22% compared with the baseline system, thanks to its relatively fast read speed and lower refresh overhead.\n\nThe results were different for large-batch free-tier services. As the number of concurrent users increased, HBM capacity became insufficient, creating a bottleneck as KV cache data that could not fit in HBM had to be repeatedly offloaded to external memory and retrieved again.\n\nIn this case, AOS 3D FeRAM, which offered the largest capacity, alleviated the bottleneck. It achieved a maximum throughput per joule of 6.28 tokens/J, 2.3x that of the HBM baseline.\n\nThe study systematically analyzed, within a single platform, how subtle device design parameters translate into server-level token throughput and energy efficiency. It also provided quantitative evidence that a single HBM configuration may not be optimal for every AI service. Instead, memory should be designed differently according to characteristics of the specific AI service, such as whether response speed or concurrent processing capacity is the higher priority.\n\nThrough this research, SK hynix has worked with leading academic researchers to proactively present a direction for next-generation memory design that goes beyond competition focused solely on the performance of individual HBM products and takes customers’ AI service requirements into account.\n\n“The competitiveness of future AI memory will depend not only on the performance of individual devices, but also on how effectively memory technologies and system architectures can evolve together,” said Choi. “Going forward, we plan to expand the STCO platform into an integrated evaluation platform that also encompasses advanced packaging while continuing to collaborate with our global partners.”\n\nMINI INTERVIEW\n\nQ. Could you briefly introduce yourself and your main research areas?\n\nJungmin Choi: I lead research on next-generation memory systems and architectures for AI and high-performance computing in the AI System Research at SK hynix US. My work focuses on translating advances in memory technology into improvements in system-level performance and energy efficiency, while collaborating with global companies and universities to explore the direction of memory technologies needed for future AI systems.\n\nShimeng Yu: I am a professor in the School of Electrical and Computer Engineering at Georgia Tech, where I hold the Dean’s Professorship and am an IEEE* Fellow. Our lab studies next-generation semiconductor memory for AI infrastructure, spanning device engineering, circuit design, and design automation. Through student mentoring and industry collaboration, we work to connect advances in semiconductor technology with improvements in real-world computing systems.\n\n* Institute of Electrical and Electronics Engineers (IEEE): The world’s largest professional organization for electrical, electronic, and computer engineering. IEEE Fellow is the organization’s highest grade of membership, awarded to members who have made outstanding achievements in their fields.\n\nQ. How do you feel about having the paper accepted at IEDM 2026, one of the world’s premier semiconductor device conferences?\n\nChoi: It’s meaningful to be able to present the results of research conducted jointly by SK hynix and Georgia Tech at a world-class conference. I’m especially encouraged that a leading conference in the semiconductor device field recognized research that connects device technology with system architecture. I would like to thank everyone who contributed to the research.\n\nYu: I’m pleased to present our joint research with SK hynix at IEDM, where device researchers and industry engineers come together to share their latest work. As an educator, I’m particularly proud that my student Sungwon Cho and alumnus Po-Kai Hsu are listed as co-first authors. Cho participated in the research during an internship at SK hynix America, while Hsu currently works at SK hynix America.\n\nQ. What was the greatest synergy created by bringing academia and industry together?\n\nChoi: The greatest benefit was that we were able to connect the potential of device technologies with the requirements of actual AI systems. It’s difficult to judge the value of new technology in systems based solely on academic research on leading devices, and it’s challenging to fully understand the possibilities and limitations of new devices based solely on system research. By combining the expertise of both sides, we were able to evaluate next-generation memory from a more realistic perspective.\n\nYu: Georgia Tech’s expertise in device and circuit modeling was combined with SK hynix’s deep understanding of technology parameters and system design constraints. Thanks to this, we were able to connect experimentally calibrated models all the way to HBM and LLM serving simulations, allowing us to determine when faster speed matters and when greater capacity provides a larger benefit.\n\nQ. How do you expect the approach of optimizing memory for specific target services to shape the future of AI infrastructure?\n\nChoi: In future AI data centers, rather than applying the same memory configuration to every service, it will become increasingly important to optimize memory systems by considering response time, concurrent throughput, capacity, and energy efficiency together. Memory companies will also need to go beyond improving the performance of individual products and provide solutions optimized for customers’ actual AI workloads.\n\nYu: To use a delivery-service analogy, a large vehicle can efficiently carry many orders at once, while a smaller, faster vehicle is better suited for urgent deliveries. Memory is similar. The optimal configuration differs between services that prioritize fast response and those that need to serve many users simultaneously. Data centers will be able to use different memory configurations depending on response-time targets or the number of concurrent users, and STCO can serve as a tool for evaluating these choices quantitatively.\n\nQ. What will determine the competitiveness of next-generation memory technologies, and what are your future research plans?\n\nChoi: Continuing to strengthen HBM’s bandwidth competitiveness while also advancing capacity and energy efficiency through new memory device technologies will play an important role in overcoming the performance limitations of AI systems. Moving forward, we will further develop the STCO research environment to evaluate a wide range of next-generation memory technologies and architectures and define technology directions that meet the performance and efficiency requirements of real AI workloads.\n\nYu: 3D memory technology has the potential to become a building block of future HBM. Stacking multiple layers of cells within a die and stacking multiple dies within a package are complementary approaches to scaling. In the future, we plan to broaden the scope of experimental validation and analyze device reliability, temperature effects, and the retention and endurance of ferroelectric materials. Plate-line driving, which this study identified as a major factor increasing the latency and energy of AOS 3D FeRAM, will also be an important area for improvement.",
+  "articleBodyZh": "▪ SK hynix主导的全球产学研研究在IEDM 2026这一顶级半导体会议上发表\n\n▪ 集成式STCO平台将器件级物理特性与16-Hi HBM堆叠及LLM服务系统相连接\n\n▪ 面向高端服务的AOS 3D DRAM与面向大规模免费层服务的AOS 3D FeRAM：针对不同AI服务量身定制的下一代HBM愿景\n\n[论文简介]\n\n∙ 标题：“System-Technology Co-Optimization Platform for Next-Generation High-Bandwidth Memory on Server-Scale LLM Serving System”\n\n∙ 发表于：2026 IEEE International Electron Devices Meeting (IEDM)\n\n∙ 作者：Jungmin Choi（SK hynix US AI系统研究团队负责人）；Shimeng Yu教授，Georgia Institute of Technology；Po-Kai Hsu（SK hynix US AI系统研究技术负责人）\n\nAI服务器性能并非仅由计算能力决定。在大规模AI环境中，内存容量、带宽和能效等因素是决定整体系统性能的关键变量。因此，必须从超越单个芯片规格的视角来审视内存技术，考虑器件的物理特性如何影响整个AI系统的性能。\n\n顺应这一趋势，SK hynix与全球研究团队合作，推出了一套系统-技术协同优化（STCO）平台，用于分析和优化下一代内存的物理特性与AI服务器性能之间的关系。\n\n公司于12月15日（当地时间）在旧金山举行的IEDM 2026上展示了一篇研究论文，详细介绍了该平台的开发及其性能分析结果，论文标题为“System-Technology Co-Optimization Platform for Next-Generation High-Bandwidth Memory on Server-Scale LLM Serving System”。SK hynix US AI系统研究技术负责人Po-Kai Hsu在“Memory, Device and System-Technology Co-Optimization”分会场介绍了研究成果。\n\n该研究由SK hynix US AI系统研究团队负责人Jungmin Choi与Georgia Institute of Technology的Shimeng Yu教授，以及University of California San Diego共同主导，是全球产学研合作的成果。\n\n研究人员利用STCO平台，将三种下一代内存技术——硅基3D DRAM、AOS* 3D DRAM和AOS 3D FeRAM*——应用于16-Hi HBM，并分析了器件层面的细微差异如何影响大语言模型（LLM）*服务的性能和能效。该研究并非简单评估新器件的物理规格，而是定量证明了最优内存架构因AI服务类型而异，并提出了下一代HBM设计的愿景。\n\n* 非晶氧化物半导体（AOS）：一种基于金属氧化物材料、具有非晶原子结构的半导体。AOS材料用于显示晶体管等应用。\n\n* 铁电随机存取存储器（FeRAM）：一种利用铁电材料的极化特性存储数据的非易失性存储器。\n\n* 大语言模型（LLM）：一种基于大量文本数据训练、用于理解和生成自然语言内容的AI模型。\n\n内存是AI性能的关键\n\nLLM生成响应的解码*阶段严重受限于内存。每生成一个token，系统都必须读取数十亿个模型权重以及KV缓存*（用于存储先前生成token的信息），从而导致“内存墙”*现象。\n\n因此，持续提升高带宽存储器（HBM）的容量和效率至关重要。然而，在传统2D DRAM中进一步微缩存储单元已变得愈发困难。单片式* 3D DRAM通过垂直堆叠存储单元本身大幅提高集成密度，已成为一种潜在的替代方案。传统HBM将多个分别制造的DRAM裸片垂直堆叠，而单片式* 3D DRAM则在每个裸片内垂直堆叠存储单元。将这两种方法相结合，有望将HBM集成密度进一步提升至新的水平。\n\n* 解码：LLM在处理输入后逐个token生成答案的阶段。\n\n* 键值缓存（KV cache）：用于存储先前已处理token的注意力结果的内存，以便在生成后续token时复用。上下文越长，KV缓存需求越大，对内存容量和带宽造成更大压力。\n\n* 内存墙：当内存无法足够快地提供数据以跟上处理器计算速度时出现的系统性能瓶颈。\n\n* 单片式：一种集成方法，即在单个裸片内依次构建多个器件层，而非将分别制造的芯片键合在一起。\n\n▲ 由电容器和晶体管构成的存储单元在构成HBM的每个DRAM裸片内垂直堆叠，从而提升容量和能效。\n\n在本研究考察的3D DRAM技术中，硅基3D DRAM在速度方面具有优势，而AOS 3D DRAM则具有低漏电流的特点。得益于其宽禁带，AOS具有极低的漏电流，可使数据保持更长时间，并显著减少刷新操作的需求——DRAM通过刷新操作定期重写所存储的数据。其相对较低的工艺温度也使其有利于堆叠额外的存储层。\n\n另一个有前景的候选方案是AOS 3D FeRAM，它使用铁电电容器，即使断电也能保留数据。尽管速度略慢于DRAM，但它无需刷新功耗，并可在相同面积内提供更大容量，作为下一代HBM的潜在架构而备受关注。\n\n超越DTCO走向STCO：端到端连接器件与服务器\n\n评估新存储技术的现有方法是设计-技术协同优化（DTCO）。然而，DTCO主要提供器件级和电路级指标，难以预测新器件的优缺点将如何转化为实际的AI服务器性能。\n\n为解决这一局限，STCO被建立为一个自下而上的集成平台，以栅长、沟道宽度和电容器长度等器件设计参数为输入，直接计算其通过电路和HBM层级直至LLM服务性能的影响。\n\n“下一代存储技术在集成密度、速度、数据保持和能效方面各有不同的优势和劣势，”Shimeng Yu教授表示，并解释了这项研究的动机。“我们需要在实际AI工作负载下评估这些权衡，然后再决定追求哪种技术方向。”\n\nJungmin Choi用汽车开发的类比说明了DTCO与STCO的区别。“如果说DTCO是提升汽车发动机的性能和燃油效率，那么STCO则更进一步，基于真实驾驶条件和预期用途来优化整车，”他解释道。正如城市驾驶车辆和长途货运车辆需要不同的性能特征，从整个AI系统的角度来看，存储器也需要针对其预期用途进行优化。\n\n▲ STCO平台框架。输入器件设计参数后，使用经TCAD和SPICE校准的分析模型估算HBM性能，随后将其输入LLM服务仿真，以得出token吞吐量和能效等系统性能指标。\n\nSTCO平台由四个阶段组成：\n\n1. 器件建模（TCAD*）：基于已制造硅器件、AOS晶体管和HZO*铁电电容器的测量数据，对仿真模型进行了精确校准。这是整个验证流程的起点，确保已制造器件的物理特性尽可能准确地反映在计算机模型中。\n\n2. 电路建模（SPICE*）：将校准后的器件特性应用于基于OpenDRAM PDK*的电路，以复现实际的单元操作，包括字线驱动器和灵敏放大器。在此阶段，通过仿真验证电路能否像实际存储产品中那样工作，其中包含控制存储单元访问的字线驱动器（其作用类似于开门和关门），以及放大并读取代表每个单元所存储数据的微弱电信号的灵敏放大器。\n\n3. 级联分析建模：详细仿真精度高但耗时。为避免对每个设计点都运行仿真，引入了两阶段分析模型。第一阶段计算器件速度和电流等电学特性。第二阶段将这些结果转换为阵列时序——即存储单元读写数据所需的时间——然后映射到整个16-Hi HBM堆叠的性能。该方法提供的解析方程精度可与详细仿真相媲美，从而能够快速比较众多候选设计。这些方程的可靠性已对照前述TCAD和SPICE仿真结果进行了验证。\n\n4. 系统仿真：在真实AI服务工作负载下评估了16-Hi HBM堆叠的最终性能。研究人员使用可复现AI服务性能的仿真器LLMServingSim，基于配备HBM3E的两块NVIDIA H200 GPU的配置、来自ShareGPT的真实用户对话数据以及Llama-3.1-70B模型，对服务器性能进行了仿真。在此过程中，计算中排除了GPU计算能耗，以评估存储子系统HBM对整体系统性能的独立贡献。\n\n第三阶段的级联分析模型显著缩短了设计空间探索时间。此前需要数月进行实际芯片制造、数周进行DTCO的验证流程，被缩短至数天之内。这一流程使得在下一代存储开发早期即可预测器件特性变化将如何影响整个AI系统的性能，并客观评估存储设计的最优方向。\n\n* 技术计算机辅助设计（TCAD）：用于对晶体管和电容器等半导体器件的物理行为进行建模的器件级设计与仿真工具。\n\n* 铪锆氧化物（HZO）：由铪（Hf）和锆（Zr）的氧化物组成的铁电材料。\n\n* 集成电路重点仿真程序（SPICE）：一种电路仿真框架，用于分析由晶体管、电容器、驱动器、灵敏放大器及其他元件组成的电路随时间变化的行为，包括电压和电流波形以及时序。\n\n* 工艺设计套件（PDK）：用于针对特定半导体制造工艺设计和验证芯片的模型、设计规则和参数集合。\n\n面向延迟敏感型AI服务的AOS 3D DRAM，面向高并发服务的AOS 3D FeRAM\n\n研究人员利用STCO平台上的仿真，在16-Hi HBM环境中比较了硅基3D DRAM、AOS 3D DRAM和AOS 3D FeRAM的特性。结果显示，每种器件技术都具有各自的独特优势。\n\n▲ AOS 3D FeRAM通过将电容器长度缩小至40 nm，实现了最大的堆叠容量，尽管其随机访问延迟相对较长。\n\n硅基3D DRAM提供了最快的读取性能。其电荷共享延迟（tcs）*——即从单元中实际读取数据所需的时间——最短，为0.9 ns，而AOS 3D DRAM和AOS 3D FeRAM的相应延迟分别是硅基3D DRAM的1.92倍和2.27倍，表明其读取性能相对较慢。\n\n另一方面，AOS 3D DRAM和AOS 3D FeRAM具有更优异的数据保持特性，使其在缩短电容器长度和增加容量方面更具优势。特别是，得益于其非易失性特性和无需刷新，AOS 3D FeRAM即使在电容器长度缩短至40 nm时仍能保持数据，从而实现了显著更大的堆叠容量。然而，其相对较高的工作能耗仍是有待改进的方面。\n\n* 电荷共享延迟（tcs）：DRAM读取操作期间，单元中存储的电荷移动到位线或与位线共享，并产生足以让灵敏放大器检测到的电压差所需的时间。\n\n▲ 基于AOS 3D FeRAM的HBM在并发用户众多的大规模免费层服务中实现了最高的能效，而基于AOS 3D DRAM的HBM则在快速响应至关重要的高级服务中表现最佳。传统HBM由于容量限制，无法将批处理规模提高到一定程度以上。\n\n值得注意的是，每种器件的优势会因AI服务类型的不同而带来不同的最优结果。对于需要为用户提供即时响应的小批量高级服务，AOS 3D DRAM最为高效。在优化配置下，得益于其相对较快的读取速度和较低的刷新开销，以每焦耳令牌吞吐量（TPJ）衡量的能效相比基线系统最高提升了22%。\n\n对于大批量免费层服务，结果则有所不同。随着并发用户数量的增加，HBM容量变得不足，无法容纳在HBM中的KV缓存数据不得不反复卸载到外部存储器并再次取回，从而形成瓶颈。\n\n在这种情况下，容量最大的AOS 3D FeRAM缓解了这一瓶颈。它实现了每焦耳最高6.28 tokens/J的吞吐量，是HBM基线的2.3倍。\n\n该研究在单一平台内系统分析了细微的器件设计参数如何转化为服务器级的令牌吞吐量和能效。它还提供了定量证据，表明单一的HBM配置可能并非对所有AI服务都是最优的。相反，应根据特定AI服务的特性对存储器进行差异化设计，例如响应速度或并发处理能力哪一项优先级更高。\n\n通过这项研究，SK hynix与顶尖学术研究人员合作，主动提出了下一代存储器设计的方向，超越了仅聚焦于单个HBM产品性能的竞争，并将客户的AI服务需求纳入考量。\n\n“未来AI存储器的竞争力不仅取决于单个器件的性能，还取决于存储技术和系统架构能否有效地协同演进，”Choi表示。“展望未来，我们计划将STCO平台扩展为同时涵盖先进封装的综合评估平台，并继续与我们的全球合作伙伴开展合作。”\n\n迷你访谈\n\n问：能否简要介绍一下您自己和您的主要研究领域？\n\nJungmin Choi：我在SK hynix US的AI系统研究部门负责面向AI和高性能计算的下一代存储系统与架构研究。我的工作重点是将存储技术的进步转化为系统级性能和能效的提升，同时与全球企业和高校合作，探索未来AI系统所需的存储技术方向。\n\nShimeng Yu：我是佐治亚理工学院电气与计算机工程学院的教授，担任Dean’s Professorship，并且是IEEE* Fellow。我们实验室研究面向AI基础设施的下一代半导体存储器，涵盖器件工程、电路设计和设计自动化。通过指导学生和开展产业合作，我们致力于将半导体技术的进步与实际计算系统的改进联系起来。\n\n* 电气与电子工程师协会（IEEE）：全球最大的电气、电子和计算机工程专业组织。IEEE Fellow是该组织的最高会员等级，授予在其领域取得杰出成就的会员。\n\n问：论文被IEDM 2026这一全球顶级半导体器件会议接收，您有何感想？\n\nChoi：能够在世界级会议上展示SK hynix与佐治亚理工学院联合开展的研究成果，意义重大。尤其令我鼓舞的是，半导体器件领域的领先会议认可了将器件技术与系统架构相结合的研究。我要感谢所有为这项研究做出贡献的人。\n\nYu：我很高兴能在IEDM上展示我们与SK hynix的联合研究，器件研究人员和产业工程师齐聚于此，分享最新工作。作为一名教育工作者，我尤其自豪的是，我的学生Sungwon Cho和校友Po-Kai Hsu被列为共同第一作者。Cho在SK hynix America实习期间参与了这项研究，而Hsu目前就职于SK hynix America。\n\n问：将学术界与产业界结合在一起，产生了怎样的最大协同效应？\n\nChoi：最大的收获是我们能够将器件技术的潜力与实际AI系统的需求联系起来。仅凭对前沿器件的学术研究，很难判断新技术在系统中的价值；而仅凭系统研究，也很难全面理解新器件的可能性和局限性。通过结合双方的专业知识，我们能够从更贴近实际的角度评估下一代存储器。\n\nYu：佐治亚理工学院在器件和电路建模方面的专长，与SK hynix对技术参数和系统设计约束的深刻理解相结合。得益于此，我们能够将经实验校准的模型一直连接到HBM和LLM服务仿真，从而确定何时更快的速度更重要，何时更大的容量能带来更大收益。\n\n问：您认为针对特定目标服务优化存储器的方法将如何塑造AI基础设施的未来？\n\nChoi：在未来AI数据中心中，与其对所有服务采用相同的存储配置，不如综合考虑响应时间、并发吞吐量、容量和能效来优化存储系统，这一点将变得越来越重要。存储企业也需要超越提升单个产品性能的层面，提供针对客户实际AI工作负载优化的解决方案。\n\nYu：用快递服务作类比，一辆大型车辆可以一次高效地运送许多订单，而一辆更小、更快的车辆则更适合紧急配送。存储器也是如此。对于优先考虑快速响应的服务和需要同时服务大量用户的服务，最优配置有所不同。数据中心将能够根据响应时间目标或并发用户数量使用不同的存储器配置，而STCO可以作为定量评估这些选择的工具。\n\n问：下一代存储器技术的竞争力将由什么决定，您未来的研究计划是什么？\n\nChoi：继续增强HBM的带宽竞争力，同时通过新的存储器件技术提升容量和能效，将在克服AI系统性能限制方面发挥重要作用。未来，我们将进一步发展STCO研究环境，以评估广泛的下一代存储器技术和架构，并确定满足真实AI工作负载性能和效率要求的技术方向。\n\nYu：3D存储器技术有潜力成为未来HBM的构建模块。在裸片内堆叠多层单元以及在封装内堆叠多个裸片，是互补的扩展方法。未来，我们计划扩大实验验证范围，并分析器件可靠性、温度效应以及铁电材料的保持特性和耐久性。本研究确定板线驱动是增加AOS 3D FeRAM延迟和能耗的主要因素，这也将是一个重要的改进领域。",
+  "articleContent": {
+    "languages": {
+      "original": {
+        "blocks": [
+          {
+            "text": "▪ SK hynix-led global industry-academia research presented at IEDM 2026, a premier semiconductor conference",
+            "type": "paragraph"
+          },
+          {
+            "text": "▪ Integrated STCO platform connects device-level physical characteristics with 16-Hi HBM stack and LLM serving system",
+            "type": "paragraph"
+          },
+          {
+            "text": "▪ AOS 3D DRAM for premium services and AOS 3D FeRAM for large-scale free-tier services: A vision for next-generation HBM tailored to different AI services",
+            "type": "paragraph"
+          },
+          {
+            "text": "[About the Paper] \n\n∙ Title: “System-Technology Co-Optimization Platform for Next-Generation High-Bandwidth Memory on Server-Scale LLM Serving System”\n\n∙ Published in: 2026 IEEE International Electron Devices Meeting (IEDM)\n\n∙ Authors: Jungmin Choi (Team Leader, AI System Research at SK hynix US); Professor Shimeng Yu, Georgia Institute of Technology; Po-Kai Hsu (Technical Leader, AI System Research at SK hynix US)",
+            "type": "paragraph"
+          },
+          {
+            "text": "AI server performance is not determined by compute capability alone. In large-scale AI environments, factors such as memory capacity, bandwidth, and energy efficiency serve as critical variables that determine overall system performance. Memory technology must therefore be approached from a perspective that goes beyond the specifications of individual chips to consider how the physical characteristics of devices affect the performance of the entire AI system.",
+            "type": "paragraph"
+          },
+          {
+            "text": "In line with this trend, SK hynix has collaborated with a global research team to introduce a System-Technology Co-Optimization (STCO) platform that analyzes and optimizes the relationship between the physical characteristics of next-generation memory and AI server performance.",
+            "type": "paragraph"
+          },
+          {
+            "text": "The company presented a research paper detailing the development of this platform and its performance analysis results, titled “System-Technology Co-Optimization Platform for Next-Generation High-Bandwidth Memory on Server-Scale LLM Serving System,” on December 15 (local time) at IEDM 2026 in San Francisco. Po-Kai Hsu, Technical Leader in the AI System Research at SK hynix US, presented the research findings in the “Memory, Device and System-Technology Co-Optimization” session.",
+            "type": "paragraph"
+          },
+          {
+            "text": "The research is the result of a global industry-academia collaboration led by Jungmin Choi, Team Leader of the AI System Research at SK hynix US, and Professor Shimeng Yu of the Georgia Institute of Technology, together with the University of California San Diego.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Using the STCO platform, the researchers applied three next-generation memory technologies — silicon 3D DRAM, AOS* 3D DRAM, and AOS 3D FeRAM* — to 16-Hi HBM and analyzed how subtle differences at the device level impact the performance and energy efficiency of large language model (LLM)* services. Rather than simply evaluating the physical specifications of new devices, the study quantitatively demonstrates that optimal memory architecture differs by AI service type, presenting a vision for next-generation HBM design.",
+            "type": "paragraph"
+          },
+          {
+            "text": "* Amorphous oxide semiconductor (AOS): A semiconductor based on metal-oxide materials with a non-crystalline atomic structure. AOS materials are used in applications such as display transistors.\n\n* Ferroelectric random access memory (FeRAM): A type of non-volatile memory that stores data using the polarization properties of a ferroelectric material.\n\n* Large language model (LLM): An AI model trained on large volumes of text data to understand and generate natural-language content.",
+            "type": "paragraph"
+          },
+          {
+            "level": 3,
+            "text": "Memory holds the key to AI performance",
+            "type": "heading"
+          },
+          {
+            "text": "The decoding* phase, in which an LLM generates responses, is heavily memory-bound. Each time a single token is generated, the system must retrieve billions of model weights as well as the KV cache*, which stores information from previously generated tokens, resulting in the “memory wall”* phenomenon.",
+            "type": "paragraph"
+          },
+          {
+            "text": "It is therefore essential to continuously improve the capacity and efficiency of High Bandwidth Memory (HBM). However, further scaling of memory cells in conventional 2D DRAM has become increasingly challenging. Monolithic* 3D DRAM, which significantly increases integration density by vertically stacking the memory cells themselves, has emerged as a potential alternative. Conventional HBM stacks multiple separately fabricated DRAM dies vertically, whereas monolithic* 3D DRAM stacks memory cells vertically within each die. Combining these two approaches is expected to further increase HBM integration density to the next level.",
+            "type": "paragraph"
+          },
+          {
+            "text": "* Decoding: The stage at which an LLM generates an answer one token at a time after processing an input.\n\n* Key-value cache (KV cache): Memory used to store attention results from previously processed tokens so they can be reused when generating subsequent tokens. Longer contexts increase KV cache requirements, placing greater pressure on memory capacity and bandwidth.\n\n* Memory wall: A system-performance bottleneck that occurs when memory cannot supply data fast enough to keep pace with processor compute.\n\n* Monolithic: An integration approach in which multiple device layers are built sequentially within a single die, rather than bonding separately fabricated chips together.",
+            "type": "paragraph"
+          },
+          {
+            "alt": "",
+            "caption": "",
+            "height": 900,
+            "src": "semiconductor/media/166f456fba01ff9ce8dfa772515130af5c881f8da40b76406cf6d173e8e60cd9.jpg",
+            "type": "image",
+            "width": 1600
+          },
+          {
+            "text": "▲ Memory cells composed of capacitors and transistors are vertically stacked within each DRAM die that makes up HBM, increasing capacity and energy efficiency.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Among the 3D DRAM technologies examined in this study, silicon 3D DRAM offers advantages in speed, while AOS 3D DRAM features low leakage current. Thanks to its wide bandgap, AOS has extremely low leakage current, allowing data to be retained for longer periods and significantly reducing the need for refresh operations, in which DRAM periodically rewrites stored data. Its relatively low processing temperature also makes it advantageous for stacking additional memory layers.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Another promising candidate, AOS 3D FeRAM, uses a ferroelectric capacitor to retain data even without power. Although somewhat slower than DRAM, it requires no refresh power and can provide greater capacity within the same area, attracting attention as a potential architecture for next-generation HBM.",
+            "type": "paragraph"
+          },
+          {
+            "level": 3,
+            "text": "Beyond DTCO to STCO: Connecting devices to servers end to end",
+            "type": "heading"
+          },
+          {
+            "text": "The existing approach to evaluating new memory technologies is Design-Technology Co-Optimization (DTCO). However, DTCO mainly provides device- and circuit-level metrics, making it difficult to predict how the advantages and disadvantages of a new device will translate into actual AI server performance.",
+            "type": "paragraph"
+          },
+          {
+            "text": "To address this limitation, STCO was established as a bottom-up integrated platform that takes device design parameters such as gate length, channel width, and capacitor length as inputs and directly calculates their impact through the circuit and HBM levels to LLM serving performance.",
+            "type": "paragraph"
+          },
+          {
+            "text": "“Next-generation memory technologies each have different strengths and weaknesses in terms of integration density, speed, data retention, and energy efficiency,” Professor Shimeng Yu said, explaining the motivation behind the research. “We needed to evaluate these trade-offs against actual AI workloads before deciding which technological direction to pursue.”",
+            "type": "paragraph"
+          },
+          {
+            "text": "Jungmin Choi illustrated the difference between DTCO and STCO using an analogy from automobile development. “If DTCO is about improving an automobile engine’s performance and fuel efficiency, STCO goes one step further by optimizing the entire vehicle based on real-world driving conditions and its intended purpose,” he explained. Just as a vehicle for city driving and a long-haul freight vehicle require different performance characteristics, memory also needs to be optimized for its intended purpose from the perspective of the entire AI system.",
+            "type": "paragraph"
+          },
+          {
+            "alt": "",
+            "caption": "",
+            "height": 900,
+            "src": "semiconductor/media/6ba41053359efc14ce35c2e6586ac688085e83987f2419c0610962904deaeb04.jpg",
+            "type": "image",
+            "width": 1600
+          },
+          {
+            "text": "▲ STCO platform framework. When device design parameters are input, analytical models calibrated using TCAD and SPICE estimate HBM performance, which is then fed into an LLM serving simulation to derive system performance metrics such as token throughput and energy efficiency.",
+            "type": "paragraph"
+          },
+          {
+            "text": "The STCO platform consists of four stages:",
+            "type": "paragraph"
+          },
+          {
+            "text": "1. Device modeling (TCAD*): Simulation models were precisely calibrated based on measurements from fabricated silicon and AOS transistors and HZO* ferroelectric capacitors. This serves as the starting point for the entire validation process, ensuring that the physical characteristics of fabricated devices are reflected as accurately as possible in computer models.",
+            "type": "paragraph"
+          },
+          {
+            "text": "2. Circuit modeling (SPICE*): The calibrated device characteristics were applied to circuits based on the OpenDRAM PDK* to reproduce actual cell operations, including word-line drivers and sense amplifiers. In this stage, simulations were used to verify whether circuits could operate as they would in actual memory products, incorporating word-line drivers that control access to memory cells, much like opening and closing a door, and sense amplifiers that amplify and read the tiny electrical signals representing the data stored in each cell.",
+            "type": "paragraph"
+          },
+          {
+            "text": "3. Cascaded analytical modeling: Detailed simulations offer high accuracy but are time-consuming. A two-stage analytical model was introduced to avoid having to run simulations for every design point. The first stage calculates electrical characteristics such as device speed and current flow. The second stage translates these results into array timing — the time required for memory cells to read and write data — and then maps them to the performance of the entire 16-Hi HBM stack. This approach provides analytical equations with accuracy comparable to detailed simulations, enabling rapid comparisons across numerous design candidates. The reliability of these equations was verified against the preceding TCAD and SPICE simulation results.",
+            "type": "paragraph"
+          },
+          {
+            "text": "4. System simulation: The resulting performance of the 16-Hi HBM stack was evaluated under real-world AI service workloads. Using LLMServingSim, a simulator that reproduces AI serving performance, the researchers simulated server performance based on a configuration with two NVIDIA H200 GPUs equipped with HBM3E, actual user conversation data from ShareGPT, and the Llama-3.1-70B model. During this process, GPU compute energy was excluded from calculations to evaluate the independent contribution of the memory subsystem, HBM, to overall system performance.",
+            "type": "paragraph"
+          },
+          {
+            "text": "The cascaded analytical model in the third stage significantly shortened the design space exploration. The validation process that previously took several months for actual chip fabrication and several weeks for DTCO was shortened to within a few days. Such a process makes it possible to predict how changes in device characteristics will affect the performance of an entire AI system early in the development of next-generation memory and to objectively evaluate the optimal direction for memory design.",
+            "type": "paragraph"
+          },
+          {
+            "text": "* Technology computer-aided design (TCAD): Device-level design and simulation tools used to model the physical behavior of semiconductor devices such as transistors and capacitors.\n\n* Hafnium zirconium oxide (HZO): A ferroelectric material composed of oxides of hafnium (Hf) and zirconium (Zr).\n\n* Simulation Program with Integrated Circuit Emphasis (SPICE): A circuit simulation framework used to analyze how circuits composed of transistors, capacitors, drivers, sense amplifiers, and other components behave over time, including voltage and current waveforms and timing.\n\n* Process design kit (PDK): A collection of models, design rules, and parameters used to design and verify chips for a specific semiconductor manufacturing process.",
+            "type": "paragraph"
+          },
+          {
+            "level": 3,
+            "text": "AOS 3D DRAM for latency-sensitive AI services, AOS 3D FeRAM for high-concurrency services",
+            "type": "heading"
+          },
+          {
+            "text": "Using simulations on the STCO platform, the researchers compared the characteristics of silicon 3D DRAM, AOS 3D DRAM, and AOS 3D FeRAM in a 16-Hi HBM environment. The results revealed distinct advantages for each device technology.",
+            "type": "paragraph"
+          },
+          {
+            "alt": "",
+            "caption": "",
+            "height": 900,
+            "src": "semiconductor/media/a8e00fbe029d0bb329d0c6242f9f18962d01c21570ad405d4762c04bf42b4d23.jpg",
+            "type": "image",
+            "width": 1600
+          },
+          {
+            "text": "▲ AOS 3D FeRAM achieved the largest stack capacity by scaling the capacitor length down to 40 nm, although its random access latency was relatively longer.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Silicon 3D DRAM delivered the fastest read performance. Its charge-sharing latency (tcs)* — the time required to actually read data from a cell — was the shortest at 0.9 ns, while the corresponding latencies of AOS 3D DRAM and AOS 3D FeRAM were 1.92 and 2.27 times that of silicon 3D DRAM, respectively, indicating relatively slower read performance.",
+            "type": "paragraph"
+          },
+          {
+            "text": "On the other hand, AOS 3D DRAM and AOS 3D FeRAM offered superior data retention characteristics, making them much more advantageous for reducing capacitor length and increasing capacity. In particular, thanks to its non-volatile characteristics and lack of refresh requirements, AOS 3D FeRAM retained data even when the capacitor length was reduced to 40 nm, enabling significantly greater stack capacity. Its relatively high operating energy, however, remains an area for improvement.",
+            "type": "paragraph"
+          },
+          {
+            "text": "* Charge-sharing latency (tcs): The time required during a DRAM read operation for charge stored in the cell to move to, or share with, the bitline and create a voltage difference large enough for the sense amplifier to detect.",
+            "type": "paragraph"
+          },
+          {
+            "alt": "",
+            "caption": "",
+            "height": 900,
+            "src": "semiconductor/media/f84ba8daae542c9e14edb5da013b21c9bdeac9338c8a5527dc850fd996eda3e7.jpg",
+            "type": "image",
+            "width": 1600
+          },
+          {
+            "text": "▲ AOS 3D FeRAM-based HBM delivered the highest energy efficiency in large-scale free-tier services with many concurrent users, while AOS 3D DRAM-based HBM performed best in premium services where fast response was critical. Conventional HBM was unable to increase batch size beyond a certain point due to capacity limitations.",
+            "type": "paragraph"
+          },
+          {
+            "text": "What is notable is that the strengths of each device led to different optimal outcomes depending on the type of AI service. AOS 3D DRAM was the most efficient for small-batch premium services that need to provide users with immediate responses. In an optimized configuration, energy efficiency, measured by token throughput per joule (TPJ), was improved by up to 22% compared with the baseline system, thanks to its relatively fast read speed and lower refresh overhead.",
+            "type": "paragraph"
+          },
+          {
+            "text": "The results were different for large-batch free-tier services. As the number of concurrent users increased, HBM capacity became insufficient, creating a bottleneck as KV cache data that could not fit in HBM had to be repeatedly offloaded to external memory and retrieved again.",
+            "type": "paragraph"
+          },
+          {
+            "text": "In this case, AOS 3D FeRAM, which offered the largest capacity, alleviated the bottleneck. It achieved a maximum throughput per joule of 6.28 tokens/J, 2.3x that of the HBM baseline.",
+            "type": "paragraph"
+          },
+          {
+            "text": "The study systematically analyzed, within a single platform, how subtle device design parameters translate into server-level token throughput and energy efficiency. It also provided quantitative evidence that a single HBM configuration may not be optimal for every AI service. Instead, memory should be designed differently according to characteristics of the specific AI service, such as whether response speed or concurrent processing capacity is the higher priority.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Through this research, SK hynix has worked with leading academic researchers to proactively present a direction for next-generation memory design that goes beyond competition focused solely on the performance of individual HBM products and takes customers’ AI service requirements into account.",
+            "type": "paragraph"
+          },
+          {
+            "text": "“The competitiveness of future AI memory will depend not only on the performance of individual devices, but also on how effectively memory technologies and system architectures can evolve together,” said Choi. “Going forward, we plan to expand the STCO platform into an integrated evaluation platform that also encompasses advanced packaging while continuing to collaborate with our global partners.”",
+            "type": "paragraph"
+          },
+          {
+            "level": 3,
+            "text": "MINI INTERVIEW",
+            "type": "heading"
+          },
+          {
+            "text": "Q. Could you briefly introduce yourself and your main research areas?\n\nJungmin Choi: I lead research on next-generation memory systems and architectures for AI and high-performance computing in the AI System Research at SK hynix US. My work focuses on translating advances in memory technology into improvements in system-level performance and energy efficiency, while collaborating with global companies and universities to explore the direction of memory technologies needed for future AI systems.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Shimeng Yu: I am a professor in the School of Electrical and Computer Engineering at Georgia Tech, where I hold the Dean’s Professorship and am an IEEE* Fellow. Our lab studies next-generation semiconductor memory for AI infrastructure, spanning device engineering, circuit design, and design automation. Through student mentoring and industry collaboration, we work to connect advances in semiconductor technology with improvements in real-world computing systems.",
+            "type": "paragraph"
+          },
+          {
+            "text": "* Institute of Electrical and Electronics Engineers (IEEE): The world’s largest professional organization for electrical, electronic, and computer engineering. IEEE Fellow is the organization’s highest grade of membership, awarded to members who have made outstanding achievements in their fields.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Q. How do you feel about having the paper accepted at IEDM 2026, one of the world’s premier semiconductor device conferences?\n\nChoi: It’s meaningful to be able to present the results of research conducted jointly by SK hynix and Georgia Tech at a world-class conference. I’m especially encouraged that a leading conference in the semiconductor device field recognized research that connects device technology with system architecture. I would like to thank everyone who contributed to the research.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Yu: I’m pleased to present our joint research with SK hynix at IEDM, where device researchers and industry engineers come together to share their latest work. As an educator, I’m particularly proud that my student Sungwon Cho and alumnus Po-Kai Hsu are listed as co-first authors. Cho participated in the research during an internship at SK hynix America, while Hsu currently works at SK hynix America.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Q. What was the greatest synergy created by bringing academia and industry together?\n\nChoi: The greatest benefit was that we were able to connect the potential of device technologies with the requirements of actual AI systems. It’s difficult to judge the value of new technology in systems based solely on academic research on leading devices, and it’s challenging to fully understand the possibilities and limitations of new devices based solely on system research. By combining the expertise of both sides, we were able to evaluate next-generation memory from a more realistic perspective.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Yu: Georgia Tech’s expertise in device and circuit modeling was combined with SK hynix’s deep understanding of technology parameters and system design constraints. Thanks to this, we were able to connect experimentally calibrated models all the way to HBM and LLM serving simulations, allowing us to determine when faster speed matters and when greater capacity provides a larger benefit.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Q. How do you expect the approach of optimizing memory for specific target services to shape the future of AI infrastructure?\n\nChoi: In future AI data centers, rather than applying the same memory configuration to every service, it will become increasingly important to optimize memory systems by considering response time, concurrent throughput, capacity, and energy efficiency together. Memory companies will also need to go beyond improving the performance of individual products and provide solutions optimized for customers’ actual AI workloads.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Yu: To use a delivery-service analogy, a large vehicle can efficiently carry many orders at once, while a smaller, faster vehicle is better suited for urgent deliveries. Memory is similar. The optimal configuration differs between services that prioritize fast response and those that need to serve many users simultaneously. Data centers will be able to use different memory configurations depending on response-time targets or the number of concurrent users, and STCO can serve as a tool for evaluating these choices quantitatively.",
+            "type": "paragraph"
+          },
+          {
+            "alt": "",
+            "caption": "",
+            "height": 900,
+            "src": "semiconductor/media/9beeabc83a4aa805f926f04b4670a9768dd2163f360c10748c7b1f21f59124d2.jpg",
+            "type": "image",
+            "width": 1600
+          },
+          {
+            "text": "Q. What will determine the competitiveness of next-generation memory technologies, and what are your future research plans?\n\nChoi: Continuing to strengthen HBM’s bandwidth competitiveness while also advancing capacity and energy efficiency through new memory device technologies will play an important role in overcoming the performance limitations of AI systems. Moving forward, we will further develop the STCO research environment to evaluate a wide range of next-generation memory technologies and architectures and define technology directions that meet the performance and efficiency requirements of real AI workloads.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Yu: 3D memory technology has the potential to become a building block of future HBM. Stacking multiple layers of cells within a die and stacking multiple dies within a package are complementary approaches to scaling. In the future, we plan to broaden the scope of experimental validation and analyze device reliability, temperature effects, and the retention and endurance of ferroelectric materials. Plate-line driving, which this study identified as a major factor increasing the latency and energy of AOS 3D FeRAM, will also be an important area for improvement.",
+            "type": "paragraph"
+          }
+        ],
+        "label": "English"
+      },
+      "zh": {
+        "blocks": [
+          {
+            "text": "▪ SK hynix主导的全球产学研研究在IEDM 2026这一顶级半导体会议上发表",
+            "type": "paragraph"
+          },
+          {
+            "text": "▪ 集成式STCO平台将器件级物理特性与16-Hi HBM堆叠及LLM服务系统相连接",
+            "type": "paragraph"
+          },
+          {
+            "text": "▪ 面向高端服务的AOS 3D DRAM与面向大规模免费层服务的AOS 3D FeRAM：针对不同AI服务量身定制的下一代HBM愿景",
+            "type": "paragraph"
+          },
+          {
+            "text": "[论文简介]\n\n∙ 标题：“System-Technology Co-Optimization Platform for Next-Generation High-Bandwidth Memory on Server-Scale LLM Serving System”\n\n∙ 发表于：2026 IEEE International Electron Devices Meeting (IEDM)\n\n∙ 作者：Jungmin Choi（SK hynix US AI系统研究团队负责人）；Shimeng Yu教授，Georgia Institute of Technology；Po-Kai Hsu（SK hynix US AI系统研究技术负责人）",
+            "type": "paragraph"
+          },
+          {
+            "text": "AI服务器性能并非仅由计算能力决定。在大规模AI环境中，内存容量、带宽和能效等因素是决定整体系统性能的关键变量。因此，必须从超越单个芯片规格的视角来审视内存技术，考虑器件的物理特性如何影响整个AI系统的性能。",
+            "type": "paragraph"
+          },
+          {
+            "text": "顺应这一趋势，SK hynix与全球研究团队合作，推出了一套系统-技术协同优化（STCO）平台，用于分析和优化下一代内存的物理特性与AI服务器性能之间的关系。",
+            "type": "paragraph"
+          },
+          {
+            "text": "公司于12月15日（当地时间）在旧金山举行的IEDM 2026上展示了一篇研究论文，详细介绍了该平台的开发及其性能分析结果，论文标题为“System-Technology Co-Optimization Platform for Next-Generation High-Bandwidth Memory on Server-Scale LLM Serving System”。SK hynix US AI系统研究技术负责人Po-Kai Hsu在“Memory, Device and System-Technology Co-Optimization”分会场介绍了研究成果。",
+            "type": "paragraph"
+          },
+          {
+            "text": "该研究由SK hynix US AI系统研究团队负责人Jungmin Choi与Georgia Institute of Technology的Shimeng Yu教授，以及University of California San Diego共同主导，是全球产学研合作的成果。",
+            "type": "paragraph"
+          },
+          {
+            "text": "研究人员利用STCO平台，将三种下一代内存技术——硅基3D DRAM、AOS* 3D DRAM和AOS 3D FeRAM*——应用于16-Hi HBM，并分析了器件层面的细微差异如何影响大语言模型（LLM）*服务的性能和能效。该研究并非简单评估新器件的物理规格，而是定量证明了最优内存架构因AI服务类型而异，并提出了下一代HBM设计的愿景。",
+            "type": "paragraph"
+          },
+          {
+            "text": "* 非晶氧化物半导体（AOS）：一种基于金属氧化物材料、具有非晶原子结构的半导体。AOS材料用于显示晶体管等应用。\n\n* 铁电随机存取存储器（FeRAM）：一种利用铁电材料的极化特性存储数据的非易失性存储器。\n\n* 大语言模型（LLM）：一种基于大量文本数据训练、用于理解和生成自然语言内容的AI模型。",
+            "type": "paragraph"
+          },
+          {
+            "level": 3,
+            "text": "内存是AI性能的关键",
+            "type": "heading"
+          },
+          {
+            "text": "LLM生成响应的解码*阶段严重受限于内存。每生成一个token，系统都必须读取数十亿个模型权重以及KV缓存*（用于存储先前生成token的信息），从而导致“内存墙”*现象。",
+            "type": "paragraph"
+          },
+          {
+            "text": "因此，持续提升高带宽存储器（HBM）的容量和效率至关重要。然而，在传统2D DRAM中进一步微缩存储单元已变得愈发困难。单片式* 3D DRAM通过垂直堆叠存储单元本身大幅提高集成密度，已成为一种潜在的替代方案。传统HBM将多个分别制造的DRAM裸片垂直堆叠，而单片式* 3D DRAM则在每个裸片内垂直堆叠存储单元。将这两种方法相结合，有望将HBM集成密度进一步提升至新的水平。",
+            "type": "paragraph"
+          },
+          {
+            "text": "* 解码：LLM在处理输入后逐个token生成答案的阶段。\n\n* 键值缓存（KV cache）：用于存储先前已处理token的注意力结果的内存，以便在生成后续token时复用。上下文越长，KV缓存需求越大，对内存容量和带宽造成更大压力。\n\n* 内存墙：当内存无法足够快地提供数据以跟上处理器计算速度时出现的系统性能瓶颈。\n\n* 单片式：一种集成方法，即在单个裸片内依次构建多个器件层，而非将分别制造的芯片键合在一起。",
+            "type": "paragraph"
+          },
+          {
+            "alt": "",
+            "caption": "",
+            "height": 900,
+            "src": "semiconductor/media/166f456fba01ff9ce8dfa772515130af5c881f8da40b76406cf6d173e8e60cd9.jpg",
+            "type": "image",
+            "width": 1600
+          },
+          {
+            "text": "▲ 由电容器和晶体管构成的存储单元在构成HBM的每个DRAM裸片内垂直堆叠，从而提升容量和能效。",
+            "type": "paragraph"
+          },
+          {
+            "text": "在本研究考察的3D DRAM技术中，硅基3D DRAM在速度方面具有优势，而AOS 3D DRAM则具有低漏电流的特点。得益于其宽禁带，AOS具有极低的漏电流，可使数据保持更长时间，并显著减少刷新操作的需求——DRAM通过刷新操作定期重写所存储的数据。其相对较低的工艺温度也使其有利于堆叠额外的存储层。",
+            "type": "paragraph"
+          },
+          {
+            "text": "另一个有前景的候选方案是AOS 3D FeRAM，它使用铁电电容器，即使断电也能保留数据。尽管速度略慢于DRAM，但它无需刷新功耗，并可在相同面积内提供更大容量，作为下一代HBM的潜在架构而备受关注。",
+            "type": "paragraph"
+          },
+          {
+            "level": 3,
+            "text": "超越DTCO走向STCO：端到端连接器件与服务器",
+            "type": "heading"
+          },
+          {
+            "text": "评估新存储技术的现有方法是设计-技术协同优化（DTCO）。然而，DTCO主要提供器件级和电路级指标，难以预测新器件的优缺点将如何转化为实际的AI服务器性能。",
+            "type": "paragraph"
+          },
+          {
+            "text": "为解决这一局限，STCO被建立为一个自下而上的集成平台，以栅长、沟道宽度和电容器长度等器件设计参数为输入，直接计算其通过电路和HBM层级直至LLM服务性能的影响。",
+            "type": "paragraph"
+          },
+          {
+            "text": "“下一代存储技术在集成密度、速度、数据保持和能效方面各有不同的优势和劣势，”Shimeng Yu教授表示，并解释了这项研究的动机。“我们需要在实际AI工作负载下评估这些权衡，然后再决定追求哪种技术方向。”",
+            "type": "paragraph"
+          },
+          {
+            "text": "Jungmin Choi用汽车开发的类比说明了DTCO与STCO的区别。“如果说DTCO是提升汽车发动机的性能和燃油效率，那么STCO则更进一步，基于真实驾驶条件和预期用途来优化整车，”他解释道。正如城市驾驶车辆和长途货运车辆需要不同的性能特征，从整个AI系统的角度来看，存储器也需要针对其预期用途进行优化。",
+            "type": "paragraph"
+          },
+          {
+            "alt": "",
+            "caption": "",
+            "height": 900,
+            "src": "semiconductor/media/6ba41053359efc14ce35c2e6586ac688085e83987f2419c0610962904deaeb04.jpg",
+            "type": "image",
+            "width": 1600
+          },
+          {
+            "text": "▲ STCO平台框架。输入器件设计参数后，使用经TCAD和SPICE校准的分析模型估算HBM性能，随后将其输入LLM服务仿真，以得出token吞吐量和能效等系统性能指标。",
+            "type": "paragraph"
+          },
+          {
+            "text": "STCO平台由四个阶段组成：",
+            "type": "paragraph"
+          },
+          {
+            "text": "1. 器件建模（TCAD*）：基于已制造硅器件、AOS晶体管和HZO*铁电电容器的测量数据，对仿真模型进行了精确校准。这是整个验证流程的起点，确保已制造器件的物理特性尽可能准确地反映在计算机模型中。",
+            "type": "paragraph"
+          },
+          {
+            "text": "2. 电路建模（SPICE*）：将校准后的器件特性应用于基于OpenDRAM PDK*的电路，以复现实际的单元操作，包括字线驱动器和灵敏放大器。在此阶段，通过仿真验证电路能否像实际存储产品中那样工作，其中包含控制存储单元访问的字线驱动器（其作用类似于开门和关门），以及放大并读取代表每个单元所存储数据的微弱电信号的灵敏放大器。",
+            "type": "paragraph"
+          },
+          {
+            "text": "3. 级联分析建模：详细仿真精度高但耗时。为避免对每个设计点都运行仿真，引入了两阶段分析模型。第一阶段计算器件速度和电流等电学特性。第二阶段将这些结果转换为阵列时序——即存储单元读写数据所需的时间——然后映射到整个16-Hi HBM堆叠的性能。该方法提供的解析方程精度可与详细仿真相媲美，从而能够快速比较众多候选设计。这些方程的可靠性已对照前述TCAD和SPICE仿真结果进行了验证。",
+            "type": "paragraph"
+          },
+          {
+            "text": "4. 系统仿真：在真实AI服务工作负载下评估了16-Hi HBM堆叠的最终性能。研究人员使用可复现AI服务性能的仿真器LLMServingSim，基于配备HBM3E的两块NVIDIA H200 GPU的配置、来自ShareGPT的真实用户对话数据以及Llama-3.1-70B模型，对服务器性能进行了仿真。在此过程中，计算中排除了GPU计算能耗，以评估存储子系统HBM对整体系统性能的独立贡献。",
+            "type": "paragraph"
+          },
+          {
+            "text": "第三阶段的级联分析模型显著缩短了设计空间探索时间。此前需要数月进行实际芯片制造、数周进行DTCO的验证流程，被缩短至数天之内。这一流程使得在下一代存储开发早期即可预测器件特性变化将如何影响整个AI系统的性能，并客观评估存储设计的最优方向。",
+            "type": "paragraph"
+          },
+          {
+            "text": "* 技术计算机辅助设计（TCAD）：用于对晶体管和电容器等半导体器件的物理行为进行建模的器件级设计与仿真工具。\n\n* 铪锆氧化物（HZO）：由铪（Hf）和锆（Zr）的氧化物组成的铁电材料。\n\n* 集成电路重点仿真程序（SPICE）：一种电路仿真框架，用于分析由晶体管、电容器、驱动器、灵敏放大器及其他元件组成的电路随时间变化的行为，包括电压和电流波形以及时序。\n\n* 工艺设计套件（PDK）：用于针对特定半导体制造工艺设计和验证芯片的模型、设计规则和参数集合。",
+            "type": "paragraph"
+          },
+          {
+            "level": 3,
+            "text": "面向延迟敏感型AI服务的AOS 3D DRAM，面向高并发服务的AOS 3D FeRAM",
+            "type": "heading"
+          },
+          {
+            "text": "研究人员利用STCO平台上的仿真，在16-Hi HBM环境中比较了硅基3D DRAM、AOS 3D DRAM和AOS 3D FeRAM的特性。结果显示，每种器件技术都具有各自的独特优势。",
+            "type": "paragraph"
+          },
+          {
+            "alt": "",
+            "caption": "",
+            "height": 900,
+            "src": "semiconductor/media/a8e00fbe029d0bb329d0c6242f9f18962d01c21570ad405d4762c04bf42b4d23.jpg",
+            "type": "image",
+            "width": 1600
+          },
+          {
+            "text": "▲ AOS 3D FeRAM通过将电容器长度缩小至40 nm，实现了最大的堆叠容量，尽管其随机访问延迟相对较长。",
+            "type": "paragraph"
+          },
+          {
+            "text": "硅基3D DRAM提供了最快的读取性能。其电荷共享延迟（tcs）*——即从单元中实际读取数据所需的时间——最短，为0.9 ns，而AOS 3D DRAM和AOS 3D FeRAM的相应延迟分别是硅基3D DRAM的1.92倍和2.27倍，表明其读取性能相对较慢。",
+            "type": "paragraph"
+          },
+          {
+            "text": "另一方面，AOS 3D DRAM和AOS 3D FeRAM具有更优异的数据保持特性，使其在缩短电容器长度和增加容量方面更具优势。特别是，得益于其非易失性特性和无需刷新，AOS 3D FeRAM即使在电容器长度缩短至40 nm时仍能保持数据，从而实现了显著更大的堆叠容量。然而，其相对较高的工作能耗仍是有待改进的方面。",
+            "type": "paragraph"
+          },
+          {
+            "text": "* 电荷共享延迟（tcs）：DRAM读取操作期间，单元中存储的电荷移动到位线或与位线共享，并产生足以让灵敏放大器检测到的电压差所需的时间。",
+            "type": "paragraph"
+          },
+          {
+            "alt": "",
+            "caption": "",
+            "height": 900,
+            "src": "semiconductor/media/f84ba8daae542c9e14edb5da013b21c9bdeac9338c8a5527dc850fd996eda3e7.jpg",
+            "type": "image",
+            "width": 1600
+          },
+          {
+            "text": "▲ 基于AOS 3D FeRAM的HBM在并发用户众多的大规模免费层服务中实现了最高的能效，而基于AOS 3D DRAM的HBM则在快速响应至关重要的高级服务中表现最佳。传统HBM由于容量限制，无法将批处理规模提高到一定程度以上。",
+            "type": "paragraph"
+          },
+          {
+            "text": "值得注意的是，每种器件的优势会因AI服务类型的不同而带来不同的最优结果。对于需要为用户提供即时响应的小批量高级服务，AOS 3D DRAM最为高效。在优化配置下，得益于其相对较快的读取速度和较低的刷新开销，以每焦耳令牌吞吐量（TPJ）衡量的能效相比基线系统最高提升了22%。",
+            "type": "paragraph"
+          },
+          {
+            "text": "对于大批量免费层服务，结果则有所不同。随着并发用户数量的增加，HBM容量变得不足，无法容纳在HBM中的KV缓存数据不得不反复卸载到外部存储器并再次取回，从而形成瓶颈。",
+            "type": "paragraph"
+          },
+          {
+            "text": "在这种情况下，容量最大的AOS 3D FeRAM缓解了这一瓶颈。它实现了每焦耳最高6.28 tokens/J的吞吐量，是HBM基线的2.3倍。",
+            "type": "paragraph"
+          },
+          {
+            "text": "该研究在单一平台内系统分析了细微的器件设计参数如何转化为服务器级的令牌吞吐量和能效。它还提供了定量证据，表明单一的HBM配置可能并非对所有AI服务都是最优的。相反，应根据特定AI服务的特性对存储器进行差异化设计，例如响应速度或并发处理能力哪一项优先级更高。",
+            "type": "paragraph"
+          },
+          {
+            "text": "通过这项研究，SK hynix与顶尖学术研究人员合作，主动提出了下一代存储器设计的方向，超越了仅聚焦于单个HBM产品性能的竞争，并将客户的AI服务需求纳入考量。",
+            "type": "paragraph"
+          },
+          {
+            "text": "“未来AI存储器的竞争力不仅取决于单个器件的性能，还取决于存储技术和系统架构能否有效地协同演进，”Choi表示。“展望未来，我们计划将STCO平台扩展为同时涵盖先进封装的综合评估平台，并继续与我们的全球合作伙伴开展合作。”",
+            "type": "paragraph"
+          },
+          {
+            "level": 3,
+            "text": "迷你访谈",
+            "type": "heading"
+          },
+          {
+            "text": "问：能否简要介绍一下您自己和您的主要研究领域？\n\nJungmin Choi：我在SK hynix US的AI系统研究部门负责面向AI和高性能计算的下一代存储系统与架构研究。我的工作重点是将存储技术的进步转化为系统级性能和能效的提升，同时与全球企业和高校合作，探索未来AI系统所需的存储技术方向。",
+            "type": "paragraph"
+          },
+          {
+            "text": "Shimeng Yu：我是佐治亚理工学院电气与计算机工程学院的教授，担任Dean’s Professorship，并且是IEEE* Fellow。我们实验室研究面向AI基础设施的下一代半导体存储器，涵盖器件工程、电路设计和设计自动化。通过指导学生和开展产业合作，我们致力于将半导体技术的进步与实际计算系统的改进联系起来。",
+            "type": "paragraph"
+          },
+          {
+            "text": "* 电气与电子工程师协会（IEEE）：全球最大的电气、电子和计算机工程专业组织。IEEE Fellow是该组织的最高会员等级，授予在其领域取得杰出成就的会员。",
+            "type": "paragraph"
+          },
+          {
+            "text": "问：论文被IEDM 2026这一全球顶级半导体器件会议接收，您有何感想？\n\nChoi：能够在世界级会议上展示SK hynix与佐治亚理工学院联合开展的研究成果，意义重大。尤其令我鼓舞的是，半导体器件领域的领先会议认可了将器件技术与系统架构相结合的研究。我要感谢所有为这项研究做出贡献的人。",
+            "type": "paragraph"
+          },
+          {
+            "text": "Yu：我很高兴能在IEDM上展示我们与SK hynix的联合研究，器件研究人员和产业工程师齐聚于此，分享最新工作。作为一名教育工作者，我尤其自豪的是，我的学生Sungwon Cho和校友Po-Kai Hsu被列为共同第一作者。Cho在SK hynix America实习期间参与了这项研究，而Hsu目前就职于SK hynix America。",
+            "type": "paragraph"
+          },
+          {
+            "text": "问：将学术界与产业界结合在一起，产生了怎样的最大协同效应？\n\nChoi：最大的收获是我们能够将器件技术的潜力与实际AI系统的需求联系起来。仅凭对前沿器件的学术研究，很难判断新技术在系统中的价值；而仅凭系统研究，也很难全面理解新器件的可能性和局限性。通过结合双方的专业知识，我们能够从更贴近实际的角度评估下一代存储器。",
+            "type": "paragraph"
+          },
+          {
+            "text": "Yu：佐治亚理工学院在器件和电路建模方面的专长，与SK hynix对技术参数和系统设计约束的深刻理解相结合。得益于此，我们能够将经实验校准的模型一直连接到HBM和LLM服务仿真，从而确定何时更快的速度更重要，何时更大的容量能带来更大收益。",
+            "type": "paragraph"
+          },
+          {
+            "text": "问：您认为针对特定目标服务优化存储器的方法将如何塑造AI基础设施的未来？\n\nChoi：在未来AI数据中心中，与其对所有服务采用相同的存储配置，不如综合考虑响应时间、并发吞吐量、容量和能效来优化存储系统，这一点将变得越来越重要。存储企业也需要超越提升单个产品性能的层面，提供针对客户实际AI工作负载优化的解决方案。",
+            "type": "paragraph"
+          },
+          {
+            "text": "Yu：用快递服务作类比，一辆大型车辆可以一次高效地运送许多订单，而一辆更小、更快的车辆则更适合紧急配送。存储器也是如此。对于优先考虑快速响应的服务和需要同时服务大量用户的服务，最优配置有所不同。数据中心将能够根据响应时间目标或并发用户数量使用不同的存储器配置，而STCO可以作为定量评估这些选择的工具。",
+            "type": "paragraph"
+          },
+          {
+            "alt": "",
+            "caption": "",
+            "height": 900,
+            "src": "semiconductor/media/9beeabc83a4aa805f926f04b4670a9768dd2163f360c10748c7b1f21f59124d2.jpg",
+            "type": "image",
+            "width": 1600
+          },
+          {
+            "text": "问：下一代存储器技术的竞争力将由什么决定，您未来的研究计划是什么？\n\nChoi：继续增强HBM的带宽竞争力，同时通过新的存储器件技术提升容量和能效，将在克服AI系统性能限制方面发挥重要作用。未来，我们将进一步发展STCO研究环境，以评估广泛的下一代存储器技术和架构，并确定满足真实AI工作负载性能和效率要求的技术方向。",
+            "type": "paragraph"
+          },
+          {
+            "text": "Yu：3D存储器技术有潜力成为未来HBM的构建模块。在裸片内堆叠多层单元以及在封装内堆叠多个裸片，是互补的扩展方法。未来，我们计划扩大实验验证范围，并分析器件可靠性、温度效应以及铁电材料的保持特性和耐久性。本研究确定板线驱动是增加AOS 3D FeRAM延迟和能耗的主要因素，这也将是一个重要的改进领域。",
+            "type": "paragraph"
+          }
+        ],
+        "label": "中文"
+      }
+    },
+    "schemaVersion": 1,
+    "sourceLanguage": "en",
+    "translationStatus": "complete",
+    "updatedAt": "2026-12-17T10:12:24.570620+00:00"
+  },
+  "axes": {
+    "ACT": 4,
+    "EVI": 5,
+    "IMP": 6,
+    "NOV": 6,
+    "REL": 7
+  },
+  "disclosureRole": "primary",
+  "eventType": "research",
+  "evidence": [
+    {
+      "quote": "AOS 3D DRAM for latency-sensitive AI services, AOS 3D FeRAM for high-concurrency",
+      "sourceURL": "https://news.skhynix.com/en/hbm-stco-in-iedm-2026/"
+    }
+  ],
+  "factKey": null,
+  "fetchedAt": "2026-12-17T10:03:40.694236+00:00",
+  "id": "semi-d6ff9bd7167b45b58e7b443c",
+  "publishedAt": "2026-12-17T05:00:12+00:00",
+  "reason": "属公司主导的学术会议论文，披露具体器件、16-Hi HBM与LLM服务仿真结果，具产业参考价值；但结论基于仿真与校准模型，尚未经流片或商业验证，可行动性有限。；存在待复核项",
+  "relatedSources": [],
+  "relevance": "PASS",
+  "score": 57,
+  "selected": false,
+  "sourceCredibility": "A",
+  "sourceId": "source-36",
+  "sourceMode": "SIGNAL",
+  "sourceName": "SK 海力士",
+  "sourceTier": "T1",
+  "sourceType": "official",
+  "sourceURL": "https://news.skhynix.com/en/hbm-stco-in-iedm-2026/",
+  "status": "review",
+  "summary": "SK hynix与Georgia Tech等合作在IEDM 2026发布STCO平台，将硅3D DRAM、AOS 3D DRAM和AOS 3D FeRAM应用于16-Hi HBM并仿真LLM服务性能。公司称AOS 3D DRAM适合低延迟服务、能效最高提升22%，AOS 3D FeRAM适合高并发服务、达6.28 tokens/J。",
+  "tags": [
+    "HBM、存储与产能"
+  ],
+  "title": "Different AI services require different ‘optimal memory’ solutions: SK hynix unveils next-generation HBM STCO platform linking devices to AI systems at IEDM 2026 | SK hynix Newsroom",
+  "verification": {
+    "contentHash": "cfff5afca2b8c1400767952c72fd7a5ef689838c791ed8f3fd3aa30dceae3dd7",
+    "publisherDateVerified": true
+  }
+}
