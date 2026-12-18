@@ -17174,8 +17174,8 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "marketFetchedAt": "2026-10-31T09:30:49+08:00",
-    "fundingDate": "2026-10-28",
-    "fundingEventId": 1065081,
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069594,
     "leadInvestors": [],
     "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
   },
@@ -67846,12 +67846,12 @@ window.FINANCING_COMPANY_PROFILES = {
     "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
   },
   "星能玄光": {
-    "description": "星能玄光是一家可控核聚变技术研发应用服务商，致力于实现可控核聚变这一终极清洁能源的工程化与商业化应用。公司聚焦于场反磁镜（FRC）这一创新型线性聚变技术路径，旨在为全球能源变革提供一条更紧凑、成本更低且理论效率更高的解决方案。",
+    "description": "星能玄光是一家可控核聚变技术研发应用服务商，聚焦可控核聚变领域，专注于场反位形（FRC）与串列磁镜线性聚变装置的研发与工程化，致力于实现紧凑低成本聚变的商业化应用。公司主要产品或服务包括X系列脉冲压缩FRC验证装置、FLAME稳态场反磁镜装置及FRC数字孪生系统，主要应用于分布式供电、AI数据中心基荷电力及工业热源领域。",
     "valuation": null,
     "website": "http://xeonova.cn/",
     "firmName": "合肥星能玄光科技有限责任公司",
     "foundedAt": "2024-03-11",
-    "fetchedAt": "2026-11-05T11:15:27+08:00",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
     "sources": [
       {
         "name": "烯牛数据 · 公司资料与融资事件",
@@ -67862,13 +67862,21 @@ window.FINANCING_COMPANY_PROFILES = {
     "competitorStatus": "available",
     "products": [
       {
-        "name": "可控核聚变技术研发应用",
+        "name": "X系列脉冲压缩FRC验证装置",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "FLAME稳态场反磁镜装置",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "FRC数字孪生系统",
         "description": "",
         "sourceUrl": "https://vip.xiniudata.com"
       }
     ],
-    "productsBasis": "根据烯牛公司一句话简介提炼主营方向",
-    "productsFetchedAt": "2026-11-05T14:02:10+08:00",
     "competitors": [
       {
         "name": "瀚海聚能",
@@ -67891,18 +67899,13 @@ window.FINANCING_COMPANY_PROFILES = {
         "sourceUrl": "https://vip.xiniudata.com"
       },
       {
-        "name": "安东聚变",
-        "description": "可控核聚变商业化发电技术研发商",
+        "name": "能量奇点",
+        "description": "聚变设备及运行控制软件研发商",
         "sourceUrl": "https://vip.xiniudata.com"
       },
       {
-        "name": "First Light Fusion",
-        "description": "英国核聚变技术研发商",
-        "sourceUrl": "https://vip.xiniudata.com"
-      },
-      {
-        "name": "竞界聚能",
-        "description": "核聚变技术研发应用服务商",
+        "name": "曦华波源",
+        "description": "聚变回旋管核心部件研发商",
         "sourceUrl": "https://vip.xiniudata.com"
       },
       {
@@ -67911,18 +67914,23 @@ window.FINANCING_COMPANY_PROFILES = {
         "sourceUrl": "https://vip.xiniudata.com"
       },
       {
-        "name": "贝塔聚变",
-        "description": "可控核聚变技术研发商",
+        "name": "安东聚变",
+        "description": "可控核聚变商业化发电技术研发商",
         "sourceUrl": "https://vip.xiniudata.com"
       },
       {
-        "name": "新烛时代",
-        "description": "AI赋能可控核聚变服务商",
+        "name": "泽塔聚变",
+        "description": "裂变混合能源系统解决方案供应商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "零点聚能",
+        "description": "核聚变能源技术研发商",
         "sourceUrl": "https://vip.xiniudata.com"
       }
     ],
-    "competitorBasis": "烯牛数据市场与行业分析；按数据库关联列示，未经独立竞争关系核验",
-    "marketFetchedAt": "2026-11-05T15:44:57+08:00",
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00",
     "fundingDate": "2026-12-16",
     "fundingEventId": 1069401,
     "leadInvestors": [],
@@ -96243,9 +96251,12 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "marketFetchedAt": "2026-12-03T07:30:59+08:00",
-    "fundingDate": "2026-12-01",
-    "fundingEventId": 1068121,
-    "leadInvestors": [],
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069570,
+    "leadInvestors": [
+      "商汤国香资本",
+      "润宇投资"
+    ],
     "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
   },
   "奥普拓自控": {
@@ -113643,8 +113654,8 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "marketFetchedAt": "2026-12-13T07:30:58+08:00",
-    "fundingDate": "2026-12-10",
-    "fundingEventId": 1068876,
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069585,
     "leadInvestors": [],
     "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
   },
@@ -120508,6 +120519,18 @@ window.FINANCING_COMPANY_PROFILES = {
   },
   "广汽商贸物流": {
     "description": "广汽商贸物流是一家汽车全链条物流服务商，聚焦汽车物流领域，专注于为广汽集团旗下主机厂及零部件供应商提供采购、生产、销售及售后环节物流服务，致力于实现汽车全产业链物流高效协同目标。公司主要产品或服务包括运输、仓储、装卸、包装、国际货运代理及售后零部件物流，主要应用于广汽传祺、广汽埃安等整车制造与售后市场领域。",
+    "valuation": null,
+    "website": "",
+    "firmName": "广州广汽商贸物流有限公司",
+    "foundedAt": "2010-01-18",
+    "fetchedAt": "2026-12-17T07:30:49+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
     "products": [
       {
         "name": "运输",
@@ -120593,14 +120616,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069384,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "川能攀水电": {
+    "description": "川能攀水电是一家水电开发建设及电力生产服务商，聚焦水电开发与电力生产领域，致力于实现电力供应相关目标；公司主要产品或服务包括水电站投资建设、电力生产，兼营电力设施承装承修承试及基础设施、机电设备、建筑材料开发经营。",
+    "valuation": null,
     "website": "",
-    "firmName": "广州广汽商贸物流有限公司",
-    "foundedAt": "2010-01-18",
+    "firmName": "川能（攀枝花）水电开发有限公司",
+    "foundedAt": "2012-02-21",
     "fetchedAt": "2026-12-17T07:30:49+08:00",
     "sources": [
       {
@@ -120609,10 +120636,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "川能攀水电": {
-    "description": "川能攀水电是一家水电开发建设及电力生产服务商，聚焦水电开发与电力生产领域，致力于实现电力供应相关目标；公司主要产品或服务包括水电站投资建设、电力生产，兼营电力设施承装承修承试及基础设施、机电设备、建筑材料开发经营。",
     "products": [
       {
         "name": "水电站投资建设",
@@ -120698,14 +120721,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069429,
-    "website": "",
-    "firmName": "川能（攀枝花）水电开发有限公司",
-    "foundedAt": "2012-02-21",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "上海培风图南": {
+    "description": "上海培风图南是一家国产EDA软件开发商，为晶圆厂提供生产制造全流程EDA软件及工艺研发服务综合解决方案，产品线涵盖光学邻近效应修正、工艺器件仿真、器件建模、良率分析和提升、可制造性设计在内的全系列制造类EDA软件产品。",
+    "valuation": null,
+    "website": "https://www.pftn-semi.com/",
+    "firmName": "上海培风图南半导体有限公司",
+    "foundedAt": "2021-06-28",
     "fetchedAt": "2026-12-17T07:30:49+08:00",
     "sources": [
       {
@@ -120714,10 +120741,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "上海培风图南": {
-    "description": "上海培风图南是一家国产EDA软件开发商，为晶圆厂提供生产制造全流程EDA软件及工艺研发服务综合解决方案，产品线涵盖光学邻近效应修正、工艺器件仿真、器件建模、良率分析和提升、可制造性设计在内的全系列制造类EDA软件产品。",
     "products": [],
     "competitors": [
       {
@@ -120772,40 +120795,15 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069430,
-    "website": "https://www.pftn-semi.com/",
-    "firmName": "上海培风图南半导体有限公司",
-    "foundedAt": "2021-06-28",
-    "fetchedAt": "2026-12-17T07:30:49+08:00",
-    "sources": [
-      {
-        "name": "烯牛数据 · 公司资料与融资事件",
-        "url": "https://vip.xiniudata.com"
-      }
-    ],
-    "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
   },
   "双博匠科": {
     "description": "双博匠科是一家肿瘤防护材料研发商，聚焦肿瘤放疗防护领域，致力于降低癌症患者放疗并发症风险；公司主要产品为可降解PHA材料放疗隔离体，主要应用于食管癌术后放疗防护领域。",
-    "products": [
-      {
-        "name": "可降解PHA材料放疗隔离体",
-        "description": "",
-        "sourceUrl": "https://vip.xiniudata.com"
-      }
-    ],
-    "competitors": [],
-    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-14",
-    "fundingEventId": 1069412,
     "website": "",
     "firmName": "北京双博匠科生物技术有限公司",
     "foundedAt": "2026-06-12",
@@ -120817,10 +120815,35 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
+    "products": [
+      {
+        "name": "可降解PHA材料放疗隔离体",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
+    "fundingDate": "2026-12-14",
+    "fundingEventId": 1069412,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
   },
   "国盛防务": {
     "description": "国盛防务是一家防务科技与通信解决方案商，专注于防务科技与通信设备领域，致力于高性能纤维、复合材料及新型金属功能材料的研发与应用；公司提供技术服务、软件开发及高科技材料制造，主要应用于相关领域。",
+    "valuation": null,
+    "website": "",
+    "firmName": "天津市国盛防务科技有限公司",
+    "foundedAt": "2015-12-28",
+    "fetchedAt": "2026-12-17T07:30:49+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
     "products": [],
     "competitors": [
       {
@@ -120875,14 +120898,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069431,
-    "website": "",
-    "firmName": "天津市国盛防务科技有限公司",
-    "foundedAt": "2015-12-28",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "威频科技": {
+    "description": "威频科技是一家射频测试仪器研发生产商，聚焦微波射频测试测量领域，致力于实现高端测试仪表国产化；公司主要产品包括模拟信号源、矢量信号源、捷变频信号源、频谱仪及各类微波核心器件，主要应用于通信导航、半导体、汽车电子、航空航天等领域。",
+    "valuation": null,
+    "website": "https://www.wpmicrowave.com",
+    "firmName": "成都威频科技有限公司",
+    "foundedAt": "2018-04-16",
     "fetchedAt": "2026-12-17T07:30:49+08:00",
     "sources": [
       {
@@ -120891,10 +120918,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "威频科技": {
-    "description": "威频科技是一家射频测试仪器研发生产商，聚焦微波射频测试测量领域，致力于实现高端测试仪表国产化；公司主要产品包括模拟信号源、矢量信号源、捷变频信号源、频谱仪及各类微波核心器件，主要应用于通信导航、半导体、汽车电子、航空航天等领域。",
     "products": [
       {
         "name": "模拟信号源",
@@ -120975,14 +120998,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069375,
-    "website": "https://www.wpmicrowave.com",
-    "firmName": "成都威频科技有限公司",
-    "foundedAt": "2018-04-16",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "宁波暖晶": {
+    "description": "宁波暖晶是一家非晶合金电热材料研发商，经营范围涵盖新材料技术研发、电子专用材料销售、电子专用材料研发、磁性材料销售等。",
+    "valuation": null,
+    "website": "",
+    "firmName": "宁波暖晶科技有限公司",
+    "foundedAt": "2026-08-14",
     "fetchedAt": "2026-12-17T07:30:49+08:00",
     "sources": [
       {
@@ -120991,10 +121018,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "宁波暖晶": {
-    "description": "宁波暖晶是一家非晶合金电热材料研发商，经营范围涵盖新材料技术研发、电子专用材料销售、电子专用材料研发、磁性材料销售等。",
     "products": [],
     "competitors": [
       {
@@ -121049,14 +121072,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069385,
-    "website": "",
-    "firmName": "宁波暖晶科技有限公司",
-    "foundedAt": "2026-08-14",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "富通康影": {
+    "description": "富通康影是一家光子计数能谱CT设备研发商，聚焦光子计数能谱CT领域，致力于打造高效率、低剂量、智能化的CT产品，具备清晰度高、辐射低、物质鉴别等优势，核心团队来自全球领先医疗影像设备厂商，专注于医疗影像设备技术创新。",
+    "valuation": null,
+    "website": "https://www.photon-counting.cn",
+    "firmName": "北京富通康影医疗科技有限公司",
+    "foundedAt": "2024-02-06",
     "fetchedAt": "2026-12-17T07:30:49+08:00",
     "sources": [
       {
@@ -121065,10 +121092,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "富通康影": {
-    "description": "富通康影是一家光子计数能谱CT设备研发商，聚焦光子计数能谱CT领域，致力于打造高效率、低剂量、智能化的CT产品，具备清晰度高、辐射低、物质鉴别等优势，核心团队来自全球领先医疗影像设备厂商，专注于医疗影像设备技术创新。",
     "products": [],
     "competitors": [
       {
@@ -121123,14 +121146,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069368,
-    "website": "https://www.photon-counting.cn",
-    "firmName": "北京富通康影医疗科技有限公司",
-    "foundedAt": "2024-02-06",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "广慈医疗": {
+    "description": "广慈医疗是一家超声治疗仪研发商，聚焦超声治疗仪领域，致力于实现非药物无创个体化治疗的医疗技术创新；公司主要产品或服务包括超声治疗仪研发、生产、销售及相关技术服务，主要应用于高血压及代谢综合征治疗领域。",
+    "valuation": null,
+    "website": "http://www.khonsmedtech.com/",
+    "firmName": "南京广慈医疗科技有限公司",
+    "foundedAt": "2013-01-08",
     "fetchedAt": "2026-12-17T07:30:49+08:00",
     "sources": [
       {
@@ -121139,10 +121166,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "广慈医疗": {
-    "description": "广慈医疗是一家超声治疗仪研发商，聚焦超声治疗仪领域，致力于实现非药物无创个体化治疗的医疗技术创新；公司主要产品或服务包括超声治疗仪研发、生产、销售及相关技术服务，主要应用于高血压及代谢综合征治疗领域。",
     "products": [
       {
         "name": "超声治疗仪研发",
@@ -121218,14 +121241,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069373,
-    "website": "http://www.khonsmedtech.com/",
-    "firmName": "南京广慈医疗科技有限公司",
-    "foundedAt": "2013-01-08",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "智树云联": {
+    "description": "智树云联是一家AI智能外呼方案提供商，聚焦智能沟通领域，致力于为企业提供高效自然的AI智能外呼解决方案，主要产品包括大模型智能外呼系统等，适用于营销、客服、催收等多个业务场景。",
+    "valuation": null,
+    "website": "",
+    "firmName": "杭州智树云联科技有限公司",
+    "foundedAt": "2019-12-06",
     "fetchedAt": "2026-12-17T07:30:49+08:00",
     "sources": [
       {
@@ -121234,10 +121261,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "智树云联": {
-    "description": "智树云联是一家AI智能外呼方案提供商，聚焦智能沟通领域，致力于为企业提供高效自然的AI智能外呼解决方案，主要产品包括大模型智能外呼系统等，适用于营销、客服、催收等多个业务场景。",
     "products": [
       {
         "name": "大模型智能外呼系统等",
@@ -121262,14 +121285,18 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069409,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "灵驱科技": {
+    "description": "灵驱科技是一家机器人液冷关节电机研发商，专注于电机领域，研发出了低温、高功率密度、全天候使用的新型外循环液冷电机。解决了常规电机运行时因高温而导致的磁消退、高故障率、性能受限等痛点，以独特的液冷流道系统、泵机一体化设计和分体式结构，应用于物流运输、农业植保和载人交通等场景的低空飞行器，提高飞行器的载重能力、性能稳定性和使用寿命。",
+    "valuation": null,
     "website": "",
-    "firmName": "杭州智树云联科技有限公司",
-    "foundedAt": "2019-12-06",
+    "firmName": "深圳市灵驱科技有限公司",
+    "foundedAt": "2025-07-23",
     "fetchedAt": "2026-12-17T07:30:49+08:00",
     "sources": [
       {
@@ -121278,10 +121305,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "灵驱科技": {
-    "description": "灵驱科技是一家机器人液冷关节电机研发商，专注于电机领域，研发出了低温、高功率密度、全天候使用的新型外循环液冷电机。解决了常规电机运行时因高温而导致的磁消退、高故障率、性能受限等痛点，以独特的液冷流道系统、泵机一体化设计和分体式结构，应用于物流运输、农业植保和载人交通等场景的低空飞行器，提高飞行器的载重能力、性能稳定性和使用寿命。",
     "products": [],
     "competitors": [
       {
@@ -121336,14 +121359,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069387,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "睿华辰医疗": {
+    "description": "睿华辰医疗是一家AI精准放疗机器人研发商，依托多年AI+TPS算法研究积累，致力于为全球肿瘤患者提供精准、高效、安全、智能的新一代放射治疗解决方案。其自主研发的4π放疗机器人系统，突破性地融合了超小型化高剂量率X波段直线加速器、多轴机器人平台、AI赋能的4π非共面治疗算法及精准影像引导技术，实现了精准投照，并大幅缩短治疗时间，达成放射治疗的“增效减毒”目标。",
+    "valuation": null,
     "website": "",
-    "firmName": "深圳市灵驱科技有限公司",
-    "foundedAt": "2025-07-23",
+    "firmName": "北京睿华辰医疗科技有限公司",
+    "foundedAt": "2024-03-22",
     "fetchedAt": "2026-12-17T07:30:49+08:00",
     "sources": [
       {
@@ -121352,10 +121379,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "睿华辰医疗": {
-    "description": "睿华辰医疗是一家AI精准放疗机器人研发商，依托多年AI+TPS算法研究积累，致力于为全球肿瘤患者提供精准、高效、安全、智能的新一代放射治疗解决方案。其自主研发的4π放疗机器人系统，突破性地融合了超小型化高剂量率X波段直线加速器、多轴机器人平台、AI赋能的4π非共面治疗算法及精准影像引导技术，实现了精准投照，并大幅缩短治疗时间，达成放射治疗的“增效减毒”目标。",
     "products": [],
     "competitors": [
       {
@@ -121410,14 +121433,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069419,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "硅基守望": {
+    "description": "硅基守望是一家人工智能技术服务商，专注于人工智能理论与算法、应用软件开发，提供系统集成、数据处理、信息安全等技术服务，助力各领域智能化升级。",
+    "valuation": null,
     "website": "",
-    "firmName": "北京睿华辰医疗科技有限公司",
-    "foundedAt": "2024-03-22",
+    "firmName": "北京硅基守望科技有限公司",
+    "foundedAt": "2026-06-25",
     "fetchedAt": "2026-12-17T07:30:49+08:00",
     "sources": [
       {
@@ -121426,10 +121453,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "硅基守望": {
-    "description": "硅基守望是一家人工智能技术服务商，专注于人工智能理论与算法、应用软件开发，提供系统集成、数据处理、信息安全等技术服务，助力各领域智能化升级。",
     "products": [],
     "competitors": [
       {
@@ -121484,14 +121507,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069422,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "空天高": {
+    "description": "空天高是一家飞艇设计制造商，公司主要从事飞艇设计制造，致力于飞艇的研发、试验、生产、销售与服务，拥有全部知识产权和全套核心技术。",
+    "valuation": null,
     "website": "",
-    "firmName": "北京硅基守望科技有限公司",
-    "foundedAt": "2026-06-25",
+    "firmName": "北京空天高科技有限公司",
+    "foundedAt": "2016-01-28",
     "fetchedAt": "2026-12-17T07:30:49+08:00",
     "sources": [
       {
@@ -121500,10 +121527,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "空天高": {
-    "description": "空天高是一家飞艇设计制造商，公司主要从事飞艇设计制造，致力于飞艇的研发、试验、生产、销售与服务，拥有全部知识产权和全套核心技术。",
     "products": [],
     "competitors": [
       {
@@ -121558,14 +121581,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069408,
-    "website": "",
-    "firmName": "北京空天高科技有限公司",
-    "foundedAt": "2016-01-28",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "索奥控股": {
+    "description": "索奥控股是一家半导体领域核心装备和零部件研发商，聚焦半导体领域核心装备与零部件业务，致力于实现半导体核心零部件国产化替代目标；公司主要产品或服务包括半导体尾气处理设备、半导体真空阀门等。",
+    "valuation": null,
+    "website": "https://www.soao.com.cn/",
+    "firmName": "索奥控股（无锡）有限公司",
+    "foundedAt": "2024-07-30",
     "fetchedAt": "2026-12-17T07:30:49+08:00",
     "sources": [
       {
@@ -121574,10 +121601,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "索奥控股": {
-    "description": "索奥控股是一家半导体领域核心装备和零部件研发商，聚焦半导体领域核心装备与零部件业务，致力于实现半导体核心零部件国产化替代目标；公司主要产品或服务包括半导体尾气处理设备、半导体真空阀门等。",
     "products": [
       {
         "name": "半导体尾气处理设备",
@@ -121643,14 +121666,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069383,
-    "website": "https://www.soao.com.cn/",
-    "firmName": "索奥控股（无锡）有限公司",
-    "foundedAt": "2024-07-30",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "蓝塔光传": {
+    "description": "蓝塔光传是一家智能通信设备与卫星技术应用服务商，以卫星通信+光传输技术为核心竞争力，通过资质壁垒（电信许可、卫星制造）切入空天信息产业赛道，并依托地方政府资源加速区域产业化落地。",
+    "valuation": null,
+    "website": "",
+    "firmName": "北京蓝塔光传智能科技有限公司",
+    "foundedAt": "2025-04-18",
     "fetchedAt": "2026-12-17T07:30:49+08:00",
     "sources": [
       {
@@ -121659,10 +121686,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "蓝塔光传": {
-    "description": "蓝塔光传是一家智能通信设备与卫星技术应用服务商，以卫星通信+光传输技术为核心竞争力，通过资质壁垒（电信许可、卫星制造）切入空天信息产业赛道，并依托地方政府资源加速区域产业化落地。",
     "products": [],
     "competitors": [
       {
@@ -121717,14 +121740,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069389,
-    "website": "",
-    "firmName": "北京蓝塔光传智能科技有限公司",
-    "foundedAt": "2025-04-18",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "迈矢科技": {
+    "description": "迈矢科技是一家物理驱动3D大模型生产平台开发商，依托自研的Mesh AI世界大模型，提供从2D图像/视频到高精度3D数字模型的生成服务。特色在于将力学、结构等物理约束前置，生成的模型可直接对接3D打印与实体制造。",
+    "valuation": null,
+    "website": "https://meshai.ltd/",
+    "firmName": "上海迈矢人工智能科技有限公司",
+    "foundedAt": "2025-04-09",
     "fetchedAt": "2026-12-17T07:30:49+08:00",
     "sources": [
       {
@@ -121733,10 +121760,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "迈矢科技": {
-    "description": "迈矢科技是一家物理驱动3D大模型生产平台开发商，依托自研的Mesh AI世界大模型，提供从2D图像/视频到高精度3D数字模型的生成服务。特色在于将力学、结构等物理约束前置，生成的模型可直接对接3D打印与实体制造。",
     "products": [],
     "competitors": [
       {
@@ -121791,14 +121814,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069378,
-    "website": "https://meshai.ltd/",
-    "firmName": "上海迈矢人工智能科技有限公司",
-    "foundedAt": "2025-04-09",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "高芯众科": {
+    "description": "高芯众科是一家半导体真空腔体零部件制造商，聚焦泛半导体领域，专注稀土陶瓷材料、精密零部件加工及高端涂层技术，致力于实现半导体真空腔体零部件国产化；公司主要产品包括半导体真空腔体零部件、稀土陶瓷零部件、高端涂层材料，主要应用于半导体、液晶面板等领域。",
+    "valuation": null,
+    "website": "https://www.ahhcut.com.cn/",
+    "firmName": "苏州高芯众科半导体有限公司",
+    "foundedAt": "2020-12-21",
     "fetchedAt": "2026-12-17T07:30:49+08:00",
     "sources": [
       {
@@ -121807,10 +121834,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "高芯众科": {
-    "description": "高芯众科是一家半导体真空腔体零部件制造商，聚焦泛半导体领域，专注稀土陶瓷材料、精密零部件加工及高端涂层技术，致力于实现半导体真空腔体零部件国产化；公司主要产品包括半导体真空腔体零部件、稀土陶瓷零部件、高端涂层材料，主要应用于半导体、液晶面板等领域。",
     "products": [
       {
         "name": "半导体真空腔体零部件",
@@ -121881,14 +121904,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069372,
-    "website": "https://www.ahhcut.com.cn/",
-    "firmName": "苏州高芯众科半导体有限公司",
-    "foundedAt": "2020-12-21",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "Contego Medical": {
+    "description": "Contego Medical是一家血管介入栓塞保护器械研发商，聚焦颈动脉及外周血管介入领域，专注于将栓塞过滤保护与治疗功能整合于单一器械的集成式栓塞保护（IEP）技术，致力于简化导管介入手术并改善患者预后。公司主要产品或服务包括Neuroguard IEP三合一颈动脉支架后扩张球囊系统、Paladin颈动脉后扩张球囊、Vanguard IEP外周血管成形术系统及Excipio取栓装置，主要应用于颈动脉狭窄、外周血管疾病及深静脉血栓治疗领域。",
+    "valuation": null,
+    "website": "https://contegomedical.com/",
+    "firmName": "Contego Medical, Inc.",
+    "foundedAt": "2005-01-01",
     "fetchedAt": "2026-12-17T07:30:49+08:00",
     "sources": [
       {
@@ -121897,10 +121924,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "Contego Medical": {
-    "description": "Contego Medical是一家血管介入栓塞保护器械研发商，聚焦颈动脉及外周血管介入领域，专注于将栓塞过滤保护与治疗功能整合于单一器械的集成式栓塞保护（IEP）技术，致力于简化导管介入手术并改善患者预后。公司主要产品或服务包括Neuroguard IEP三合一颈动脉支架后扩张球囊系统、Paladin颈动脉后扩张球囊、Vanguard IEP外周血管成形术系统及Excipio取栓装置，主要应用于颈动脉狭窄、外周血管疾病及深静脉血栓治疗领域。",
     "products": [
       {
         "name": "Neuroguard IEP三合一颈动脉支架后扩张球囊系统",
@@ -121976,14 +121999,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
     "fundingDate": "2026-12-14",
     "fundingEventId": 1069394,
-    "website": "https://contegomedical.com/",
-    "firmName": "Contego Medical, Inc.",
-    "foundedAt": "2005-01-01",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "Kara Labs": {
+    "description": "Kara Labs是一家美国人造金刚石散热材料研发商，聚焦先进材料与芯片热管理领域，专注于高纯人造金刚石晶圆及散热材料的培育与工程化，致力于实现以金刚石替代铜质均热材料、突破AI芯片散热瓶颈的目标。公司主要产品或服务包括金刚石均热片、金刚石晶圆、金刚石-金属复合材料及可键合金属化金刚石板，主要应用于AI数据中心、航天、射频与量子计算等领域。",
+    "valuation": null,
+    "website": "https://www.karalabs.ai/",
+    "firmName": "Kara Labs",
+    "foundedAt": "2026-01-01",
     "fetchedAt": "2026-12-17T07:30:49+08:00",
     "sources": [
       {
@@ -121992,10 +122019,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "Kara Labs": {
-    "description": "Kara Labs是一家美国人造金刚石散热材料研发商，聚焦先进材料与芯片热管理领域，专注于高纯人造金刚石晶圆及散热材料的培育与工程化，致力于实现以金刚石替代铜质均热材料、突破AI芯片散热瓶颈的目标。公司主要产品或服务包括金刚石均热片、金刚石晶圆、金刚石-金属复合材料及可键合金属化金刚石板，主要应用于AI数据中心、航天、射频与量子计算等领域。",
     "products": [
       {
         "name": "金刚石均热片",
@@ -122071,17 +122094,21 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
+    "marketFetchedAt": "2026-12-17T07:30:49+08:00",
+    "fundingDate": "2026-12-14",
+    "fundingEventId": 1069377,
     "leadInvestors": [
       "Initialized Capital"
     ],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-14",
-    "fundingEventId": 1069377,
-    "website": "https://www.karalabs.ai/",
-    "firmName": "Kara Labs",
-    "foundedAt": "2026-01-01",
-    "fetchedAt": "2026-12-17T07:30:49+08:00",
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "东津新能源": {
+    "description": "东津新能源是一家风力发电项目运营商，聚焦风电新能源领域，专注于东方电气布尔津百万千瓦风电项目的建设与运营，致力于实现清洁能源高效利用目标。公司主要产品或服务包括风力发电、电力输送供应、风力发电机组及零部件销售，主要应用于电网集中供电及工业用电领域。",
+    "valuation": null,
+    "website": "",
+    "firmName": "阿勒泰东津新能源有限公司",
+    "foundedAt": "2024-03-08",
+    "fetchedAt": "2026-12-17T07:32:36+08:00",
     "sources": [
       {
         "name": "烯牛数据 · 公司资料与融资事件",
@@ -122089,10 +122116,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:30:49+08:00"
-  },
-  "东津新能源": {
-    "description": "东津新能源是一家风力发电项目运营商，聚焦风电新能源领域，专注于东方电气布尔津百万千瓦风电项目的建设与运营，致力于实现清洁能源高效利用目标。公司主要产品或服务包括风力发电、电力输送供应、风力发电机组及零部件销售，主要应用于电网集中供电及工业用电领域。",
     "products": [
       {
         "name": "风力发电",
@@ -122168,14 +122191,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:32:36+08:00",
     "fundingDate": "2026-12-15",
     "fundingEventId": 1069433,
-    "website": "",
-    "firmName": "阿勒泰东津新能源有限公司",
-    "foundedAt": "2024-03-08",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "东软智睿": {
+    "description": "东软智睿是一家精准肿瘤放射治疗装备研发商，聚焦肿瘤放射治疗领域，专注于高端医用直线加速器及肿瘤放射治疗信息化系统的研发与制造，致力于实现让放射治疗精准、智慧、可及的目标。公司主要产品或服务包括NeuRT Aurora极光智慧放疗平台、螺旋刀放射治疗系统、NeuRT Bravo博睿精准放疗系统及NeuOIS极星肿瘤信息系统、NeuOIS Cloud极云远程放疗平台，主要应用于肿瘤精准放射治疗领域。",
+    "valuation": null,
+    "website": "https://www.intelliray.com.cn/",
+    "firmName": "沈阳东软智睿放疗技术有限公司",
+    "foundedAt": "2018-03-16",
     "fetchedAt": "2026-12-17T07:32:36+08:00",
     "sources": [
       {
@@ -122184,10 +122211,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:32:36+08:00"
-  },
-  "东软智睿": {
-    "description": "东软智睿是一家精准肿瘤放射治疗装备研发商，聚焦肿瘤放射治疗领域，专注于高端医用直线加速器及肿瘤放射治疗信息化系统的研发与制造，致力于实现让放射治疗精准、智慧、可及的目标。公司主要产品或服务包括NeuRT Aurora极光智慧放疗平台、螺旋刀放射治疗系统、NeuRT Bravo博睿精准放疗系统及NeuOIS极星肿瘤信息系统、NeuOIS Cloud极云远程放疗平台，主要应用于肿瘤精准放射治疗领域。",
     "products": [
       {
         "name": "NeuRT Aurora极光智慧放疗平台",
@@ -122268,14 +122291,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:32:36+08:00",
     "fundingDate": "2026-12-15",
     "fundingEventId": 1069369,
-    "website": "https://www.intelliray.com.cn/",
-    "firmName": "沈阳东软智睿放疗技术有限公司",
-    "foundedAt": "2018-03-16",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "基合半导体": {
+    "description": "基合半导体是一家智能触控与驱动芯片设计商，聚焦集成电路芯片设计领域，专注于智能触控芯片、摄像头马达驱动芯片、电源管理芯片及毫米波芯片的设计研发，致力于实现关键海外芯片国产替代、成为细分市场领导者的目标。公司主要产品或服务包括自容/互容触控芯片、VCM音圈马达驱动芯片、电源管理芯片与毫米波芯片等，主要应用于智能手机、平板、可穿戴等智能终端领域。",
+    "valuation": null,
+    "website": "http://www.chipsemicorp.com/",
+    "firmName": "基合半导体（宁波）有限公司",
+    "foundedAt": "2017-11-23",
     "fetchedAt": "2026-12-17T07:32:36+08:00",
     "sources": [
       {
@@ -122284,10 +122311,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:32:36+08:00"
-  },
-  "基合半导体": {
-    "description": "基合半导体是一家智能触控与驱动芯片设计商，聚焦集成电路芯片设计领域，专注于智能触控芯片、摄像头马达驱动芯片、电源管理芯片及毫米波芯片的设计研发，致力于实现关键海外芯片国产替代、成为细分市场领导者的目标。公司主要产品或服务包括自容/互容触控芯片、VCM音圈马达驱动芯片、电源管理芯片与毫米波芯片等，主要应用于智能手机、平板、可穿戴等智能终端领域。",
     "products": [
       {
         "name": "自容/互容触控芯片",
@@ -122358,14 +122381,23 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:32:36+08:00",
     "fundingDate": "2026-12-15",
     "fundingEventId": 1069432,
-    "website": "http://www.chipsemicorp.com/",
-    "firmName": "基合半导体（宁波）有限公司",
-    "foundedAt": "2017-11-23",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "ThinkForce熠知电子": {
+    "description": "ThinkForce熠知电子是一家AI异构算力芯片研发商，聚焦人工智能算力领域，专注于异构融合处理器芯片、智能计算硬件产品研发，致力于实现为各行业提供算力支撑的目标；公司主要产品包括XPU处理器芯片、加速模组、加速卡、服务器、边缘工作站，配套软件开发工具链，主要应用于云计算、大模型推理、交通、能源、金融、安全等场景。",
+    "valuation": {
+      "amountCny": 2500000000,
+      "text": "约 25.00 亿元人民币",
+      "asOf": "",
+      "basis": "烯牛数据估值字段参考；未提供估值日期及投前/投后口径，不代表本次融资估值"
+    },
+    "website": "http://www.think-force.com",
+    "firmName": "上海熠知电子科技有限公司",
+    "foundedAt": "2017-02-22",
     "fetchedAt": "2026-12-17T07:32:36+08:00",
     "sources": [
       {
@@ -122374,10 +122406,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:32:36+08:00"
-  },
-  "ThinkForce熠知电子": {
-    "description": "ThinkForce熠知电子是一家AI异构算力芯片研发商，聚焦人工智能算力领域，专注于异构融合处理器芯片、智能计算硬件产品研发，致力于实现为各行业提供算力支撑的目标；公司主要产品包括XPU处理器芯片、加速模组、加速卡、服务器、边缘工作站，配套软件开发工具链，主要应用于云计算、大模型推理、交通、能源、金融、安全等场景。",
     "products": [
       {
         "name": "XPU处理器芯片",
@@ -122463,19 +122491,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": {
-      "amountCny": 2500000000,
-      "text": "约 25.00 亿元人民币",
-      "asOf": "",
-      "basis": "烯牛数据估值字段参考；未提供估值日期及投前/投后口径，不代表本次融资估值"
-    },
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:32:36+08:00",
     "fundingDate": "2026-12-15",
     "fundingEventId": 1069400,
-    "website": "http://www.think-force.com",
-    "firmName": "上海熠知电子科技有限公司",
-    "foundedAt": "2017-02-22",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "海立集团": {
+    "description": "上海海立集团资产管理有限公司是一家资产管理商，从事投资管理、资产管理、物业管理、房屋租赁及停车场管理等业务，提供商务咨询与建筑装修装饰工程服务。",
+    "valuation": null,
+    "website": "",
+    "firmName": "上海海立集团资产管理有限公司",
+    "foundedAt": "1995-08-03",
     "fetchedAt": "2026-12-17T07:32:36+08:00",
     "sources": [
       {
@@ -122484,10 +122511,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:32:36+08:00"
-  },
-  "海立集团": {
-    "description": "上海海立集团资产管理有限公司是一家资产管理商，从事投资管理、资产管理、物业管理、房屋租赁及停车场管理等业务，提供商务咨询与建筑装修装饰工程服务。",
     "products": [],
     "competitors": [
       {
@@ -122542,14 +122565,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-17T07:32:36+08:00",
     "fundingDate": "2026-12-15",
     "fundingEventId": 1069442,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "临港新材料": {
+    "description": "临港新材料是一家高端特种玻璃基板制造商，聚焦汽车及电子玻璃领域，专注于高白及超白特种玻璃基板生产线建设与运营，致力于实现建筑玻璃向汽车玻璃、电子玻璃等高附加值产品转型升级目标。公司主要产品或服务包括高白特种基板、超白特种基板、汽车玻璃原片、电子玻璃基板及超白产业玻璃，主要应用于新能源汽车、智能网联汽车、电子信息显示及高档建筑节能领域。",
+    "valuation": null,
     "website": "",
-    "firmName": "上海海立集团资产管理有限公司",
-    "foundedAt": "1995-08-03",
+    "firmName": "三峡新材临港新材料（宜昌）有限公司",
+    "foundedAt": "2025-09-16",
     "fetchedAt": "2026-12-17T07:32:36+08:00",
     "sources": [
       {
@@ -122558,10 +122585,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-17T07:32:36+08:00"
-  },
-  "临港新材料": {
-    "description": "临港新材料是一家高端特种玻璃基板制造商，聚焦汽车及电子玻璃领域，专注于高白及超白特种玻璃基板生产线建设与运营，致力于实现建筑玻璃向汽车玻璃、电子玻璃等高附加值产品转型升级目标。公司主要产品或服务包括高白特种基板、超白特种基板、汽车玻璃原片、电子玻璃基板及超白产业玻璃，主要应用于新能源汽车、智能网联汽车、电子信息显示及高档建筑节能领域。",
     "products": [
       {
         "name": "高白特种基板",
@@ -122591,35 +122614,14 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
     "fundingDate": "2026-12-15",
     "fundingEventId": 1069380,
-    "website": "",
-    "firmName": "三峡新材临港新材料（宜昌）有限公司",
-    "foundedAt": "2025-09-16",
-    "fetchedAt": "2026-12-17T07:32:36+08:00",
-    "sources": [
-      {
-        "name": "烯牛数据 · 公司资料与融资事件",
-        "url": "https://vip.xiniudata.com"
-      }
-    ],
-    "status": "available"
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
   },
   "致真存储": {
     "description": "致真存储是一家自旋存储芯片研发商，具备覆盖自旋存储芯片行业从底层机理、材料研究，上层电路、应用级设计，关键制造工艺开发，以及前沿科学技术探究的全方位研发能力。基于产学研全链条合作模式，依托国内半导体制造产业链，发挥产业协同优势，形成了面向MRAM芯片产品的全国产化生产制造流程。公司的核心产品将应用于高可靠电子装置、工业芯片、汽车电子、消费领域及人工智能等多个行业。",
-    "products": [],
-    "competitors": [],
-    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "valuation": null,
-    "leadInvestors": [
-      "鲁信创投"
-    ],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-15",
-    "fundingEventId": 1069381,
     "website": "http://www.truthmemory.com",
     "firmName": "致真存储（北京）科技有限公司",
     "foundedAt": "2019-07-10",
@@ -122630,10 +122632,31 @@ window.FINANCING_COMPANY_PROFILES = {
         "url": "https://vip.xiniudata.com"
       }
     ],
-    "status": "available"
+    "status": "available",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "fundingDate": "2026-12-15",
+    "fundingEventId": 1069381,
+    "leadInvestors": [
+      "鲁信创投"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
   },
   "英思嘉半导体": {
     "description": "英思嘉半导体是一家高速光通信芯片及光组件研发商，聚焦光通信电芯片领域，专注于Driver、TIA、CDR等光电集成电路及OSA光组件的研发与设计，致力于提供高性能、低功耗、小尺寸的光通信解决方案。公司主要产品或服务包括激光驱动器、跨阻放大器、时钟数据恢复芯片及OSA光器件，主要应用于AI数据中心、PON光接入、城域网及长距离通信领域。",
+    "valuation": null,
+    "website": "http://www.insiga.com",
+    "firmName": "成都英思嘉半导体技术有限公司",
+    "foundedAt": "2016-07-13",
+    "fetchedAt": "2026-12-17T07:32:36+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
     "products": [
       {
         "name": "激光驱动器",
@@ -122658,14 +122681,17 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
     "fundingDate": "2026-12-15",
     "fundingEventId": 1069399,
-    "website": "http://www.insiga.com",
-    "firmName": "成都英思嘉半导体技术有限公司",
-    "foundedAt": "2016-07-13",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "爱租宝": {
+    "description": "爱租宝是一家数字化综合租赁服务商，聚焦数字化租赁领域，专注于全品类设备与房源的线上化租赁运营及设备资产数字化管理，致力于实现打造区域领先的数字化灵活租赁服务品牌目标。公司主要产品或服务包括3C数码与办公设备、住房及商业房源、小微型客车、工程机具、会展休闲设备租赁及自研租赁管理平台，主要应用于商务办公、工程施工、直播电商及文旅露营场景。",
+    "valuation": null,
+    "website": "",
+    "firmName": "爱租宝（惠州）科技有限公司",
+    "foundedAt": "2022-11-29",
     "fetchedAt": "2026-12-17T07:32:36+08:00",
     "sources": [
       {
@@ -122673,10 +122699,7 @@ window.FINANCING_COMPANY_PROFILES = {
         "url": "https://vip.xiniudata.com"
       }
     ],
-    "status": "available"
-  },
-  "爱租宝": {
-    "description": "爱租宝是一家数字化综合租赁服务商，聚焦数字化租赁领域，专注于全品类设备与房源的线上化租赁运营及设备资产数字化管理，致力于实现打造区域领先的数字化灵活租赁服务品牌目标。公司主要产品或服务包括3C数码与办公设备、住房及商业房源、小微型客车、工程机具、会展休闲设备租赁及自研租赁管理平台，主要应用于商务办公、工程施工、直播电商及文旅露营场景。",
+    "status": "available",
     "products": [
       {
         "name": "3C数码与办公设备",
@@ -122716,14 +122739,17 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
     "fundingDate": "2026-12-15",
     "fundingEventId": 1069374,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "乐辉生物": {
+    "description": "乐辉生物是一家海洋源乳酸菌研发商，聚焦生物制造领域，专注于海洋源乳酸菌种质资源挖掘与产业化应用，致力于实现以海洋益生菌服务绿色海水养殖与大健康产业的目标。公司主要产品或服务包括海洋源益生菌菌株、益生菌系列产品及后生元制品，主要应用于海水养殖、饲料添加剂、功能性食品与宠物健康等领域。",
+    "valuation": null,
     "website": "",
-    "firmName": "爱租宝（惠州）科技有限公司",
-    "foundedAt": "2022-11-29",
+    "firmName": "青岛乐辉生物科技有限公司",
+    "foundedAt": "2026-02-03",
     "fetchedAt": "2026-12-17T07:32:36+08:00",
     "sources": [
       {
@@ -122731,10 +122757,7 @@ window.FINANCING_COMPANY_PROFILES = {
         "url": "https://vip.xiniudata.com"
       }
     ],
-    "status": "available"
-  },
-  "乐辉生物": {
-    "description": "乐辉生物是一家海洋源乳酸菌研发商，聚焦生物制造领域，专注于海洋源乳酸菌种质资源挖掘与产业化应用，致力于实现以海洋益生菌服务绿色海水养殖与大健康产业的目标。公司主要产品或服务包括海洋源益生菌菌株、益生菌系列产品及后生元制品，主要应用于海水养殖、饲料添加剂、功能性食品与宠物健康等领域。",
+    "status": "available",
     "products": [
       {
         "name": "海洋源益生菌菌株",
@@ -122754,14 +122777,17 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
     "fundingDate": "2026-12-15",
     "fundingEventId": 1069371,
-    "website": "",
-    "firmName": "青岛乐辉生物科技有限公司",
-    "foundedAt": "2026-02-03",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "齐鲁氢能": {
+    "description": "齐鲁氢能是一家液氢制备与加氢站服务商，聚焦氢能领域，专注于低温液氢、高压氢气的研发生产销售及液氢工厂与加氢站EPC工程端到端解决方案，致力于实现氢能供应链体系构建目标。公司主要产品或服务包括氢能一体化项目、加氢站、液氢重卡车载系统、高压氢气及氢气液化装置，主要应用于氢燃料电池汽车、氢能装备制造及工业用氢领域。",
+    "valuation": null,
+    "website": "http://www.qiluhy.com/",
+    "firmName": "齐鲁氢能（山东）发展有限公司",
+    "foundedAt": "2021-05-31",
     "fetchedAt": "2026-12-17T07:32:36+08:00",
     "sources": [
       {
@@ -122769,10 +122795,7 @@ window.FINANCING_COMPANY_PROFILES = {
         "url": "https://vip.xiniudata.com"
       }
     ],
-    "status": "available"
-  },
-  "齐鲁氢能": {
-    "description": "齐鲁氢能是一家液氢制备与加氢站服务商，聚焦氢能领域，专注于低温液氢、高压氢气的研发生产销售及液氢工厂与加氢站EPC工程端到端解决方案，致力于实现氢能供应链体系构建目标。公司主要产品或服务包括氢能一体化项目、加氢站、液氢重卡车载系统、高压氢气及氢气液化装置，主要应用于氢燃料电池汽车、氢能装备制造及工业用氢领域。",
+    "status": "available",
     "products": [
       {
         "name": "氢能一体化项目",
@@ -122802,14 +122825,17 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
     "fundingDate": "2026-12-15",
     "fundingEventId": 1069382,
-    "website": "http://www.qiluhy.com/",
-    "firmName": "齐鲁氢能（山东）发展有限公司",
-    "foundedAt": "2021-05-31",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "泉铂科技": {
+    "description": "泉铂科技是一家AI应用与大数据技术服务商，聚焦人工智能与大数据技术应用领域，专注于人工智能应用开发、大数据治理与数字化系统建设，致力于实现为政企机构及数字文化企业提供数字化转型解决方案的目标。公司主要产品或服务包括软件开发、人工智能应用开发、大数据服务、信息系统集成及数字文化创意软件开发等，主要应用于数字文创、智能视听与产业数字化场景。",
+    "valuation": null,
+    "website": "",
+    "firmName": "武汉泉铂科技有限公司",
+    "foundedAt": "2025-05-19",
     "fetchedAt": "2026-12-17T07:32:36+08:00",
     "sources": [
       {
@@ -122817,10 +122843,7 @@ window.FINANCING_COMPANY_PROFILES = {
         "url": "https://vip.xiniudata.com"
       }
     ],
-    "status": "available"
-  },
-  "泉铂科技": {
-    "description": "泉铂科技是一家AI应用与大数据技术服务商，聚焦人工智能与大数据技术应用领域，专注于人工智能应用开发、大数据治理与数字化系统建设，致力于实现为政企机构及数字文化企业提供数字化转型解决方案的目标。公司主要产品或服务包括软件开发、人工智能应用开发、大数据服务、信息系统集成及数字文化创意软件开发等，主要应用于数字文创、智能视听与产业数字化场景。",
+    "status": "available",
     "products": [
       {
         "name": "软件开发",
@@ -122850,40 +122873,21 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
+    "fundingDate": "2026-12-15",
+    "fundingEventId": 1069370,
     "leadInvestors": [
       "港序资本"
     ],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-15",
-    "fundingEventId": 1069370,
-    "website": "",
-    "firmName": "武汉泉铂科技有限公司",
-    "foundedAt": "2025-05-19",
-    "fetchedAt": "2026-12-17T07:32:36+08:00",
-    "sources": [
-      {
-        "name": "烯牛数据 · 公司资料与融资事件",
-        "url": "https://vip.xiniudata.com"
-      }
-    ],
-    "status": "available"
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
   },
   "华涧新能源": {
     "description": "华涧新能源是一家以超高速离心机电为核心技术的热管理解决方案服务商，公司专注于超高速离心机电在热管理与新能源领域的开发与应用，依托集团在汽车零部件高端材料、精密铸造、精密加工和传感器领域多年的深厚积累，华涧新能源持续深耕新能源汽车、储能热管理及数据中心热管理等领域技术研发。",
-    "products": [],
-    "competitors": [],
-    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "valuation": {
       "amountCny": 300000000,
       "text": "约 3.00 亿元人民币",
       "asOf": "",
       "basis": "烯牛数据估值字段参考；未提供估值日期及投前/投后口径，不代表本次融资估值"
     },
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-15",
-    "fundingEventId": 1069403,
     "website": "https://www.sinobrook.com/",
     "firmName": "华涧新能源科技（上海）有限公司",
     "foundedAt": "2019-10-24",
@@ -122894,18 +122898,18 @@ window.FINANCING_COMPANY_PROFILES = {
         "url": "https://vip.xiniudata.com"
       }
     ],
-    "status": "available"
-  },
-  "鲸鹏芯海": {
-    "description": "鲸鹏芯海是一家星载抗辐照射频通信芯片研发商，致力于研发商业航天高能效系统芯片与航天级封装技术，聚焦高集成度、抗辐照相控阵射频芯片及载荷方案研发，专注于面向低轨卫星通信、车载/船载卫星通信、相控阵雷达等场景，构建从核心芯片、T/R组件、SiP模组到相控阵阵面及卫星载荷的全栈式产品体系，为商业航天卫星通信载荷提供一站式航天级抗辐照、射频毫米波通信芯片解决方案，为航天、通讯、交通、工业等领域提供航天级抗辐照、射频、毫米波通信芯片解决方案及产品.",
+    "status": "available",
     "products": [],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
     "fundingDate": "2026-12-15",
-    "fundingEventId": 1069398,
+    "fundingEventId": 1069403,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "鲸鹏芯海": {
+    "description": "鲸鹏芯海是一家星载抗辐照射频通信芯片研发商，致力于研发商业航天高能效系统芯片与航天级封装技术，聚焦高集成度、抗辐照相控阵射频芯片及载荷方案研发，专注于面向低轨卫星通信、车载/船载卫星通信、相控阵雷达等场景，构建从核心芯片、T/R组件、SiP模组到相控阵阵面及卫星载荷的全栈式产品体系，为商业航天卫星通信载荷提供一站式航天级抗辐照、射频毫米波通信芯片解决方案，为航天、通讯、交通、工业等领域提供航天级抗辐照、射频、毫米波通信芯片解决方案及产品.",
+    "valuation": null,
     "website": "http://www.jpxhwdz.cn/",
     "firmName": "鲸鹏芯海微电子科技（上海）有限公司",
     "foundedAt": "2024-08-02",
@@ -122916,10 +122920,29 @@ window.FINANCING_COMPANY_PROFILES = {
         "url": "https://vip.xiniudata.com"
       }
     ],
-    "status": "available"
+    "status": "available",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "fundingDate": "2026-12-15",
+    "fundingEventId": 1069398,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
   },
   "新加坡AC控股": {
     "description": "新加坡AC控股是一个汽车电子EMS控股平台，聚焦汽车电子制造服务领域，专注于通过控股法国All Circuits S.A.S.及突尼斯TIS工厂开展电子控制模块制造与电子产品组装，致力于实现为欧洲头部客户提供本地化汽车电子制造与供应链服务的目标。公司主要产品或服务包括电子控制模块制造、电子产品制造及零配件组装等，主要应用于汽车电子、工业控制、能源、医疗与运输等领域。",
+    "valuation": null,
+    "website": "",
+    "firmName": "All Circuits Holdings (Singapore) Pte. Ltd.",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-17T07:32:36+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
     "products": [
       {
         "name": "电子控制模块制造",
@@ -122939,15 +122962,2268 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "fundingDate": "2026-12-15",
+    "fundingEventId": 1069435,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "海德氢能": {
+    "description": "海德氢能是一家绿氢装备解决方案提供商，聚焦绿氢制取、氢储能以及氢安全领域，致力于面向碳中和开展绿氢技术创新；公司主要产品包括氢舟系列电解制氢系统、氢安全硬件以及智能数字化管理平台，相关产品可应用于风光制氢、工业降碳、绿色燃料制备等场景。",
+    "valuation": null,
+    "website": "https://www.sinohydo.com/zh",
+    "firmName": "海德明能（南京）新能源科技有限公司",
+    "foundedAt": "2021-12-08",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "products": [
+      {
+        "name": "氢舟系列电解制氢系统",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "氢安全硬件以",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "智能数字化管理平台",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "相关产品可应用于风光制氢",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "工业降碳",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "绿色燃料制备等场景",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "安池科技",
+        "description": "燃料电池技术提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "亿孚科技",
+        "description": "氢能装备技术服务",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "三一氢能",
+        "description": "氢能装备成套解决方案服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "恩泽氢能",
+        "description": "多元氢能动力解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "中科焓能",
+        "description": "氢能材料设备研发生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "氢通能源集团",
+        "description": "氢能综合解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "明阳氢能",
+        "description": "氢能装备研发制造商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "图灵科创",
+        "description": "绿氢制取技术和装备供应商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "绿萌氢能",
+        "description": "氢能技术及设备研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069421,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "士泽生物": {
+    "description": "士泽生物是一家iPS衍生神经细胞药物研发商，专注于iPS衍生细胞药治疗神经系统疾病的应用性自主研发及产业化，致力于为中重度帕金森病为代表的一系列尚无实质临床解决方案的重大或危重神经系统疾病提供规模化、低成本的临床级iPS衍生细胞药治疗方案。士泽生物已自研设计并建立了底层技术平台，覆盖了iPSC重编程与建库、基因编辑iPSC、iPSC分化为亚型特化的神经细胞及临床前疾病动物模型的构建及评价等关键技术平台。",
+    "valuation": null,
+    "website": "http://www.xellsmart.com/",
+    "firmName": "士泽生物医药股份有限公司",
+    "foundedAt": "2021-02-26",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "products": [],
+    "productsFetchedAt": "2026-12-17T07:33:37+08:00",
+    "competitors": [
+      {
+        "name": "广东依浦赛生物科技",
+        "description": "iPS细胞医药研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "纽伦捷生物",
+        "description": "新型基因治疗药物研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "瑞臻再生医学",
+        "description": "iPSC细胞疗法服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "瑞顺生物",
+        "description": "通用型DNT细胞药物研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "Senti Bioscience",
+        "description": "美国癌症治疗可编程生物学平台开发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "山东芯超生物",
+        "description": "第三方生物样本库服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "alphacait",
+        "description": "肿瘤精准医疗研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "中观生物",
+        "description": "细胞治疗产品研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "瑞风生物",
+        "description": "基因编辑药物研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "Bionaut Labs",
+        "description": "美国中枢神经系统疾病治疗服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069402,
+    "leadInvestors": [
+      "上海国投先导私募基金管理有限公司",
+      "深创投"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "通用辽宁医药": {
+    "description": "通用辽宁医药是一家国有医药商业流通企业，聚焦医药流通领域，专注于药品、医疗器械批发零售及大健康产品销售，致力于成为中国医药在辽宁省唯一的省级医药流通平台。公司主要产品或服务包括药品批发零售、医疗器械经营、商业分销、零售终端、医疗配送及自营药房，主要应用于辽宁地区各级医疗机构、OTC药房及基层医疗领域。",
+    "valuation": {
+      "amountCny": 171090000,
+      "text": "约 1.71 亿元人民币",
+      "asOf": "",
+      "basis": "烯牛数据估值字段参考；未提供估值日期及投前/投后口径，不代表本次融资估值；低于本次融资额，存在口径冲突，需核实"
+    },
+    "website": "https://www.meheco.com/",
+    "firmName": "通用技术辽宁医药有限公司",
+    "foundedAt": "2001-04-06",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "products": [
+      {
+        "name": "药品批发零售",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "医疗器械经营",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "商业分销",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "零售终端",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "医疗配送",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "自营药房",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "湖北人福",
+        "description": "综合性医药商业平台",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "上药广东",
+        "description": "医药分销商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "华润医商",
+        "description": "医药商品销售服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "南华医药",
+        "description": "药品分销商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "江中医药",
+        "description": "药品批发零售商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "天星医药",
+        "description": "医药销售商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "南京医药",
+        "description": "医药流通服务供应商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "国药股份",
+        "description": "药品生产分销供应链服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "大参林",
+        "description": "医药制造及零售商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "同仁堂",
+        "description": "医药零售商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069437,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "通用河南医药": {
+    "description": "通用河南医药是一家国有医药商业流通企业，聚焦医药流通领域，专注于药品、医疗器械的批发配送及医疗用药供应保障，致力于成为中部地区综合物流服务商与通用技术集团医药流通旗舰企业。公司主要产品或服务包括药品批发、医疗器械经营、医疗用药供应、市场分销、社会零售及第三方医药物流，主要应用于河南省各级医疗机构、零售终端及公共卫生应急保障领域。",
+    "valuation": null,
+    "website": "http://www.henanyiyao.com.cn",
+    "firmName": "通用技术河南省医药有限公司",
+    "foundedAt": "2004-12-23",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "products": [
+      {
+        "name": "药品批发",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "医疗器械经营",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "医疗用药供应",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "市场分销",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "社会零售",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "第三方医药物流",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "湖北人福",
+        "description": "综合性医药商业平台",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "南华医药",
+        "description": "药品分销商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "上药广东",
+        "description": "医药分销商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "天星医药",
+        "description": "医药销售商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "国药外贸",
+        "description": "医药贸易服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "国药股份",
+        "description": "药品生产分销供应链服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "华润医商",
+        "description": "医药商品销售服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "江中医药",
+        "description": "药品批发零售商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "南京医药",
+        "description": "医药流通服务供应商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "好药快",
+        "description": "医药数字化营销解决方案商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069436,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "斯莱普泰": {
+    "description": "斯莱普泰是一家CNS疾病创新药物研发商，聚焦抑郁症、阿尔茨海默病等精神/神经退行性疾病领域，专注于以创新的生物学发现能力和成熟的药物开发经验、依托i-NaS小分子平台和SynX颅内递送平台开发下一代CNS疾病疗法。公司主要产品包括SP-101注射液及SP-201，主要应用于抑郁症、阿尔茨海默病等精神/神经退行性疾病领域。",
+    "valuation": null,
+    "website": "",
+    "firmName": "斯莱普泰（上海）生物医药科技有限公司",
+    "foundedAt": "2021-11-08",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "products": [
+      {
+        "name": "SP-101注射液",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "SP-201",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "智源生物",
+        "description": "神经退行性疾病生物医药研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "纽欧申医药",
+        "description": "中枢神经系统疾病小分子创新药研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "NeuraLight",
+        "description": "神经系统疾病治疗技术研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "维泰瑞隆",
+        "description": "衰老相关退行性疾病创新药物研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "Vanqua Bio",
+        "description": "神经退行性疾病创新治疗方案开发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "Draig Therapeutics",
+        "description": "神经精神疾病治疗药物研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "Fauna Bio",
+        "description": "神经退行性疾病疗法研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "Cajal Neuroscience",
+        "description": "美国神经退行性疾病药物研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "神曦兴盛",
+        "description": "神经疾病治疗服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "锦篮基因",
+        "description": "基因治疗药物研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069395,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "通用石河子医药": {
+    "description": "通用石河子医药是一家国有医药商业流通企业，聚焦新疆医药流通领域，专注于药品、医疗器械批发零售及纯销、分销业务，致力于成为新疆地区重要的医药健康流通保障平台。公司主要产品或服务包括药品批发零售、第三类医疗器械经营、医疗服务、药品进出口及仓储配送，主要应用于新疆各级医疗机构、区域医药流通企业及零售终端领域。",
+    "valuation": {
+      "amountCny": 56410000,
+      "text": "约 0.56 亿元人民币",
+      "asOf": "",
+      "basis": "烯牛数据估值字段参考；未提供估值日期及投前/投后口径，不代表本次融资估值"
+    },
+    "website": "",
+    "firmName": "通用技术（石河子）医药有限公司",
+    "foundedAt": "1999-12-21",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "products": [
+      {
+        "name": "药品批发零售",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "第三类医疗器械经营",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "医疗服务",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "药品进出口",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "仓储配送",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "通用辽宁医药",
+        "description": "国有医药商业流通企业",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "湖北人福",
+        "description": "综合性医药商业平台",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "上药广东",
+        "description": "医药分销商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "华润医商",
+        "description": "医药商品销售服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "江中医药",
+        "description": "药品批发零售商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "南京医药",
+        "description": "医药流通服务供应商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "南华医药",
+        "description": "药品分销商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "天星医药",
+        "description": "医药销售商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "国药器械",
+        "description": "医药及医疗器械配送服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "上药信海",
+        "description": "药品及疫苗经销商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069438,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "DELTIC AI": {
+    "description": "DELTIC AI是一家企业级安全与主权模型基础设施服务商，公司以\"企业主权智能\"为核心理念，站在企业一侧，统一接入、选择和管理不同厂商的模型与Agent，并提供成本管理、安全治理与专属模型建设服务。DELTIC AI形成了两大核心业务：一是面向企业的AI安全管理与治理平台，帮助企业统一接入、安全管理和评估模型与Agent；二是基于企业业务数据的模型安全后训练与持续推理服务，帮助企业构建自主可控、持续迭代的专属模型。",
+    "valuation": null,
+    "website": "https://deltic-ai.com/",
+    "firmName": "北京智汇华清科技有限公司",
+    "foundedAt": "2026-09-30",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "products": [],
+    "productsFetchedAt": "2026-12-17T07:33:37+08:00",
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069423,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "沥泉科技": {
+    "description": "沥泉科技是一家网络安全产品及服务提供商，是对抗型网络安全体系先行者。公司以高级攻防技术为核心，专注于为企业级客户及国家相关部门单位提供网络安全产品及服务，致力于构建持续性的攻防对抗安全产品体系。公司主要产品或服务包括持续自动化攻击平台、智能后渗透利用平台、沥泉安全运营中心及AI安全智能体，主要应用于政府、金融、军工、公安及关键信息基础设施安全领域。",
+    "valuation": null,
+    "website": "https://www.lichoin.com/",
+    "firmName": "沥泉科技（成都）有限公司",
+    "foundedAt": "2022-10-09",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "products": [
+      {
+        "name": "持续自动化攻击平台",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "智能后渗透利用平台",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "沥泉安全运营中心",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "AI安全智能体",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "灰帽科技",
+        "description": "网络安全服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "杉树岭",
+        "description": "网络安全解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "零零信安",
+        "description": "网络安全管理平台开发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "科能腾达",
+        "description": "网络与信息安全解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "贝格通",
+        "description": "网络安全技术服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "众智维科技",
+        "description": "网络安全AISecOps解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "鼎夏智能",
+        "description": "网络安全产品及服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "新挑战网络",
+        "description": "企业级AI安全攻防平台服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "中科网威",
+        "description": "自主可控网络安全产品及服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "仁和诚信",
+        "description": "IT运维管理及网络安全解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069443,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "海南旗鱼": {
+    "description": "海南旗鱼是一家数字广告及内容营销服务商，聚焦数字营销领域，专注于为品牌客户提供内容种草、创意内容制作、品牌整合营销及媒介投放代理服务，致力于发展成为体系化的高端新型广告传媒公司。公司主要产品或服务包括内容种草、创意内容制作、品牌整合营销、媒介投放代理，主要应用于品牌客户营销推广领域。",
+    "valuation": null,
+    "website": "",
+    "firmName": "旗鱼（海南）品牌管理有限公司",
+    "foundedAt": "2023-03-17",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "products": [
+      {
+        "name": "内容种草",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "创意内容制作",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "品牌整合营销",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "媒介投放代理",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "买手传媒",
+        "description": "电商内容营销服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "深诺互动",
+        "description": "海外数字营销服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "亦复信息",
+        "description": "整合营销解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "图莳数字",
+        "description": "互联网整合营销服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "叉叉数字营销",
+        "description": "新媒体整合营销服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "广州天拓",
+        "description": "移动互联网整合营销服务机构",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "汩汩文化",
+        "description": "数字广告营销商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "浩趣信息",
+        "description": "营销广告代理投放及新媒体营销服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "睿道网络",
+        "description": "移动互联网精准营销与内容制作一站式营销服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "九九互娱",
+        "description": "整合营销服务公司",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069444,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "复创智源": {
+    "description": "复创智源是一家生物智药大模型平台服务商，公司主营AI抗体分子设计、高通量自动化实验及干湿实验闭环研发，应用于传染病、肿瘤及自身免疫性疾病领域。复创智源核心技术平台MOBIUS生物智药大模型集模型、数据、智能体开发框架与基础设施于一体，涵盖支持AI自动化梯度优化设计的免疫超级数据库、整合多种生物药及抗体工具模型的智能体系统，以及团队自主设计制造的AURORA全自动高通量实验平台。",
+    "valuation": null,
+    "website": "",
+    "firmName": "上海复创智源科技有限公司",
+    "foundedAt": "2026-09-29",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "products": [],
+    "productsFetchedAt": "2026-12-17T07:33:37+08:00",
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069440,
+    "leadInvestors": [
+      "复旦科创",
+      "浦东创投"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "天箭惯性": {
+    "description": "天箭惯性是一家主要从事惯性元件及惯性测量组件产品的研制、生产和服务的企业，公司主要产品有惯性器件、惯性组件、惯性仪表、惯性导航系统等四大类。产品已广泛应用于导弹、无人机、航空炮弹的姿态控制及各种军用雷达天线的稳定系统。",
+    "valuation": null,
+    "website": "http://www.tjian.com.cn",
+    "firmName": "重庆天箭惯性科技股份有限公司",
+    "foundedAt": "1997-03-19",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "products": [],
+    "productsFetchedAt": "2026-12-17T07:33:37+08:00",
+    "competitors": [
+      {
+        "name": "中航天佑",
+        "description": "惯性器件和卫星导航产品研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "开拓导控",
+        "description": "智能控制产品及系统研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "誉美达",
+        "description": "惯性导航和惯性测量应用解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "中科航芯",
+        "description": "半球谐振陀螺惯性传感器研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "羲朗科技",
+        "description": "自动驾驶位置与姿态技术方案供应商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "三驰惯性",
+        "description": "惯性技术及产品开发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "凌思科技",
+        "description": "惯性导航传感器技术和产品研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "麦思电子",
+        "description": "惯性导航技术研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "航空工业华燕",
+        "description": "航空仪器研发生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "星展测控",
+        "description": "无人机系统和动中通解决方案商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069425,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "本松新材": {
+    "description": "本松新材是一家高性能改性工程塑料研发生产商，聚焦改性工程塑料领域，专注于聚酰胺工程塑料改性技术研发与产业化，致力于成为高性能改性工程塑料和特种工程塑料解决方案全球领导者。公司主要产品或服务包括改性PA6、改性PA66、改性高温尼龙、PPA、PBT、PET、PPO、PPS、PEEK等系列改性工程塑料，主要应用于低压电器核心零件、汽车发动机周边耐热功能件、LED散热系统及家电领域。",
+    "valuation": null,
+    "website": "http://www.motomatu.com",
+    "firmName": "杭州本松新材料技术股份有限公司",
+    "foundedAt": "2009-04-15",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "products": [
+      {
+        "name": "改性PA6",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "改性PA66",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "改性高温尼龙",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "PPA",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "PBT",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "PET",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "PPO",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "PPS",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "PEEK等系列改性工程塑料",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069386,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "INWIT": {
+    "description": "INWIT是一家意大利数字基础设施服务提供商，也是意大利无线通信基础设施运营商，公司设计、建设并管理共享数字基础设施，让“人”与“物”能够随时随地连接。",
+    "valuation": null,
+    "website": "https://www.inwit.it/",
+    "firmName": "Infrastrutture Wireless Italiane S.p.A.",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "products": [],
+    "productsFetchedAt": "2026-12-17T07:33:37+08:00",
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069434,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "Zinco": {
+    "description": "Zinco是一家AI原生专业服务商，公司聚焦欧洲中小企业财税与商务合规领域，通过收购本土事务所，将团队与客户迁移至自研MyZinco AI平台。该平台自动处理票据、对账、记账报税、薪资核算等标准化任务，本地顾问专注税务筹划、法务及融资等高价值服务，并提供集成财税、人力、法务数据的实时财务看板。",
+    "valuation": null,
+    "website": "https://zinco.ai/",
+    "firmName": "Zinco",
+    "foundedAt": "2025-01-01",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "products": [],
+    "productsFetchedAt": "2026-12-17T07:33:37+08:00",
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069441,
+    "leadInvestors": [
+      "Left Lane Capital"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "保济元和": {
+    "description": "保济元和是一家一体化中医药平台提供商，致力于提供值得信赖的医疗健康方案，促进全人健康，并为社会创造长远价值。",
+    "valuation": null,
+    "website": "https://www.jpjtcm.com.hk/",
+    "firmName": "保济元和（TCM）有限公司",
+    "foundedAt": "2026-05-26",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "products": [],
+    "productsFetchedAt": "2026-12-17T07:33:37+08:00",
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069379,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "Havuja Solutions": {
+    "description": "Havuja Solutions是一家芬兰光学检测设备研发商，主要面向光子及光学元件制造商提供自动化检测与校准设备。其自主研发的Runko平台集成了精密运动控制、亚微米级对准、光学测量及数据分析等技术，能够覆盖从晶圆到成品光学模组的多个生产环节，并直接集成至客户的生产线。",
+    "valuation": null,
+    "website": "https://havuja.com/",
+    "firmName": "Havuja Solutions",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "products": [],
+    "productsFetchedAt": "2026-12-17T07:33:37+08:00",
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069410,
+    "leadInvestors": [
+      "Maki.vc",
+      "Cloudberry VC"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "雅生活服务": {
+    "description": "雅生活服务是一家物业管理服务提供商，管理范围覆盖全国逾65座城市与地区，服务类型涵盖主流住宅、高端豪宅、旅游地产、商业、写字楼等多种业态，管理面积约为76.2百万平方米，拥有200多个标杆项目，服务业主逾一百万人。",
+    "products": [],
+    "competitors": [
+      {
+        "name": "世纪金源服务",
+        "description": "大型物业综合服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "新希望服务",
+        "description": "综合性物业管理及民生服务运营商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "盛全服务",
+        "description": "物业管理服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "远洋服务",
+        "description": "物业管理服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "中骏商管",
+        "description": "综合物业管理服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "中海物业",
+        "description": "物业管理服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "绿城服务",
+        "description": "综合物业管理服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "碧桂园服务",
+        "description": "物业管理服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "保利物业",
+        "description": "物业管理服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "恒大物业",
+        "description": "物业服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": {
+      "amountCny": 2263133352,
+      "text": "约 22.63 亿元人民币",
+      "asOf": "",
+      "basis": "烯牛数据估值字段参考；未提供估值日期及投前/投后口径，不代表本次融资估值；低于本次融资额，存在口径冲突，需核实"
+    },
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069561,
+    "website": "http://www.agileliving.com.cn",
+    "firmName": "雅生活智慧城市服务股份有限公司",
+    "foundedAt": "1997-06-26",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00"
+  },
+  "吉厚智能": {
+    "description": "吉厚智能是一家钠离子电池及储能系统研发制造商，聚焦钠离子电池与工商业储能领域，专注于钠离子电芯、动力电池包及工商业储能系统的研发制造，致力于成为领先的钠电储能解决方案提供商。公司主要产品或服务包括钠离子电芯、动力电池包、工商业储能系统、户用储能及集装箱储能系统，主要应用于新能源汽车动力系统、工商业及户用储能、低空飞行器与机器人领域。",
+    "products": [
+      {
+        "name": "钠离子电芯",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "动力电池包",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "工商业储能系统",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "户用储能",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "集装箱储能系统",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "晟钠新能",
+        "description": "钠离子电池关键材料研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "众钠能源",
+        "description": "钠离子电池研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "中钠时代",
+        "description": "钠离子电池研发生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "隐功科技",
+        "description": "钠离子电池研发生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "滁州国科能源",
+        "description": "储能电池研发生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "潮汐科技",
+        "description": "钠离子电池和储能技术研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "安燮新能",
+        "description": "新能源汽车钠离子电池研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "奥冠电池",
+        "description": "电池制造商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "双登股份",
+        "description": "绿色储能集成服务供应商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "中科海钠",
+        "description": "钠离子电池研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "valuation": null,
     "leadInvestors": [],
     "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-15",
-    "fundingEventId": 1069435,
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069480,
+    "website": "http://www.jihouchina.com",
+    "firmName": "江苏吉厚智能科技有限公司",
+    "foundedAt": "2015-04-17",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00"
+  },
+  "极速星空": {
+    "description": "极速星空是一家AI算力基础设施服务商，聚焦人工智能算力基础设施与运营服务领域，专注于GPU、AI服务器算力配套服务，致力于打造国内领先的算力基础设施与企业AI应用生态。公司主要产品或服务包括算力选型部署、托管运维、算力租赁及群象云算、群象智算资产管理平台等，主要应用于企业智能化转型与AI应用落地领域。",
+    "products": [
+      {
+        "name": "算力选型部署",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "托管运维",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "算力租赁",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "群象云算",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "群象智算资产管理平台等",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "超智算科技",
+        "description": "全栈智能算力基础设施运营商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "安博通算力",
+        "description": "算力科技融合优化服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "星核算力",
+        "description": "本地化算力基础设施与人工智能技术服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "奇点算力",
+        "description": "AI算力基础设施综合服务平台",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "软通智算",
+        "description": "全栈智算服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "嘉兴速石",
+        "description": "研发数字化算力解决方案服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "宝德计算",
+        "description": "算力产品解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "乘方科技",
+        "description": "分布式AI算力运营商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "云算通科技",
+        "description": "算力设备租赁与配套技术服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "国信数算",
+        "description": "算力底层操作系统研发服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069478,
     "website": "",
-    "firmName": "All Circuits Holdings (Singapore) Pte. Ltd.",
-    "foundedAt": "",
-    "fetchedAt": "2026-12-17T07:32:36+08:00",
+    "firmName": "深圳极速星空科技有限公司",
+    "foundedAt": "2021-10-15",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00"
+  },
+  "硅基方舟": {
+    "description": "硅基方舟是一家文商体旅具身智能机器人研发商，聚焦具身智能与文娱体旅商融合领域，专注于机器人员工部署与具身智能生产力服务平台的研发运营，致力于实现以具身智能重塑文娱体旅商场景服务与运营的目标。公司主要产品或服务包括ARKASIL系列交互服务机器人、AIE-Agent OS具身智能引擎、星运Embwork生产力服务平台及逗客能量站智能零售终端，主要应用于文旅景区、体育场馆、商业综合体与娱乐场馆等场景。",
+    "products": [
+      {
+        "name": "ARKASIL系列交互服务机器人",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "AIE-Agent OS具身智能引擎",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "星运Embwork生产力服务平台",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "逗客能量站智能零售终端",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "杭绍具身智能科技",
+        "description": "工业具身智能技术研发服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "境智具身",
+        "description": "通用具身智能机器人研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "领智创新",
+        "description": "机器人技术研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "智莱特机器人",
+        "description": "具身智能人形机器人研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "普智未来",
+        "description": "通用型人形机器人产品研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "光谷东智",
+        "description": "具身智能机器人研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "玉树智能",
+        "description": "具身智能机器人研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "软通天擎机器人",
+        "description": "机器人产品研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "数字华夏",
+        "description": "人形机器人研发服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "灵初智能",
+        "description": "具身智能灵巧操作技术研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [
+      "浙江乡悦投资管理"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069474,
+    "website": "",
+    "firmName": "浙江硅基方舟机器人有限公司",
+    "foundedAt": "2025-06-13",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00"
+  },
+  "芯率智能": {
+    "description": "芯率智能是一家AI应用芯片良率管理平台，致力于通过加速AI智造为中国半导体行业提供聚焦良率的人工智能产品及解决方案。公司主要产品包括YMS良率管理系统、ADC自动缺陷分类、DMS缺陷管理、AIMVA多参数分析等系列AI良率分析与工艺优化工具，并自研半导体行业大模型ChipSeek，相关产品已陆续在中芯国际、华虹宏力、华虹无锡、格科微、积塔半导体等十余条量产线中导入应用。",
+    "products": [
+      {
+        "name": "YMS良率管理系统",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "ADC自动缺陷分类",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "DMS缺陷管理",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "AIMVA多参数分析等系列AI良率分析与工艺优化工具",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "并自研半导体行业大模型ChipSeek",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "相关产品已陆续在中芯国际",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "华虹宏力",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "华虹无锡",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "格科微",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "积塔半导体等十余条量产线中导入应用",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "众壹云",
+        "description": "半导体晶圆行业工程软件开发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "东方晶源",
+        "description": "集成电路良率管理解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "聚时科技",
+        "description": "工业AI及半导体精密检测设备研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "高视科技",
+        "description": "工业AI机器视觉应用系统与标准化开发平台供应商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "富乐德长江",
+        "description": "半导体晶圆再生及精密加工服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "华经微电子",
+        "description": "半导体生产设备研发供应商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "中芯集成电路",
+        "description": "芯片设计生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "芯享科技",
+        "description": "半导体工厂IT全栈解决方案服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "粤芯半导体",
+        "description": "12英寸晶圆特色工艺代工商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "尊芯半导体",
+        "description": "半导体晶圆厂AMHS设备生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [
+      "盛世智达"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069465,
+    "website": "http://www.chipgpt.cn/",
+    "firmName": "芯率智能科技（苏州）有限公司",
+    "foundedAt": "2022-12-07",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00"
+  },
+  "中兴通讯": {
+    "description": "中兴通讯是全球领先的综合通信解决方案提供商。公司通过为全球160多个国家和地区的电信运营商和企业网客户提供创新技术与产品解决方案，让全世界用户享有语音、数据、多媒体、无线宽带等全方位沟通。中兴通讯拥有通信业界完整的、端到端的产品线和融合解决方案，通过全系列的无线、有线、业务、终端产品和专业通信服务，灵活满足全球不同运营商和企业网客户的需求。",
+    "products": [],
+    "competitors": [
+      {
+        "name": "小米科技",
+        "description": "消费电子及智能产品制造商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "OPPO",
+        "description": "智能设备制造商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "vivo",
+        "description": "智能手机研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "一加手机",
+        "description": "智能手机研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "魅族",
+        "description": "智能手机研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "Baicells佰才邦",
+        "description": "4G/5G/6G通信解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "华为",
+        "description": "信息与通信解决方案供应商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "剑桥科技",
+        "description": "ICT产业设备生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "Nokia",
+        "description": "芬兰无线通信设备研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "瀚信科技",
+        "description": "移动通信网络综合解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": {
+      "amountCny": 78011359309,
+      "text": "约 780.11 亿元人民币",
+      "asOf": "",
+      "basis": "烯牛数据估值字段参考；未提供估值日期及投前/投后口径，不代表本次融资估值"
+    },
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069481,
+    "website": "https://www.zte.com.cn/",
+    "firmName": "中兴通讯股份有限公司",
+    "foundedAt": "1997-11-11",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00"
+  },
+  "方行新材": {
+    "description": "方行新材是一家高性能热管理材料研发商，专注高性能热管理材料研发与销售，为先进电子产业提供高导热金刚石铜热沉。公司围绕金刚石表面金属化改性、独家表面覆铜一体化成形、多工艺近净成形三条主线，构建覆盖AI服务器液冷、功率半导体、消费电子与航空航天军工的三大梯度产品矩阵，形成从原材料到成品的产业链闭环。",
+    "products": [],
+    "competitors": [
+      {
+        "name": "虹华科技",
+        "description": "铜材料生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "中科金瓷",
+        "description": "半导体陶瓷材料及核心部件集成供应商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "远山新材",
+        "description": "氮化镓半导体材料研发生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "尚材三维",
+        "description": "钛合金粉体材料生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "纳宇半导体",
+        "description": "第三代半导体互连材料研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "纳力科技",
+        "description": "锂电池新型复合集流体材料研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "汇智新材料",
+        "description": "陶瓷及复合材料粉体研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "司莱美克",
+        "description": "陶瓷基板及相关材料研发生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "昆吾半导体",
+        "description": "第四代宽禁带半导体材料研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "瑞为新材",
+        "description": "新型芯片级散热材料及热管理解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [
+      "海愿资本"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069471,
+    "website": "",
+    "firmName": "东莞市方行新材料科技有限公司",
+    "foundedAt": "2026-05-29",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00"
+  },
+  "中福未来": {
+    "description": "中福未来是一家环保治理与再生资源技术服务商，聚焦生态环境治理领域，专注于水污染治理、大气污染治理、固体废物治理及再生资源回收利用的技术服务与设备制造，致力于成为水环境治理与科技成果转化的综合服务平台。公司主要产品或服务包括技术服务与开发、环境保护专用设备制造与销售、生态环境材料、大气及水污染治理、固体废物治理及再生资源加工回收，主要应用于水环境治理、污泥处理及工业废水处理领域。",
+    "products": [
+      {
+        "name": "技术服务与开发",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "环境保护专用设备制造与销售",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "生态环境材料",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "大气",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "水污染治理",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "固体废物治理",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "再生资源加工回收",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "昶弘瑞",
+        "description": "环境治理服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "华西巨能",
+        "description": "生态保护和环境治理机构",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "古包钢",
+        "description": "环境工程治理服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "中和环保",
+        "description": "环保治理综合服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "高斯环保",
+        "description": "环保综合解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "叶林环保",
+        "description": "水污染处理服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "普绿环保",
+        "description": "一站式环境治理解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "格洛特环境",
+        "description": "环境污染治理服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "queentec",
+        "description": "固体污染与工业污水防治专业机构",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "成都皓海嘉环境技术",
+        "description": "环境治理技术服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069473,
+    "website": "",
+    "firmName": "福建中福未来科技有限公司",
+    "foundedAt": "2026-05-28",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00"
+  },
+  "原初科技": {
+    "description": "原初科技是一家二氧化碳化学链矿化封存利用技术研发商，专注大规模、低成本的二氧化碳化学链矿化永久封存技术。该技术以电石渣、钢渣、废混凝土等含钙镁的工业固废或富含钙镁的自然矿石为原料，通过专利专有设备和专有循环介质，对不同应用场景、工况条件和浓度的二氧化碳进行高效矿化利用，生成具有经济价值、绿色低碳的碳酸钙产品。",
+    "products": [],
+    "competitors": [
+      {
+        "name": "霖和气候",
+        "description": "碳中和整体解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "Svante",
+        "description": "加拿大固体吸附剂技术开发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "杭氧股份",
+        "description": "空分设备和石化设备研发生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "Patch",
+        "description": "美国碳清除平台",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "碳达新材",
+        "description": "物理信息AI驱动材料设计服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "玉宇环保",
+        "description": "烟气控制工程设备防腐服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "InnoSepra",
+        "description": "碳减排解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "昊华科技",
+        "description": "环保和能源为主综合性企业",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "CleanO2",
+        "description": "加拿大碳捕获肥皂研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "广汇能源",
+        "description": "天然气及煤炭开发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069645,
+    "website": "http://www.yuanchutech.cn/",
+    "firmName": "原初科技（北京）有限公司",
+    "foundedAt": "2014-11-20",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00"
+  },
+  "国微纳半导体": {
+    "description": "国微纳半导体是一家第三代半导体设备研发生产商，聚焦第三代半导体外延设备与尾气处理系统领域，致力于推进半导体核心装备国产化；公司主要产品包括GaN MOCVD设备、半导体尾气处理系统，可适配氮化镓、碳化硅、砷化镓、氧化镓等材料，产品应用于功率器件、射频器件、光电子器件的外延生产环节。",
+    "products": [
+      {
+        "name": "GaN MOCVD设备",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "半导体尾气处理系统",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "可适配氮化镓",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "碳化硅",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "砷化镓",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "氧化镓等材料",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "产品应用于功率器件",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "射频器件",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "光电子器件的外延生产环节",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "蓝河科技",
+        "description": "化合物半导体设备制造商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "陛通半导体",
+        "description": "半导体薄膜沉积设备研发制造商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "赫瑞半导体",
+        "description": "半导体设备研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "特思迪",
+        "description": "半导体设备研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "华兴激光",
+        "description": "化合物半导体芯片材料供应商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "埃特曼半导体",
+        "description": "化合物半导体设备及应用服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "邦皓半导体",
+        "description": "半导体设备研发生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "邑文科技",
+        "description": "半导体设备研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "山东有研半导体",
+        "description": "集成电路用硅材料研发制造商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "芯睿科技",
+        "description": "半导体设备研发生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069574,
+    "website": "",
+    "firmName": "南京国微纳半导体设备有限公司",
+    "foundedAt": "2024-02-23",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00"
+  },
+  "天津明治乳业": {
+    "description": "明治乳业是一家乳制品供应商，主营牛奶、酸奶、奶酪、奶油、乳酸菌饮料、婴幼儿配方奶粉、运动营养蛋白及流食等。",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069548,
+    "website": "",
+    "firmName": "明治乳业（天津）有限公司",
+    "foundedAt": "2019-09-17",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00"
+  },
+  "威迈芯材": {
+    "description": "威迈芯材是一家半导体光刻核心原材料研发商，聚焦半导体光刻胶上游关键原材料领域，专注于高端ArFi/ArF/KrF光刻胶主材料研发生产；公司主要产品或服务包括光致产酸剂PAG、光引发剂PI、BARC层树脂Resin、PHS树脂、电子材料核心单体等，同时也提供每个最终产品的中间体，产品供应日韩及国内多家半导体光刻胶企业。",
+    "products": [
+      {
+        "name": "光致产酸剂PAG",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "光引发剂PI",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "BARC层树脂Resin",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "PHS树脂",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "电子材料核心单体等",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "同时也提供每个最终产品的中间体",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "产品供应日韩",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "国内多家半导体光刻胶企业",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "微芯新材",
+        "description": "半导体光刻胶单体及树脂供应商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "华睿芯材",
+        "description": "半导体光刻胶及其配套化学品制造商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "迪道微电子",
+        "description": "光刻胶及配套材料提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "戴维新材",
+        "description": "光刻胶上游材料研发生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "博康信息",
+        "description": "光刻胶产业化生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "觅拓新材",
+        "description": "电子级树脂及感光材料研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "润邦半导体",
+        "description": "半导体材料研发生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "新盈电子",
+        "description": "光刻胶树脂材料研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "珦盛新材",
+        "description": "光刻材料研发生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "禾臣新材料",
+        "description": "光电显示类精抛材料研发生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069472,
+    "website": "http://weimas.cc",
+    "firmName": "苏州威迈芯材半导体有限公司",
+    "foundedAt": "2021-01-26",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00"
+  },
+  "小麦助教": {
+    "description": "小麦助教是一家教育信息化全场景服务商，以数据和技术为引擎，为k12教培机构提供一站式数字化运营管理解决方案。现产品体系包含小麦助教、小麦秀、云课堂、麦麦打卡、小麦校讯通、微官网等，致力于帮助教培机构解决招生营销、教务管理、经营分析、家校服务、在线教学、课后督学、品牌传播等全方位运营管理难题，实现教培机构的移动化办公，提升教育行业的整体经营效率。",
+    "products": [],
+    "competitors": [
+      {
+        "name": "伯索云学堂",
+        "description": "K12培训机构SaaS服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "绘玩科技",
+        "description": "英语机构教学SaaS平台",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "在线支点",
+        "description": "在线教育技术服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "校宝在线",
+        "description": "教育培训SaaS服务整体解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "问向教育",
+        "description": "教育产业数字化转型SaaS服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "淘卡淘",
+        "description": "培训机构管理系统",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "拓课云",
+        "description": "在线教育全场景解决方案及实时音视频应用供应商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "壹零贰零",
+        "description": "教育培训网课服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "立幼科技",
+        "description": "智慧校园解决方案提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "哈工创想",
+        "description": "教育信息产品研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069638,
+    "website": "https://www.xiaomai5.com/",
+    "firmName": "扬州杰竞科技有限公司",
+    "foundedAt": "2008-11-20",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "marketFetchedAt": "2026-12-19T07:30:56+08:00"
+  },
+  "愈韧复合材料": {
+    "description": "愈韧复合材料是一家复合材料研发商，专注复合材料界面增强与修复功能助剂、改性树脂胶粘剂、高性能复合材料结构件研发生产，技术成果已应用于复兴号动车组、可重复使用航天器、舰载电子战飞机以及氢内燃通航飞机等装备。",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069572,
+    "website": "",
+    "firmName": "哈尔滨愈韧复合材料科技发展有限公司",
+    "foundedAt": "2025-09-02",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
     "sources": [
       {
         "name": "烯牛数据 · 公司资料与融资事件",
@@ -122956,8 +125232,76 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "status": "available"
   },
-  "海德氢能": {
-    "description": "绿氢装备解决方案提供商",
+  "星翰新材": {
+    "description": "苏州星翰新材料是一家光伏半导体新材料研发生产商，聚焦新能源与半导体微纳米新材料领域，致力于推动关键耗材的国产替代；公司主要产品包括微纳米银粉、银包铜粉、HJT低温导电浆料、半导体封装烧结银膏、MLCC用金属粉体等，产品主要应用于光伏电池制造、半导体芯片封装、电子元器件等领域。",
+    "products": [
+      {
+        "name": "微纳米银粉",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "银包铜粉",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "HJT低温导电浆料",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "半导体封装烧结银膏",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "MLCC用金属粉体等",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "产品主要应用于光伏电池制造",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "半导体芯片封装",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "电子元器件等领域",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": {
+      "amountCny": 1340000000,
+      "text": "约 13.40 亿元人民币",
+      "asOf": "",
+      "basis": "烯牛数据估值字段参考；未提供估值日期及投前/投后口径，不代表本次融资估值"
+    },
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069575,
+    "website": "https://www.xinghanmaterials.com",
+    "firmName": "苏州星翰新材料科技有限公司",
+    "foundedAt": "2019-06-06",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available"
+  },
+  "星联天枢": {
+    "description": "星联天枢是一家无人系统通算一体服务解决方案提供商，聚焦卫星互联网与太空算力融合应用，致力于面向无人系统提供一站式卫星\"智联智算\"解决方案，核心业务是让无人机、无人车、无人船等无人系统，通过卫星通信终端直连卫星，完成数据AI处理与决策并回传地面。",
     "products": [],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
@@ -122965,11 +125309,469 @@ window.FINANCING_COMPANY_PROFILES = {
     "leadInvestors": [],
     "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
     "fundingDate": "2026-12-16",
-    "fundingEventId": 1069421,
+    "fundingEventId": 1069556,
+    "website": "https://www.stardubhe.com/zh-CN/",
+    "firmName": "星联天枢（上海）科技有限公司",
+    "foundedAt": "2026-05-09",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available"
+  },
+  "永固科技": {
+    "description": "永固科技是一家国产高端电子封装胶粘剂生产商，公司主要从事胶膜、导电胶、绝缘胶的研发、生产与销售，同时开展新材料技术开发与货物进出口业务。公司的产品目前分为五大系列，广泛应用于集成电路、LED、摄像模组、智能卡模块、太阳能电池片等封装环节。",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069604,
+    "website": "http://www.yongootech.com/",
+    "firmName": "长春永固科技有限公司",
+    "foundedAt": "2007-06-11",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available"
+  },
+  "沐途旅行": {
+    "description": "沐途旅行是一家旅行社服务提供商，聚焦旅游服务领域，专注于旅游招徕、旅游开发项目策划及票务代理服务，致力于为客户提供一站式旅行服务。公司主要产品或服务包括旅游业务、旅游招徕咨询、旅游开发项目策划咨询、旅客票务代理、会议及展览服务及休闲观光活动，主要应用于休闲旅游及商务出行领域。",
+    "products": [
+      {
+        "name": "旅游业务",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "旅游招徕咨询",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "旅游开发项目策划咨询",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "旅客票务代理",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "会议",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "展览服务",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "休闲观光活动",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069476,
     "website": "",
-    "firmName": "海德明能（南京）新能源科技有限公司",
+    "firmName": "贵州沐途旅行有限公司",
+    "foundedAt": "2025-01-06",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available"
+  },
+  "科塔电子": {
+    "description": "科塔电子是一家微波射频模拟集成芯片研发商，专注于卫星通信以及雷达传感器用高频模拟芯片领域，致力于实现相关目标；公司主要产品或服务包括微波射频模拟集成芯片，主要应用于卫星通讯、卫星电视、卫星导航和卫星互联网以及遥感/传感等领域。",
+    "products": [
+      {
+        "name": "微波射频模拟集成芯片",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069620,
+    "website": "http://www.ktdel.com",
+    "firmName": "厦门科塔电子有限公司",
+    "foundedAt": "2014-05-15",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available"
+  },
+  "育新苑宾馆": {
+    "description": "",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069634,
+    "website": "http://www.yxy.bj.cn",
+    "firmName": "北京育新苑宾馆有限责任公司",
+    "foundedAt": "1998-06-30",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available"
+  },
+  "航芯高科": {
+    "description": "航芯高科是一家半导体设备研发商，主营业务包括分立器件制造、集成电路设计和制造、电力电子元器件销售以及元器件制造和销售等，致力于为行业用户提供相关的电子设备及服务。",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069555,
+    "website": "http://www.hnashi.com",
+    "firmName": "海南航芯高科技产业集团有限责任公司",
+    "foundedAt": "2022-04-15",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available"
+  },
+  "苏州明治乳业": {
+    "description": "苏州明治乳业是一家乳制品供应商，主营牛奶、酸奶、奶酪、奶油、乳酸菌饮料、婴幼儿配方奶粉、运动营养蛋白及流食等。",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069549,
+    "website": "",
+    "firmName": "明治乳业（苏州）有限公司",
+    "foundedAt": "2011-03-28",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available"
+  },
+  "裕强供应链": {
+    "description": "裕强供应链是一家道路货物运输服务商。业务涵盖供应链管理，道路货物运输，联运代理，货物堆存，装卸服务，自有房屋租赁，商务信息咨询，仪器仪表、五金交电、通讯器材、机电设备、机械设备及配件、金属材料、冶金矿产品、计算机软硬件的销售，从事计算机科技、网络科技领域内的技术开发、技术转让、技术咨询、技术服务，计算机系统集成，从事货物及技术的进出口业务，会务服务等。",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069539,
+    "website": "http://www.yuqiang56.com",
+    "firmName": "上海裕强供应链管理有限公司",
+    "foundedAt": "2002-10-15",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available"
+  },
+  "鑫诠脑": {
+    "description": "鑫诠脑是一家柔性电路板研发生产商，聚焦印制电路板领域，专注于柔性电路板、软硬结合板等线路板的研发、生产与销售，致力于为电子产品制造厂商提供质量精良、性能稳定的电路板。公司主要产品或服务包括模组类、电容屏类、背光类及工业控制类FPC，主要应用于通信设备、计算机及数码网络设备、汽车电子、医疗设备、工业控制领域。",
+    "products": [
+      {
+        "name": "模组类",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "电容屏类",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "背光类",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "工业控制类FPC",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069479,
+    "website": "https://www.qnflex.com/",
+    "firmName": "深圳市鑫诠脑电路有限公司",
+    "foundedAt": "2014-09-12",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available"
+  },
+  "雷生强式": {
+    "description": "雷生强式是一家激光晶体元件生产商，主要从事光电功能材料及其光电子元器件和专用晶体生长装备（单晶炉）的研发、生产、销售和服务。雷生强式专注于光电子功能材料研发生产，率先在国内突破了直径6英寸YAG系列、3英寸YLF系列和2英寸YAP系列激光晶体生长技术以及激光晶体扩散键合技术，激光晶体晶坯尺寸、光学质量和激光输出达到国际先进水平，建立了完备的晶体生长、光学精密加工和光学镀膜工艺平台，并实现了专用装备设计制造和晶体材料工艺的有机融合和相互促进，拥有强大的研究开发、设计制造、晶体生长、加工镀膜测试等综合实力。",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069617,
+    "website": "http://www.oet.com.cn/",
+    "firmName": "北京雷生强式科技有限责任公司",
+    "foundedAt": "2005-03-24",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available"
+  },
+  "Endeavour Silver": {
+    "description": "Endeavour Silver是加拿大一家银矿开采服务商，该公司专注于白银矿产资源的发现、开采，致力于成为白银生产商。",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069571,
+    "website": "https://edrsilver.com/",
+    "firmName": "Endeavour Silver Corp.",
     "foundedAt": "",
-    "fetchedAt": "2026-12-17T07:33:37+08:00",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available"
+  },
+  "Reservoir Media": {
+    "description": "Reservoir Media是一家音乐词曲版权收购管理及影视授权服务商，公司业务涵盖音乐版权管理、唱片制作发行及艺人经纪服务，拥有包括比利·斯特雷霍恩、霍吉·卡迈克尔等传奇音乐人的历史作品版权，旗下词曲作者为贾斯汀·比伯、爱莉安娜·格兰德等知名艺人创作过多首获奖热门歌曲。",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069582,
+    "website": "",
+    "firmName": "Reservoir Media, Inc.",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available"
+  },
+  "Oruka Therapeutics, Inc.": {
+    "description": "Oruka Therapeutics, Inc. 是一家临床阶段生物制药公司，专注于开发用于银屑病及其他炎症和免疫疾病的新型单克隆抗体疗法，主要产品包括 ORKA-001（靶向IL-23 p19亚基，2a期临床）和 ORKA-002（靶向IL-17A/IL-17F，2期临床）。",
+    "products": [
+      {
+        "name": "ORKA-001（靶向IL-23 p19亚基",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "2a期临床）和 ORKA-002（靶向IL-17A/IL-17F",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "2期临床）",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069568,
+    "website": "https://orukatx.com/",
+    "firmName": "Oruka Therapeutics, Inc.",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available"
+  },
+  "Akebono": {
+    "description": "Akebono是一家日本制动系统商，专注于制动器（刹车）——汽车盘式/鼓式制动器、摩擦材料（刹车片/刹车蹄）、卡钳、电动驻车制动（EPB）、传感器产品；同时也做两轮车、铁路车辆（含新干线）、产业机械用的制动产品。",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069577,
+    "website": "https://www.akebono-brake.com/",
+    "firmName": "Akebono",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available"
+  },
+  "Airfield Bio": {
+    "description": "Airfield Bio是一家免疫炎症生物疗法研发商，聚焦免疫与炎症疾病领域，专注于慢性阻塞性肺疾病（COPD）与哮喘生物疗法的研发业务，致力于确立免疫炎症疾病治疗新标准。公司主要产品或服务包括长效双特异性抗体AB-6725（同时靶向TSLP与IL-33）等，主要应用于COPD、哮喘等呼吸系统炎症性疾病治疗领域。",
+    "products": [
+      {
+        "name": "长效双特异性抗体AB-6725（同时靶向TSLP与IL-33）等",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [
+      "Forbion Capital Partners",
+      "RA Capital Management"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069649,
+    "website": "https://www.airfieldbio.com/",
+    "firmName": "Airfield Bio, Inc",
+    "foundedAt": "2026-01-01",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available"
+  },
+  "Stag AI": {
+    "description": "Stag AI是一家美国云基础设施变更仿真平台提供商，聚焦DevOps与基础设施软件领域，专注于通过实时构建云与Kubernetes基础设施的因果模型来仿真代码变更的下游影响，致力于在部署前预防不安全的副作用与宕机事故。公司主要产品或服务包括变更仿真器、环境探索器及变更历史，主要应用于数据中心、云服务、权限与工作负载变更安全评估及AI编码智能体辅助领域。",
+    "products": [
+      {
+        "name": "变更仿真器",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "环境探索器",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "变更历史",
+        "description": "",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [
+      "Costanoa Venture Capital"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-16",
+    "fundingEventId": 1069466,
+    "website": "https://www.usedamus.com/",
+    "firmName": "Stag AI, Inc.",
+    "foundedAt": "2025-01-01",
+    "fetchedAt": "2026-12-19T07:30:56+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available"
+  },
+  "业聚医疗": {
+    "description": "介入性心血管医疗产品研发商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069610,
+    "website": "",
+    "firmName": "业聚医疗器械（深圳）有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:37+08:00",
     "sources": [
       {
         "name": "烯牛数据 · 公司资料与融资事件",
@@ -122978,23 +125780,478 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "status": "partial"
   },
-  "士泽生物": {
-    "description": "iPS衍生神经细胞药物研发商",
+  "富维安道拓金属件": {
+    "description": "汽车座椅金属骨架供应商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069618,
+    "website": "",
+    "firmName": "长春富维安道拓汽车金属零部件有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:37+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "尚佰环球": {
+    "description": "软家居品牌",
     "products": [],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "valuation": null,
     "leadInvestors": [
-      "上海国投先导私募基金管理有限公司",
+      "启承资本"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069512,
+    "website": "",
+    "firmName": "无锡尚佰环球电子商务有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:37+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "潜界科技": {
+    "description": "具身智能原生基座模型研发商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069557,
+    "website": "",
+    "firmName": "北京潜界科技有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:37+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "悠智航宇": {
+    "description": "航天被动热控材料制造与解决方案供应商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [
+      "元航资本",
+      "飞凡创投"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069540,
+    "website": "",
+    "firmName": "北京悠智航宇科技有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:37+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "水巷科技": {
+    "description": "物理AI数据基础设施服务商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069532,
+    "website": "",
+    "firmName": "上海水巷科技有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:37+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "歌渡科技": {
+    "description": "机器人精细操作数据服务商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069564,
+    "website": "",
+    "firmName": "歌渡新创（上海）机器人科技有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:37+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "杭钢世联云": {
+    "description": "互联网数据服务及云计算设备销售商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069546,
+    "website": "",
+    "firmName": "杭州杭钢世联云科技有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:37+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "央山医疗": {
+    "description": "口腔手术机器人研发商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069560,
+    "website": "",
+    "firmName": "上海央山医疗科技有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:37+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "奥索电子": {
+    "description": "压电材料和超声换能器研发制造商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069563,
+    "website": "",
+    "firmName": "上海奥索电子科技有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:37+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "海的动力": {
+    "description": "舷外机及海事产品制造商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069469,
+    "website": "",
+    "firmName": "杭州海的动力机械股份有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:37+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "Neurelis": {
+    "description": "美国神经疾病药物研发商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069566,
+    "website": "",
+    "firmName": "Neurelis, Inc.",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:37+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "Crux Climate": {
+    "description": "清洁能源资本平台服务商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [
+      "CalSTRS",
+      "G2 Venture Partners"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069609,
+    "website": "",
+    "firmName": "Crux Climate, LLC",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:37+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "Westmag": {
+    "description": "美国无人机电机与机器人执行器制造商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [
+      "a16z",
+      "光速全球基金"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069544,
+    "website": "",
+    "firmName": "Western Magnetics Company",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:37+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "Axis Pay": {
+    "description": "埃及线上资金管理平台",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [
+      "Al Mada Ventures",
+      "SANAD",
+      "EBRD"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069543,
+    "website": "",
+    "firmName": "Axis Pay Inc.",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:37+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "310 CSP Limited": {
+    "description": "英国房产租赁服务商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069612,
+    "website": "",
+    "firmName": "310 CSP Limited",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:37+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "Artly Coffee": {
+    "description": "机器人咖啡师与物理AI平台公司",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069603,
+    "website": "",
+    "firmName": "Blue Hill Tech, Inc.",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:37+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "泓毅股份": {
+    "description": "汽车零部件及装备制造商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069581,
+    "website": "",
+    "firmName": "安徽泓毅汽车技术股份有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "谱创医疗": {
+    "description": "高端有源心脏与血管介入技术平台开发商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069592,
+    "website": "",
+    "firmName": "谱创医疗科技（上海）有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "钶锐锶数控": {
+    "description": "数控机床及智能装备研发生产商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069652,
+    "website": "",
+    "firmName": "东莞钶锐锶数控技术有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "恒湾科技": {
+    "description": "O-RAN射频技术与产品平台",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069558,
+    "website": "",
+    "firmName": "四川恒湾科技有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "拓领博泰": {
+    "description": "自身免疫疾病一类新药研发商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [
+      "复健资本",
       "深创投"
     ],
     "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-16",
-    "fundingEventId": 1069402,
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069569,
     "website": "",
-    "firmName": "士泽生物医药股份有限公司",
+    "firmName": "北京拓领博泰生物科技有限公司",
     "foundedAt": "",
-    "fetchedAt": "2026-12-17T07:33:37+08:00",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
     "sources": [
       {
         "name": "烯牛数据 · 公司资料与融资事件",
@@ -123003,20 +126260,20 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "status": "partial"
   },
-  "通用辽宁医药": {
-    "description": "国有医药商业流通企业",
+  "铼钠克": {
+    "description": "数控系统及设备制造商",
     "products": [],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "valuation": null,
     "leadInvestors": [],
     "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-16",
-    "fundingEventId": 1069437,
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069653,
     "website": "",
-    "firmName": "通用技术辽宁医药有限公司",
+    "firmName": "上海铼钠克数控科技有限公司",
     "foundedAt": "",
-    "fetchedAt": "2026-12-17T07:33:37+08:00",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
     "sources": [
       {
         "name": "烯牛数据 · 公司资料与融资事件",
@@ -123025,20 +126282,20 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "status": "partial"
   },
-  "通用河南医药": {
-    "description": "国有医药商业流通企业",
+  "腾盛自动化": {
+    "description": "显示屏相关设备研发生产商",
     "products": [],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "valuation": null,
     "leadInvestors": [],
     "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-16",
-    "fundingEventId": 1069436,
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069565,
     "website": "",
-    "firmName": "通用技术河南省医药有限公司",
+    "firmName": "深圳市腾盛自动化设备有限公司",
     "foundedAt": "",
-    "fetchedAt": "2026-12-17T07:33:37+08:00",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
     "sources": [
       {
         "name": "烯牛数据 · 公司资料与融资事件",
@@ -123047,133 +126304,22 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "status": "partial"
   },
-  "斯莱普泰": {
-    "description": "CNS疾病创新药物研发商",
-    "products": [],
-    "competitors": [],
-    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-16",
-    "fundingEventId": 1069395,
-    "website": "",
-    "firmName": "斯莱普泰（上海）生物医药科技有限公司",
-    "foundedAt": "",
-    "fetchedAt": "2026-12-17T07:33:37+08:00",
-    "sources": [
-      {
-        "name": "烯牛数据 · 公司资料与融资事件",
-        "url": "https://vip.xiniudata.com"
-      }
-    ],
-    "status": "partial"
-  },
-  "通用石河子医药": {
-    "description": "国有医药商业流通企业",
-    "products": [],
-    "competitors": [],
-    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-16",
-    "fundingEventId": 1069438,
-    "website": "",
-    "firmName": "通用技术（石河子）医药有限公司",
-    "foundedAt": "",
-    "fetchedAt": "2026-12-17T07:33:37+08:00",
-    "sources": [
-      {
-        "name": "烯牛数据 · 公司资料与融资事件",
-        "url": "https://vip.xiniudata.com"
-      }
-    ],
-    "status": "partial"
-  },
-  "DELTIC AI": {
-    "description": "企业级安全与主权模型基础设施服务商",
-    "products": [],
-    "competitors": [],
-    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-16",
-    "fundingEventId": 1069423,
-    "website": "",
-    "firmName": "北京智汇华清科技有限公司",
-    "foundedAt": "",
-    "fetchedAt": "2026-12-17T07:33:37+08:00",
-    "sources": [
-      {
-        "name": "烯牛数据 · 公司资料与融资事件",
-        "url": "https://vip.xiniudata.com"
-      }
-    ],
-    "status": "partial"
-  },
-  "沥泉科技": {
-    "description": "网络安全产品及服务提供商",
-    "products": [],
-    "competitors": [],
-    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-16",
-    "fundingEventId": 1069443,
-    "website": "",
-    "firmName": "沥泉科技（成都）有限公司",
-    "foundedAt": "",
-    "fetchedAt": "2026-12-17T07:33:37+08:00",
-    "sources": [
-      {
-        "name": "烯牛数据 · 公司资料与融资事件",
-        "url": "https://vip.xiniudata.com"
-      }
-    ],
-    "status": "partial"
-  },
-  "海南旗鱼": {
-    "description": "数字广告及内容营销服务商",
-    "products": [],
-    "competitors": [],
-    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-16",
-    "fundingEventId": 1069444,
-    "website": "",
-    "firmName": "旗鱼（海南）品牌管理有限公司",
-    "foundedAt": "",
-    "fetchedAt": "2026-12-17T07:33:37+08:00",
-    "sources": [
-      {
-        "name": "烯牛数据 · 公司资料与融资事件",
-        "url": "https://vip.xiniudata.com"
-      }
-    ],
-    "status": "partial"
-  },
-  "复创智源": {
-    "description": "生物智药大模型平台服务商",
+  "克洛诺斯": {
+    "description": "超精密直线电机研发商",
     "products": [],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "valuation": null,
     "leadInvestors": [
-      "复旦科创",
-      "浦东创投"
+      "同创伟业"
     ],
     "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-16",
-    "fundingEventId": 1069440,
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069583,
     "website": "",
-    "firmName": "上海复创智源科技有限公司",
+    "firmName": "深圳市克洛诺斯科技股份有限公司",
     "foundedAt": "",
-    "fetchedAt": "2026-12-17T07:33:37+08:00",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
     "sources": [
       {
         "name": "烯牛数据 · 公司资料与融资事件",
@@ -123182,20 +126328,20 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "status": "partial"
   },
-  "天箭惯性": {
-    "description": "惯性元件及惯性测量组件研发生产商",
+  "易制科技": {
+    "description": "粘结剂喷射3D打印设备研发商",
     "products": [],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "valuation": null,
     "leadInvestors": [],
     "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-16",
-    "fundingEventId": 1069425,
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069619,
     "website": "",
-    "firmName": "重庆天箭惯性科技股份有限公司",
+    "firmName": "武汉易制科技有限公司",
     "foundedAt": "",
-    "fetchedAt": "2026-12-17T07:33:37+08:00",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
     "sources": [
       {
         "name": "烯牛数据 · 公司资料与融资事件",
@@ -123204,66 +126350,22 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "status": "partial"
   },
-  "本松新材": {
-    "description": "高性能改性工程塑料研发生产商",
-    "products": [],
-    "competitors": [],
-    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-16",
-    "fundingEventId": 1069386,
-    "website": "",
-    "firmName": "杭州本松新材料技术股份有限公司",
-    "foundedAt": "",
-    "fetchedAt": "2026-12-17T07:33:37+08:00",
-    "sources": [
-      {
-        "name": "烯牛数据 · 公司资料与融资事件",
-        "url": "https://vip.xiniudata.com"
-      }
-    ],
-    "status": "partial"
-  },
-  "INWIT": {
-    "description": "意大利数字基础设施服务提供商",
-    "products": [],
-    "competitors": [],
-    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-16",
-    "fundingEventId": 1069434,
-    "website": "",
-    "firmName": "Infrastrutture Wireless Italiane S.p.A.",
-    "foundedAt": "",
-    "fetchedAt": "2026-12-17T07:33:37+08:00",
-    "sources": [
-      {
-        "name": "烯牛数据 · 公司资料与融资事件",
-        "url": "https://vip.xiniudata.com"
-      }
-    ],
-    "status": "partial"
-  },
-  "Zinco": {
-    "description": "AI原生专业服务商",
+  "辅易航": {
+    "description": "智能感知传感器及系统解决方案商",
     "products": [],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "valuation": null,
     "leadInvestors": [
-      "Left Lane Capital"
+      "新微资本"
     ],
     "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-16",
-    "fundingEventId": 1069441,
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069591,
     "website": "",
-    "firmName": "Zinco",
+    "firmName": "辅易航智能科技（苏州）有限公司",
     "foundedAt": "",
-    "fetchedAt": "2026-12-17T07:33:37+08:00",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
     "sources": [
       {
         "name": "烯牛数据 · 公司资料与融资事件",
@@ -123272,20 +126374,20 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "status": "partial"
   },
-  "保济元和": {
-    "description": "一体化中医药平台提供商",
+  "瑞思普利": {
+    "description": "呼吸系统吸入给药配方技术及装置研发商",
     "products": [],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "valuation": null,
     "leadInvestors": [],
     "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-16",
-    "fundingEventId": 1069379,
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069562,
     "website": "",
-    "firmName": "保济元和（TCM）有限公司",
+    "firmName": "深圳瑞思普利生物制药股份有限公司",
     "foundedAt": "",
-    "fetchedAt": "2026-12-17T07:33:37+08:00",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
     "sources": [
       {
         "name": "烯牛数据 · 公司资料与融资事件",
@@ -123294,23 +126396,247 @@ window.FINANCING_COMPANY_PROFILES = {
     ],
     "status": "partial"
   },
-  "Havuja Solutions": {
-    "description": "芬兰光学检测设备研发商",
+  "真域无界": {
+    "description": "物理智能基础设施提供商",
     "products": [],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "valuation": null,
     "leadInvestors": [
-      "Maki.vc",
-      "Cloudberry VC"
+      "同创伟业"
     ],
     "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-16",
-    "fundingEventId": 1069410,
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069584,
     "website": "",
-    "firmName": "Havuja Solutions",
+    "firmName": "真域无界科技（深圳）有限责任公司",
     "foundedAt": "",
-    "fetchedAt": "2026-12-17T07:33:37+08:00",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "华源光电": {
+    "description": "半导体高端固体激光器研发商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069587,
+    "website": "",
+    "firmName": "天津华源光电科技有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "寰宇昊行": {
+    "description": "卫星电推进动力系统研发商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069586,
+    "website": "",
+    "firmName": "苏州寰宇昊行航天科技有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "形意智能": {
+    "description": "智能眼镜研发商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069559,
+    "website": "",
+    "firmName": "深圳市形意智能科技有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "赛仁医疗": {
+    "description": "呼吸介入医疗器械研发商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069657,
+    "website": "",
+    "firmName": "江苏赛仁医疗科技有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "东吉联": {
+    "description": "按摩产品生产开发商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069622,
+    "website": "",
+    "firmName": "深圳市东吉联医疗科技股份有限公司",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "Terray Therapeutics": {
+    "description": "美国生物医疗技术服务商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [
+      "Apandion"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069607,
+    "website": "",
+    "firmName": "Terray Therapeutics",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "Kira Learning": {
+    "description": "人工智能K12教育商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [
+      "NEA",
+      "Solari Capital"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069648,
+    "website": "",
+    "firmName": "Kira Learning Inc.",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "Omni Design": {
+    "description": "高性能模拟混合信号IP核供应商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069616,
+    "website": "",
+    "firmName": "Omni Design Technologies, Inc.",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "Byzanlink": {
+    "description": "链上资本市场基础设施平台",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069650,
+    "website": "",
+    "firmName": "Byzanlink",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "partial"
+  },
+  "Integrated Micro-Electronics": {
+    "description": "菲律宾电子制造服务商",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069576,
+    "website": "",
+    "firmName": "Integrated Micro-Electronics",
+    "foundedAt": "",
+    "fetchedAt": "2026-12-19T07:33:38+08:00",
     "sources": [
       {
         "name": "烯牛数据 · 公司资料与融资事件",
