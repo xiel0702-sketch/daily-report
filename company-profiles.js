@@ -127770,14 +127770,7 @@ window.FINANCING_COMPANY_PROFILES = {
   },
   "氢龙航天": {
     "description": "氢龙航天是一家高超音速货运服务提供商，聚焦液氢动力与高速投送技术，专注于飞行器研制，构建航线网络，并对商业客户落地提供服务 。",
-    "products": [],
-    "competitors": [],
-    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-17",
-    "fundingEventId": 1069664,
     "website": "",
     "firmName": "武汉氢龙航天科技有限公司",
     "foundedAt": "2026-07-27",
@@ -127789,10 +127782,29 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-20T07:30:45+08:00"
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-20T07:30:45+08:00",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069664,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
   },
   "Physical Intelligence": {
     "description": "Physical Intelligence是一家美国机器人基础模型研发商，主攻可适配不同厂商现成本体的通用人工智能模型和软件，致力于让仓储、农业、家用等场景的机器人通过同一套底层智能系统完成各类工作。",
+    "valuation": null,
+    "website": "https://www.physicalintelligence.company/",
+    "firmName": "Physical Intelligence",
+    "foundedAt": "2024-01-01",
+    "fetchedAt": "2026-12-20T07:30:45+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
     "products": [],
     "competitors": [
       {
@@ -127847,18 +127859,22 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
+    "marketFetchedAt": "2026-12-20T07:30:45+08:00",
+    "fundingDate": "2026-12-17",
+    "fundingEventId": 1069661,
     "leadInvestors": [
       "Avenir",
       "Lux Capital"
     ],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-17",
-    "fundingEventId": 1069661,
-    "website": "https://www.physicalintelligence.company/",
-    "firmName": "Physical Intelligence",
-    "foundedAt": "2024-01-01",
-    "fetchedAt": "2026-12-20T07:30:45+08:00",
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "佳腾电业": {
+    "description": "佳腾电业是一家精密小型扁平漆包铜线生产商，产品主要包括各种精密小型扁平漆包线、自粘扁平漆包线、直焊扁平漆包线等，产品广泛应用于高端电子变压器、大功率电感、微型电机、平板变压器、手机、HID等行业。",
+    "valuation": null,
+    "website": "http://www.wellascent.com/",
+    "firmName": "佳腾电业（赣州）股份有限公司",
+    "foundedAt": "2006-11-16",
+    "fetchedAt": "2026-12-20T07:32:18+08:00",
     "sources": [
       {
         "name": "烯牛数据 · 公司资料与融资事件",
@@ -127866,10 +127882,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-20T07:30:45+08:00"
-  },
-  "佳腾电业": {
-    "description": "佳腾电业是一家精密小型扁平漆包铜线生产商，产品主要包括各种精密小型扁平漆包线、自粘扁平漆包线、直焊扁平漆包线等，产品广泛应用于高端电子变压器、大功率电感、微型电机、平板变压器、手机、HID等行业。",
     "products": [],
     "competitors": [
       {
@@ -127924,39 +127936,20 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-20T07:32:18+08:00",
     "fundingDate": "2026-12-18",
     "fundingEventId": 1069666,
-    "website": "http://www.wellascent.com/",
-    "firmName": "佳腾电业（赣州）股份有限公司",
-    "foundedAt": "2006-11-16",
-    "fetchedAt": "2026-12-20T07:32:18+08:00",
-    "sources": [
-      {
-        "name": "烯牛数据 · 公司资料与融资事件",
-        "url": "https://vip.xiniudata.com"
-      }
-    ],
-    "status": "available",
-    "marketFetchedAt": "2026-12-20T07:32:18+08:00"
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
   },
   "宁能电力": {
     "description": "宁能电力是一家电力销售服务商，涉及供电业务，电力设施承装、承修、承试、节能管理服务；技术服务、技术开发、技术咨询、技术交流、技术转让、技术推广。",
-    "products": [],
-    "competitors": [],
-    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "valuation": {
       "amountCny": 230000000,
       "text": "约 2.30 亿元人民币",
       "asOf": "",
       "basis": "烯牛数据估值字段参考；未提供估值日期及投前/投后口径，不代表本次融资估值"
     },
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-18",
-    "fundingEventId": 1069668,
     "website": "",
     "firmName": "宁波宁能电力销售有限公司",
     "foundedAt": "2017-09-11",
@@ -127967,23 +127960,23 @@ window.FINANCING_COMPANY_PROFILES = {
         "url": "https://vip.xiniudata.com"
       }
     ],
-    "status": "available"
-  },
-  "陆芯电子": {
-    "description": "陆芯电子是一家新一代功率半导体研发生产商，专业从事新一代功率半导体研发、生产和销售业务，聚焦功率半导体的设计和应用，掌握创新型功率半导体核心技术，产品涵盖多个电压段的功率器件并提供整体电源管理解决方案，产品性能优异，广泛应用于新能源电动汽车、电机驱动、高频电源、感应加热等领域，拥有40多项自主创新专利，2019年获得上海市第一批国家级高新技术企业荣誉资质。",
+    "status": "available",
     "products": [],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069668,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "陆芯电子": {
+    "description": "陆芯电子是一家新一代功率半导体研发生产商，专业从事新一代功率半导体研发、生产和销售业务，聚焦功率半导体的设计和应用，掌握创新型功率半导体核心技术，产品涵盖多个电压段的功率器件并提供整体电源管理解决方案，产品性能优异，广泛应用于新能源电动汽车、电机驱动、高频电源、感应加热等领域，拥有40多项自主创新专利，2019年获得上海市第一批国家级高新技术企业荣誉资质。",
     "valuation": {
       "amountCny": 225230000,
       "text": "约 2.25 亿元人民币",
       "asOf": "",
       "basis": "烯牛数据估值字段参考；未提供估值日期及投前/投后口径，不代表本次融资估值"
     },
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-18",
-    "fundingEventId": 1069667,
     "website": "http://www.lu-semi.com",
     "firmName": "上海陆芯电子科技有限公司",
     "foundedAt": "2017-05-09",
@@ -127994,18 +127987,18 @@ window.FINANCING_COMPANY_PROFILES = {
         "url": "https://vip.xiniudata.com"
       }
     ],
-    "status": "available"
-  },
-  "故人投资": {
-    "description": "故人投资是一家市场化综合投资平台，致力于通过市场化的资本运作，为制造业与产业园区提供资产优化、股权投资及供应链流转解决方案。其核心业务涵盖产业园升级改造、优质企业股权投资以及为实体企业提供投融资与合规管理等配套服务，旨在打通资产收购、资本注入与企业陪伴全链条，助力中小企业稳健发展。",
+    "status": "available",
     "products": [],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
     "fundingDate": "2026-12-18",
-    "fundingEventId": 1069665,
+    "fundingEventId": 1069667,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "故人投资": {
+    "description": "故人投资是一家市场化综合投资平台，致力于通过市场化的资本运作，为制造业与产业园区提供资产优化、股权投资及供应链流转解决方案。其核心业务涵盖产业园升级改造、优质企业股权投资以及为实体企业提供投融资与合规管理等配套服务，旨在打通资产收购、资本注入与企业陪伴全链条，助力中小企业稳健发展。",
+    "valuation": null,
     "website": "",
     "firmName": "故人（东莞）投资有限公司",
     "foundedAt": "2026-11-09",
@@ -128016,18 +128009,18 @@ window.FINANCING_COMPANY_PROFILES = {
         "url": "https://vip.xiniudata.com"
       }
     ],
-    "status": "available"
-  },
-  "天福投资": {
-    "description": "天福投资是一家投资控股平台，主要业务包括投资管理与资产管理；股权投资；经济与商务咨询服务；科技园的开发建设；科技园投资、物业管理等。",
+    "status": "available",
     "products": [],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
     "fundingDate": "2026-12-18",
-    "fundingEventId": 1069669,
+    "fundingEventId": 1069665,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "天福投资": {
+    "description": "天福投资是一家投资控股平台，主要业务包括投资管理与资产管理；股权投资；经济与商务咨询服务；科技园的开发建设；科技园投资、物业管理等。",
+    "valuation": null,
     "website": "",
     "firmName": "广西天福投资有限公司",
     "foundedAt": "2011-07-27",
@@ -128038,28 +128031,134 @@ window.FINANCING_COMPANY_PROFILES = {
         "url": "https://vip.xiniudata.com"
       }
     ],
-    "status": "available"
-  },
-  "环合盾": {
-    "description": "无烟管油烟净化器生产商",
+    "status": "available",
     "products": [],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069669,
     "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-19",
-    "fundingEventId": 1069663,
-    "website": "",
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "环合盾": {
+    "description": "环合盾是一家无烟管油烟净化器生产商，主营油烟净化一体机、无管道内循环油烟机、水循环净化烧烤车等环保设备，同时提供环保咨询、环境监测及整体净化解决方案，产品广泛应用于餐饮门店、企业食堂、商业综合体等场景。",
+    "valuation": null,
+    "website": "https://huanzhidun.com/",
     "firmName": "苏州环合盾环保科技有限公司",
-    "foundedAt": "",
-    "fetchedAt": "2026-12-20T07:33:32+08:00",
+    "foundedAt": "2025-06-23",
+    "fetchedAt": "2026-12-21T07:31:19+08:00",
     "sources": [
       {
         "name": "烯牛数据 · 公司资料与融资事件",
         "url": "https://vip.xiniudata.com"
       }
     ],
-    "status": "partial"
+    "status": "available",
+    "products": [],
+    "productsFetchedAt": "2026-12-20T07:33:32+08:00",
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-21T07:31:19+08:00",
+    "fundingDate": "2026-12-19",
+    "fundingEventId": 1069663,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "金蒙汇磁材料": {
+    "description": "包头市金蒙汇磁材料有限责任公司是一家磁性材料生产商，主要生产高性能烧结钕铁硼磁性材，应用于航天、通讯、汽车、电声器件、医疗器械等领域。",
+    "products": [],
+    "competitors": [
+      {
+        "name": "博瑞通磁业",
+        "description": "磁性材料生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "赣州天文磁业",
+        "description": "钕铁硼磁性材料生产经销商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "金鸡股份",
+        "description": "稀土永磁材料研发生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "苏州圆格",
+        "description": "3C磁性材料及组件供应商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "凌珂科技",
+        "description": "钕铁硼永磁材料研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "中科磁业",
+        "description": "永磁材料生产制造商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "鑫磊新材",
+        "description": "永磁材料研发生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "天宇磁业",
+        "description": "钕铁硼永磁材料等产品的生产和销售商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "盛金稀土",
+        "description": "稀土新材料生产商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "正海磁材",
+        "description": "高端稀土永磁材料及元器件研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069672,
+    "website": "http://www.btjmhc.com/cn/",
+    "firmName": "包头市金蒙汇磁材料有限责任公司",
+    "foundedAt": "2008-04-15",
+    "fetchedAt": "2026-12-21T07:31:03+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "marketFetchedAt": "2026-12-21T07:31:03+08:00"
+  },
+  "奉兴新材料": {
+    "description": "奉兴新材料是一家稀有金属萃取剂产业服务商，聚焦稀土萃取剂及特种有机萃取剂领域，产品体系覆盖多元化有机萃取剂品类，精准适配稀土分离、有色金属提取、化工提纯等多个领域需求，可广泛应用于镍、钴、铅、锌等金属的提取工艺，助力新能源、冶金等下游产业升级。",
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-18",
+    "fundingEventId": 1069673,
+    "website": "http://www.bsdxcl.cn",
+    "firmName": "江西奉兴新材料有限公司",
+    "foundedAt": "2011-10-11",
+    "fetchedAt": "2026-12-21T07:31:03+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "marketFetchedAt": "2026-12-21T07:31:03+08:00"
   }
 };
