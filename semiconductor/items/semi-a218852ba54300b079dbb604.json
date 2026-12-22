@@ -1,0 +1,759 @@
+{
+  "articleBody": "In our previous CES Innovation Awards® interview, we explored the potential of edge AI devices with the team behind UFS 5.0. This time, we turn our attention to LPDDR5X SOCAMM2, an honoree in the Computer Hardware & Components category that brings high performance and power efficiency to large-scale AI servers. LPDDR5X SOCAMM2 is a next-generation memory module that brings the low-power advantages of LPDDR, a technology originally developed for mobile devices, to high-performance AI servers. The module combines high bandwidth and power efficiency with a compact form factor that gives server manufacturers more flexibility in system design. We sat down with KyoungSun Kim (PL, DRAM Solution Team), Jay Oh (PL, Product Planning Team), DaeSik Yim (DRAM Design Team), Hong-Seung Yang (TL, DRAM Product Engineering Team), and Hyunbo Kim (PL, Application Engineering Team) to discuss everything from the product's inception and core technologies to the intense challenges faced during development and the future roadmap of memory technology. ▲ (From left) Hong-Seung Yang (TL), Jay Oh (PL), Hyunbo Kim (PL),KyoungSun Kim (PL), DaeSik Yim Q1. Congratulations on being named a CES 2027 Innovation Awards Honoree. Could you introduce LPDDR5X SOCAMM2 and explain its key strengths as AI server memory? KyoungSun Kim (PL): LPDDR5X SOCAMM2 is a next-generation AI server memory module built on the low-power LPDDR5X technology that has long been used in mobile devices. As AI models become more sophisticated and data volumes grow, a central challenge for AI servers is delivering high memory performance while reducing power consumption. LPDDR5X SOCAMM2 was engineered to address both demands. It delivers up to 153.6 GB/s of bandwidth per module and more than 70% higher power efficiency than conventional DDR5 RDIMMs. This combination helps AI servers process large datasets faster and more efficiently. ▲ Samsung’s LPDDR5X SOCAMM2, CES Innovation Awards Honoree Q2. LPDDR has traditionally been used in mobile devices. What motivated you to bring it to high-performance AI servers, and how did LPDDR5X SOCAMM2 development begin? Jay Oh (PL): As AI technology evolves, server memory needs to keep pace. DDR-based RDIMMs have historically been the standard for general-purpose servers. As AI servers scale, designers need to consider power consumption, thermal management and space inside the server alongside memory performance and capacity. We saw an opportunity to bring LPDDR’s proven power efficiency to servers. Server performance requirements and operating environments differ significantly from those of mobile devices, so we needed a new form factor designed specifically for AI servers. That challenge became the starting point for LPDDR5X SOCAMM2. ▲ Jay Oh (PL), Product Planning Team Q3. LPDDR5X SOCAMM2 looks and feels quite different from the widely used RDIMMs in current servers. Why did you choose this new form factor, and what benefits does it provide to actual server systems? KyoungSun Kim (PL): The most significant differences are in the module size and the mounting method. LPDDR5X SOCAMM2 is designed to be approximately 70% smaller than a standard DDR5 RDIMM, and unlike RDIMMs that are installed vertically, we adopted a horizontal mounting structure. This design isn't just about saving space; it's about maximizing the efficient use of the limited internal volume of a server. In AI servers, where high-performance components are densely packed, spatial efficiency and cooling are critical. The low-profile horizontal structure enhances space utilization and ensures smooth airflow. ▲ LPDDR5X SOCAMM2: Optimized design for AI infrastructure Additionally, while traditional RDIMM configurations often require multiple individual heatsinks, LPDDR5X SOCAMM2 allows for the use of a single main heatsink, simplifying the cooling architecture and improving cooling efficiency. Furthermore, whereas conventional LPDDR is typically soldered directly to the motherboard - making it difficult to replace or upgrade – LPDDR5X SOCAMM2 is designed as a detachable module. This allows users to replace or upgrade memory modules without changing the motherboard, significantly improving maintenance convenience. In short, this form factor is a comprehensive design choice that balances space, cooling, and serviceability. ▲ KyoungSun Kim (PL), DRAM Solution Team Q4. It is impressive that LPDDR5X SOCAMM2 achieves both high bandwidth and high-power efficiency. What are the core technologies behind this performance, and what was your main focus during development? DaeSik Yim: Our priority was to deliver data to the AI accelerator as quickly and efficiently as possible. Even a powerful accelerator can be limited if memory cannot supply data fast enough. At the same time, a sharp increase in power consumption at higher data rates can reduce the overall efficiency of the server. To balance these needs, LPDDR5X SOCAMM2 leverages the high-speed capabilities of LPDDR5X while maintaining ultra-low power consumption through several key innovations: To ensure high-speed data transmission, we applied 4-phase self-calibration1 to automatically correct phase skew2 between internal signals. This allowed us to reduce variability by up to 33.7% compared to the previous generation.3 ▲ Self-calibration process ▲ Skew distribution before and after self-calibration We also implemented an AC-coupled scheme4 to widen the I/O margin, ensuring stable operation even if minor timing or voltage errors occur during read/write cycles. This enabled us to achieve a stable data rate of 10.7 Gbps in a single 24 GB LPDDR5X package. ▲ Signal quality with and without AC-coupled techniques To mitigate power consumption during high-speed operations, we integrated low-level swing (LLS)5 technology, which reduced the data bus operating voltage6 from 1.05 V to 0.7 V. Additionally, we optimized the temperature-based refresh7 policy for server environments, reducing total system power consumption by 6%.8 Our achievement lies in not just making a 'faster' memory, but a memory that effectively supports the unique performance demands of AI systems. ▲ DaeSik Yim, DRAM Design Team Q5. What was the biggest technical hurdle in developing LPDDR5X SOCAMM2, and how did you overcome it? Were there any moments that stood out? Hyunbo Kim (PL): In new product development, the reality of implementation often diverges from the initial design assumptions. For LPDDR5X SOCAMM2, verifying signal integrity, thermal management, and mounting reliability for a server-grade product was incredibly demanding. The biggest obstacle was the complete lack of an existing mounting platform to test the module. To overcome this, we took a proactive approach by utilizing existing mobile SoCs and client PC CPU boards, then designing custom circuits and rerouting signals to build our own proprietary evaluation platform. Successfully verifying LPDDR5X SOCAMM2's operation on these modified boards was a major milestone. The expertise we gained in building such platforms will be a vital asset for our future next-generation memory developments. Hong-Seung Yang (TL): Our greatest challenge was balancing the two conflicting goals of 'increasing productivity' and 'ensuring high quality.' To solve this, we focused on optimizing tests through low-power design and verification methodologies tailored for server applications. Rather than simply extending test times in the MBT9 and LFT10 processes, we used data-driven analysis to derive optimal test durations, simultaneously improving production efficiency and reliability. Furthermore, to counter the unpredictable defect risks associated with AI workloads, we combined real-time monitoring with accelerated modeling to establish a system for early detection of anomalies in process data. We also analyzed deep degradation mechanisms like HCI11 and TDDB12 during the development stage to incorporate these findings into process optimization. By shifting our focus from 'reactive measures' to 'proactive prevention,' we were able to achieve a much higher level of product maturity. ▲ (From left) Hyunbo Kim (PL), Application Engineering Team,Hong-Seung Yang (TL), DRAM Product Engineering Team Q6. No matter how great the technology, its value is defined by the impact it has on customers. What value does LPDDR5X SOCAMM2 provide to AI platforms and server systems, and what changes do you expect it to bring to the broader AI industry? Jay Oh (PL): The value of LPDDR5X SOCAMM2 comes from how effectively an AI system can use its performance. Every AI platform has different processor configurations and memory requirements, so memory needs to be optimized for each platform. For AI platform developers, LPDDR5X SOCAMM2 helps balance system performance and power efficiency. For server manufacturers, it offers design flexibility to meet different system requirements. For data center operators, it can help reduce power and cooling demands, making it easier to operate and scale AI infrastructure efficiently. As AI continues to evolve, we hope LPDDR5X SOCAMM2 will help improve the efficiency of AI infrastructure worldwide. ▲ (From left) Hong-Seung Yang (TL), Hyunbo Kim (PL), Jay Oh (PL),KyoungSun Kim (PL), DaeSik Yim In this session, we explored the core technologies and the development journey of LPDDR5X SOCAMM2 — a solution that has successfully extended the low-power benefits of mobile memory into the AI server domain. LPDDR5X SOCAMM2 is opening new possibilities by enhancing both the performance and power efficiency of AI infrastructure through its innovative design. * The contents of this blog are provided for informational purposes only. No representation or warranty (whether express or implied) is made by Samsung or any of its affiliates and their respective officers, advisers, agents, or employees (collectively, \"Samsung\") as to the accuracy, reasonableness or completeness of the information, statements, opinions, or matters contained in this blog, and they are provided on an \"AS IS\" basis. * Samsung will not be responsible for any damages arising out of the use of, or otherwise relating to, the contents of this blog. Nothing in this blog grants you any license or rights in or to information, materials, or contents provided in this blog, or any other intellectual property. * The contents of this blog may also include forward looking statements. Forward looking statements are not guarantees of future performance and that the actual developments of Samsung, the market, or the industry in which Samsung operates may differ materially from those made or suggested by the forward-looking statements contained in this blog. * All product specifications and performance data included in this article reflect internal test results and are subject to variations by user's system configurations. Actual performance may vary depending on use conditions and environment. * Test results do not guarantee future performance under such test conditions, and the actual throughput or performance that any user will experience may vary depending upon many factors. * All images shown are provided for illustrative purposes only and may not be an exact representation of the products. * All design, features and specifications represented herein may change without notice. * For further details on product specifications, please contact the sales representative of your region. https://semiconductor.samsung.com/about-us/global-network/sales-network",
+  "articleBodyZh": "[CES Innovation Awards® 2027 Honoree] LPDDR5X SOCAMM2：一款由低功耗移动内存驱动的紧凑型AI服务器模块\n\n2026年12月22日\n\n音频 播放\n\n下载\n\n分享 打开\n\n打印\n\n添加为Google首选来源\n\n在上一期CES Innovation Awards®访谈中，我们与UFS 5.0背后的团队一起探讨了边缘AI设备的潜力。这一次，我们将目光转向LPDDR5X SOCAMM2——一款计算机硬件与组件类别的获奖产品，它为大规模AI服务器带来了高性能与高能效。\n\nLPDDR5X SOCAMM2是一款下一代内存模块，它将LPDDR（最初为移动设备开发的技术）的低功耗优势带到了高性能AI服务器中。该模块将高带宽与高能效相结合，并采用紧凑的外形尺寸，为服务器制造商在系统设计上提供了更大的灵活性。\n\n我们与KyoungSun Kim（PL，DRAM解决方案团队）、Jay Oh（PL，产品规划团队）、DaeSik Yim（DRAM设计团队）、Hong-Seung Yang（TL，DRAM产品工程团队）以及Hyunbo Kim（PL，应用工程团队）进行了座谈，讨论了从产品构思、核心技术到开发过程中面临的严峻挑战以及内存技术未来路线图等方方面面。\n\nQ1. 恭喜贵公司荣获CES 2027 Innovation Awards Honoree。能否介绍一下LPDDR5X SOCAMM2，并说明其作为AI服务器内存的关键优势？\n\nKyoungSun Kim（PL）：LPDDR5X SOCAMM2是一款基于低功耗LPDDR5X技术的下一代AI服务器内存模块，该技术长期用于移动设备。随着AI模型日益复杂、数据量不断增长，AI服务器面临的核心挑战是在降低功耗的同时提供高内存性能。LPDDR5X SOCAMM2正是为同时满足这两项需求而设计的。它每个模块可提供高达153.6 GB/s的带宽，能效比传统DDR5 RDIMM高出70%以上。这一组合有助于AI服务器更快、更高效地处理大型数据集。\n\nQ2. LPDDR传统上用于移动设备。是什么促使你们将其引入高性能AI服务器，LPDDR5X SOCAMM2的开发又是如何开始的？\n\nJay Oh（PL）：随着AI技术的发展，服务器内存需要跟上步伐。基于DDR的RDIMM历来是通用服务器的标准配置。随着AI服务器规模扩大，设计人员除了要考虑内存性能和容量，还需要考虑功耗、热管理以及服务器内部空间。我们看到了将LPDDR久经验证的能效优势引入服务器的机会。服务器的性能要求和运行环境与移动设备存在显著差异，因此我们需要一种专为AI服务器设计的新外形尺寸。这一挑战成为LPDDR5X SOCAMM2开发的起点。\n\nQ3. LPDDR5X SOCAMM2的外观和手感与当前服务器中广泛使用的RDIMM有很大不同。你们为什么选择这种新外形尺寸，它为实际服务器系统带来了哪些好处？\n\nKyoungSun Kim（PL）：最显著的差异在于模块尺寸和安装方式。LPDDR5X SOCAMM2的设计尺寸比标准DDR5 RDIMM小约70%，并且不同于垂直安装的RDIMM，我们采用了水平安装结构。这种设计不仅仅是为了节省空间，更是为了最大限度地高效利用服务器有限的内部容积。在AI服务器中，高性能组件密集排列，空间效率和散热至关重要。低矮的水平结构提高了空间利用率，并确保气流顺畅。\n\n此外，传统RDIMM配置通常需要多个独立散热器，而LPDDR5X SOCAMM2允许使用单个主散热器，从而简化散热架构并提高散热效率。此外，传统LPDDR通常直接焊接在主板上，难以更换或升级，而LPDDR5X SOCAMM2被设计为可拆卸模块。这使用户无需更换主板即可更换或升级内存模块，显著提升了维护便利性。简而言之，这种外形规格是一种兼顾空间、散热和可维护性的综合设计选择。\n\nQ4. LPDDR5X SOCAMM2同时实现高带宽和高能效，令人印象深刻。这一性能背后的核心技术是什么？开发过程中你们的主要关注点是什么？\n\nDaeSik Yim：我们的首要任务是以尽可能快的速度和尽可能高的效率将数据传输到AI加速器。即使加速器性能强大，如果内存无法足够快地提供数据，其性能也会受到限制。同时，在更高数据速率下功耗急剧上升，可能会降低服务器的整体效率。\n\n为了平衡这些需求，LPDDR5X SOCAMM2利用LPDDR5X的高速能力，同时通过多项关键创新保持超低功耗：\n\n为确保高速数据传输，我们采用了4相自校准1，以自动校正内部信号之间的相位偏差2。这使我们能够将变异性较上一代降低多达33.7%。3\n\n我们还采用了交流耦合方案4来拓宽I/O裕量，确保即使在读/写周期中出现轻微时序或电压误差时也能稳定运行。这使我们能够在单个24 GB LPDDR5X封装中实现10.7 Gbps的稳定数据速率。\n\n为降低高速运行期间的功耗，我们集成了低电平摆幅（LLS）5技术，将数据总线工作电压6从1.05 V降至0.7 V。此外，我们针对服务器环境优化了基于温度的刷新7策略，使系统总功耗降低6%。8\n\n我们的成就在于不仅打造了“更快”的内存，更打造了能够有效支持AI系统独特性能需求的内存。\n\nQ5. 开发LPDDR5X SOCAMM2过程中最大的技术障碍是什么？你们是如何克服的？有没有哪些时刻令人印象深刻？\n\nHyunbo Kim（PL）：在新产品开发中，实际实现往往与最初的设计假设存在偏差。对于LPDDR5X SOCAMM2而言，验证服务器级产品的信号完整性、热管理和安装可靠性要求极高。最大的障碍是完全缺乏可用于测试该模块的现成安装平台。\n\n为克服这一障碍，我们采取了主动策略，利用现有的移动SoC和客户端PC CPU主板，然后设计定制电路并重新布线信号，构建了我们自己的专有评估平台。在这些改造后的主板上成功验证LPDDR5X SOCAMM2的运行是一个重要里程碑。我们在构建此类平台过程中获得的专业知识，将成为未来下一代内存开发的重要资产。\n\nHong-Seung Yang（TL）：我们最大的挑战是平衡“提高生产率”和“确保高质量”这两个相互冲突的目标。为解决这一问题，我们专注于通过针对服务器应用量身定制的低功耗设计和验证方法学来优化测试。我们没有简单地在MBT9和LFT10流程中延长测试时间，而是利用数据驱动分析来确定最佳测试时长，同时提高生产效率和可靠性。\n\n此外，为应对与AI工作负载相关的不可预测的缺陷风险，我们将实时监控与加速建模相结合，建立了一套用于早期检测工艺数据异常的系统。我们还在开发阶段分析了HCI11和TDDB12等深层退化机制，并将这些发现纳入工艺优化。通过将重点从“被动应对”转向“主动预防”，我们得以实现更高水平的产品成熟度。\n\nQ6. 无论技术多么出色，其价值都由它对客户产生的影响来定义。LPDDR5X SOCAMM2为AI平台和服务器系统提供了什么价值，您预计它将为更广泛的AI行业带来哪些变化？\n\nJay Oh（PL）：LPDDR5X SOCAMM2的价值在于AI系统能够多有效地利用其性能。每个AI平台都有不同的处理器配置和内存需求，因此内存需要针对每个平台进行优化。对于AI平台开发者而言，LPDDR5X SOCAMM2有助于平衡系统性能与能效。对于服务器制造商而言，它提供了设计灵活性，以满足不同的系统需求。对于数据中心运营商而言，它有助于降低功耗和冷却需求，使AI基础设施的运营和扩展更加高效。随着AI的持续演进，我们希望LPDDR5X SOCAMM2能够帮助提升全球AI基础设施的效率。\n\n在本期内容中，我们探讨了LPDDR5X SOCAMM2的核心技术及其开发历程——这一解决方案成功地将移动内存的低功耗优势延伸到了AI服务器领域。LPDDR5X SOCAMM2通过其创新设计提升了AI基础设施的性能和能效，正在开辟新的可能性。\n\n* 本博客内容仅供参考。Samsung及其任何关联公司及其各自的高管、顾问、代理或员工（统称“Samsung”）均不对本博客所含信息、陈述、观点或事项的准确性、合理性或完整性作出任何明示或暗示的陈述或保证，且相关内容均按“现状”提供。\n\n* Samsung不对因使用本博客内容或以其他方式与本博客内容相关而产生的任何损害承担责任。本博客中的任何内容均不授予您对本博客所提供的信息、材料或内容的任何许可或权利，也不授予任何其他知识产权。\n\n* 本博客内容还可能包含前瞻性陈述。前瞻性陈述并非对未来业绩的保证，Samsung、市场或Samsung所处行业的实际发展可能与本博客所载前瞻性陈述中作出或暗示的内容存在重大差异。\n\n* 本文包含的所有产品规格和性能数据均反映内部测试结果，并可能因用户系统配置而有所不同。实际性能可能因使用条件和环境而异。\n\n* 测试结果并不保证在此类测试条件下的未来性能，任何用户实际体验到的吞吐量或性能可能因多种因素而异。\n\n* 所示所有图片仅供参考，可能并非产品的准确呈现。\n\n* 本文所述的所有设计、功能和规格如有变更，恕不另行通知。\n\n* 有关产品规格的更多详情，请联系您所在地区的销售代表。https://semiconductor.samsung.com/about-us/global-network/sales-network\n\n4相自校准：一种自动校正四个时钟信号之间时序偏差的技术。↩︎\n\n相位偏斜：半导体内部信号以与预期略有不同的间隔传输的现象。↩︎\n\n对比基准：在室温和1.05 V代表性电压下，与上一代（1a）相比。↩︎\n\n交流耦合方案：一种阻断直流分量、仅传输信号交流分量的电路技术。↩︎\n\n低电平摆幅（LLS）：一种通过最小化数据传输期间的电压摆幅来降低功耗的电路技术。↩︎\n\n数据总线工作电压：半导体元件之间传输数据的电路正常工作所需的电压。↩︎\n\n刷新：定期恢复DRAM中的电荷以防止数据丢失的操作。↩︎\n\n对比基准：在室温和1.05 V代表性电压下，与上一代（1a）相比。↩︎\n\nMBT（监控老化测试）：一种在施加加速应力（高温/高压）的同时监控电学特性以检测潜在缺陷的方法。↩︎\n\nLFT（低频测试）：一种通过以相对较低的频率运行器件来验证基本功能和电学特性的流程。↩︎\n\nHCI（热载流子注入）：一种高能电子损伤半导体器件、导致性能退化的退化现象。↩︎\n\nTDDB（经时介电击穿）：一种累积电压应力最终导致绝缘层失效的退化现象。↩︎\n\n下载\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl1.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl2.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl3.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl4.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl5.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl6.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl7.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl8.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl9.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl10.jpg\n\n未找到文件\n\n复制文本\n\n下载文件\n\n已复制到剪贴板\n\n分享\n\n关闭\n\nX\n\nFacebook\n\nLinkedIn\n\nTumblr\n\n电子邮件\n\nWhatsApp\n\n复制链接",
+  "articleContent": {
+    "languages": {
+      "original": {
+        "blocks": [
+          {
+            "level": 2,
+            "text": "[CES Innovation Awards® 2027 Honoree] LPDDR5X SOCAMM2: A Compact AI Server Module Powered by Low-Power Mobile Memory",
+            "type": "heading"
+          },
+          {
+            "text": "on December 22, 2026",
+            "type": "paragraph"
+          },
+          {
+            "text": "AUDIO Play",
+            "type": "paragraph"
+          },
+          {
+            "items": [
+              "Download",
+              "Share open",
+              "Print"
+            ],
+            "ordered": false,
+            "type": "list"
+          },
+          {
+            "text": "Add as preferred\nsource on Google",
+            "type": "paragraph"
+          },
+          {
+            "text": "In our previous CES Innovation Awards® interview, we explored the potential of edge AI devices with the team behind UFS 5.0. This time, we turn our attention to LPDDR5X SOCAMM2, an honoree in the Computer Hardware & Components category that brings high performance and power efficiency to large-scale AI servers.",
+            "type": "paragraph"
+          },
+          {
+            "text": "LPDDR5X SOCAMM2 is a next-generation memory module that brings the low-power advantages of LPDDR, a technology originally developed for mobile devices, to high-performance AI servers. The module combines high bandwidth and power efficiency with a compact form factor that gives server manufacturers more flexibility in system design.",
+            "type": "paragraph"
+          },
+          {
+            "text": "We sat down with KyoungSun Kim (PL, DRAM Solution Team), Jay Oh (PL, Product Planning Team), DaeSik Yim (DRAM Design Team), Hong-Seung Yang (TL, DRAM Product Engineering Team), and Hyunbo Kim (PL, Application Engineering Team) to discuss everything from the product’s inception and core technologies to the intense challenges faced during development and the future roadmap of memory technology.",
+            "type": "paragraph"
+          },
+          {
+            "alt": "(From left) Hong-Seung Yang (TL), Jay Oh (PL), Hyunbo Kim (PL), KyoungSun Kim (PL), DaeSik Yim",
+            "caption": "▲ (From left) Hong-Seung Yang (TL), Jay Oh (PL), Hyunbo Kim (PL), KyoungSun Kim (PL), DaeSik Yim",
+            "height": 561,
+            "src": "semiconductor/media/32e0fd99795da636f9c5a8fc60477099d7e2c62fa7957209fd5157573d9cf6aa.jpg",
+            "type": "image",
+            "width": 1000
+          },
+          {
+            "level": 2,
+            "text": "Q1. Congratulations on being named a CES 2027 Innovation Awards Honoree. Could you introduce LPDDR5X SOCAMM2 and explain its key strengths as AI server memory?",
+            "type": "heading"
+          },
+          {
+            "text": "KyoungSun Kim (PL): LPDDR5X SOCAMM2 is a next-generation AI server memory module built on the low-power LPDDR5X technology that has long been used in mobile devices. As AI models become more sophisticated and data volumes grow, a central challenge for AI servers is delivering high memory performance while reducing power consumption. LPDDR5X SOCAMM2 was engineered to address both demands. It delivers up to 153.6 GB/s of bandwidth per module and more than 70% higher power efficiency than conventional DDR5 RDIMMs. This combination helps AI servers process large datasets faster and more efficiently.",
+            "type": "paragraph"
+          },
+          {
+            "alt": "▲ Samsung’s LPDDR5X SOCAMM2, CES Innovation Awards Honoree",
+            "caption": "▲ Samsung’s LPDDR5X SOCAMM2, CES Innovation Awards Honoree",
+            "height": 449,
+            "src": "semiconductor/media/1ad652a2d9e745026d530115b4099c1ada661ecc1e2008bf617f3aa46172e3ac.jpg",
+            "type": "image",
+            "width": 1000
+          },
+          {
+            "level": 2,
+            "text": "Q2. LPDDR has traditionally been used in mobile devices. What motivated you to bring it to high-performance AI servers, and how did LPDDR5X SOCAMM2 development begin?",
+            "type": "heading"
+          },
+          {
+            "text": "Jay Oh (PL): As AI technology evolves, server memory needs to keep pace. DDR-based RDIMMs have historically been the standard for general-purpose servers. As AI servers scale, designers need to consider power consumption, thermal management and space inside the server alongside memory performance and capacity. We saw an opportunity to bring LPDDR’s proven power efficiency to servers. Server performance requirements and operating environments differ significantly from those of mobile devices, so we needed a new form factor designed specifically for AI servers. That challenge became the starting point for LPDDR5X SOCAMM2.",
+            "type": "paragraph"
+          },
+          {
+            "alt": "Jay Oh (PL), Product Planning Team",
+            "caption": "▲ Jay Oh (PL), Product Planning Team",
+            "height": 561,
+            "src": "semiconductor/media/fa426e61a7e13e88a772370d0863a89fcc45727aecded18bd4e2db003c8f997e.jpg",
+            "type": "image",
+            "width": 1000
+          },
+          {
+            "level": 2,
+            "text": "Q3. LPDDR5X SOCAMM2 looks and feels quite different from the widely used RDIMMs in current servers. Why did you choose this new form factor, and what benefits does it provide to actual server systems?",
+            "type": "heading"
+          },
+          {
+            "text": "KyoungSun Kim (PL): The most significant differences are in the module size and the mounting method. LPDDR5X SOCAMM2 is designed to be approximately 70% smaller than a standard DDR5 RDIMM, and unlike RDIMMs that are installed vertically, we adopted a horizontal mounting structure. This design isn’t just about saving space; it’s about maximizing the efficient use of the limited internal volume of a server. In AI servers, where high-performance components are densely packed, spatial efficiency and cooling are critical. The low-profile horizontal structure enhances space utilization and ensures smooth airflow.",
+            "type": "paragraph"
+          },
+          {
+            "alt": "LPDDR5X SOCAMM2: Optimized design for AI infrastructure",
+            "caption": "▲ LPDDR5X SOCAMM2: Optimized design for AI infrastructure",
+            "height": 616,
+            "src": "semiconductor/media/43eaf0567ac34e06eb71f01e560c8a36e23d3c22d914b49482dc74a76bfd4a01.jpg",
+            "type": "image",
+            "width": 1000
+          },
+          {
+            "text": "Additionally, while traditional RDIMM configurations often require multiple individual heatsinks, LPDDR5X SOCAMM2 allows for the use of a single main heatsink, simplifying the cooling architecture and improving cooling efficiency. Furthermore, whereas conventional LPDDR is typically soldered directly to the motherboard – making it difficult to replace or upgrade – LPDDR5X SOCAMM2 is designed as a detachable module. This allows users to replace or upgrade memory modules without changing the motherboard, significantly improving maintenance convenience. In short, this form factor is a comprehensive design choice that balances space, cooling, and serviceability.",
+            "type": "paragraph"
+          },
+          {
+            "alt": "KyoungSun Kim (PL), DRAM Solution Team",
+            "caption": "▲ KyoungSun Kim (PL), DRAM Solution Team",
+            "height": 561,
+            "src": "semiconductor/media/f6ba00738251be2a4b76b2277503a342baf6f972444bec2ac619eaccbf1158dd.jpg",
+            "type": "image",
+            "width": 1000
+          },
+          {
+            "level": 2,
+            "text": "Q4. It is impressive that LPDDR5X SOCAMM2 achieves both high bandwidth and high-power efficiency. What are the core technologies behind this performance, and what was your main focus during development?",
+            "type": "heading"
+          },
+          {
+            "text": "DaeSik Yim: Our priority was to deliver data to the AI accelerator as quickly and efficiently as possible. Even a powerful accelerator can be limited if memory cannot supply data fast enough. At the same time, a sharp increase in power consumption at higher data rates can reduce the overall efficiency of the server.",
+            "type": "paragraph"
+          },
+          {
+            "text": "To balance these needs, LPDDR5X SOCAMM2 leverages the high-speed capabilities of LPDDR5X while maintaining ultra-low power consumption through several key innovations:",
+            "type": "paragraph"
+          },
+          {
+            "text": "To ensure high-speed data transmission, we applied 4-phase self-calibration1 to automatically correct phase skew2 between internal signals. This allowed us to reduce variability by up to 33.7% compared to the previous generation.3",
+            "type": "paragraph"
+          },
+          {
+            "alt": "Self-calibration process",
+            "caption": "▲ Self-calibration process",
+            "height": 851,
+            "src": "semiconductor/media/b668e362c79c2bb1248ed5c323f7992295247fab2dcf89057f8576ca57bd6054.jpg",
+            "type": "image",
+            "width": 1000
+          },
+          {
+            "alt": "Skew distribution before and after self-calibration",
+            "caption": "▲ Skew distribution before and after self-calibration",
+            "height": 388,
+            "src": "semiconductor/media/94dad2e3a1d2b78f4202506b87c6f24481f85b83fcaba15fd714831f609fa819.jpg",
+            "type": "image",
+            "width": 1000
+          },
+          {
+            "text": "We also implemented an AC-coupled scheme4 to widen the I/O margin, ensuring stable operation even if minor timing or voltage errors occur during read/write cycles. This enabled us to achieve a stable data rate of 10.7 Gbps in a single 24 GB LPDDR5X package.",
+            "type": "paragraph"
+          },
+          {
+            "alt": "Signal quality with and without AC-coupled techniques",
+            "caption": "▲ Signal quality with and without AC-coupled techniques",
+            "height": 375,
+            "src": "semiconductor/media/7afdd7535b7e6d9a45516c73a787fe8b456bce7c3fece4665a983e64d7cb1f49.jpg",
+            "type": "image",
+            "width": 1000
+          },
+          {
+            "text": "To mitigate power consumption during high-speed operations, we integrated low-level swing (LLS)5 technology, which reduced the data bus operating voltage6 from 1.05 V to 0.7 V. Additionally, we optimized the temperature-based refresh7 policy for server environments, reducing total system power consumption by 6%.8",
+            "type": "paragraph"
+          },
+          {
+            "text": "Our achievement lies in not just making a ‘faster’ memory, but a memory that effectively supports the unique performance demands of AI systems.",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "Q5. What was the biggest technical hurdle in developing LPDDR5X SOCAMM2, and how did you overcome it? Were there any moments that stood out?",
+            "type": "heading"
+          },
+          {
+            "text": "Hyunbo Kim (PL): In new product development, the reality of implementation often diverges from the initial design assumptions. For LPDDR5X SOCAMM2, verifying signal integrity, thermal management, and mounting reliability for a server-grade product was incredibly demanding. The biggest obstacle was the complete lack of an existing mounting platform to test the module.",
+            "type": "paragraph"
+          },
+          {
+            "text": "To overcome this, we took a proactive approach by utilizing existing mobile SoCs and client PC CPU boards, then designing custom circuits and rerouting signals to build our own proprietary evaluation platform. Successfully verifying LPDDR5X SOCAMM2’s operation on these modified boards was a major milestone. The expertise we gained in building such platforms will be a vital asset for our future next-generation memory developments.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Hong-Seung Yang (TL): Our greatest challenge was balancing the two conflicting goals of ‘increasing productivity’ and ‘ensuring high quality.’ To solve this, we focused on optimizing tests through low-power design and verification methodologies tailored for server applications. Rather than simply extending test times in the MBT9 and LFT10 processes, we used data-driven analysis to derive optimal test durations, simultaneously improving production efficiency and reliability.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Furthermore, to counter the unpredictable defect risks associated with AI workloads, we combined real-time monitoring with accelerated modeling to establish a system for early detection of anomalies in process data. We also analyzed deep degradation mechanisms like HCI11 and TDDB12 during the development stage to incorporate these findings into process optimization. By shifting our focus from ‘reactive measures’ to ‘proactive prevention,’ we were able to achieve a much higher level of product maturity.",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "Q6. No matter how great the technology, its value is defined by the impact it has on customers. What value does LPDDR5X SOCAMM2 provide to AI platforms and server systems, and what changes do you expect it to bring to the broader AI industry?",
+            "type": "heading"
+          },
+          {
+            "text": "Jay Oh (PL): The value of LPDDR5X SOCAMM2 comes from how effectively an AI system can use its performance. Every AI platform has different processor configurations and memory requirements, so memory needs to be optimized for each platform. For AI platform developers, LPDDR5X SOCAMM2 helps balance system performance and power efficiency. For server manufacturers, it offers design flexibility to meet different system requirements. For data center operators, it can help reduce power and cooling demands, making it easier to operate and scale AI infrastructure efficiently. As AI continues to evolve, we hope LPDDR5X SOCAMM2 will help improve the efficiency of AI infrastructure worldwide.",
+            "type": "paragraph"
+          },
+          {
+            "text": "In this session, we explored the core technologies and the development journey of LPDDR5X SOCAMM2 — a solution that has successfully extended the low-power benefits of mobile memory into the AI server domain. LPDDR5X SOCAMM2 is opening new possibilities by enhancing both the performance and power efficiency of AI infrastructure through its innovative design.",
+            "type": "paragraph"
+          },
+          {
+            "level": 4,
+            "text": "* The contents of this blog are provided for informational purposes only. No representation or warranty (whether express or implied) is made by Samsung or any of its affiliates and their respective officers, advisers, agents, or employees (collectively, “Samsung”) as to the accuracy, reasonableness or completeness of the information, statements, opinions, or matters contained in this blog, and they are provided on an “AS IS” basis.",
+            "type": "heading"
+          },
+          {
+            "level": 4,
+            "text": "* Samsung will not be responsible for any damages arising out of the use of, or otherwise relating to, the contents of this blog. Nothing in this blog grants you any license or rights in or to information, materials, or contents provided in this blog, or any other intellectual property.",
+            "type": "heading"
+          },
+          {
+            "level": 4,
+            "text": "* The contents of this blog may also include forward looking statements. Forward looking statements are not guarantees of future performance and that the actual developments of Samsung, the market, or the industry in which Samsung operates may differ materially from those made or suggested by the forward-looking statements contained in this blog.",
+            "type": "heading"
+          },
+          {
+            "level": 4,
+            "text": "* All product specifications and performance data included in this article reflect internal test results and are subject to variations by user’s system configurations. Actual performance may vary depending on use conditions and environment.",
+            "type": "heading"
+          },
+          {
+            "level": 4,
+            "text": "* Test results do not guarantee future performance under such test conditions, and the actual throughput or performance that any user will experience may vary depending upon many factors.",
+            "type": "heading"
+          },
+          {
+            "level": 4,
+            "text": "* All images shown are provided for illustrative purposes only and may not be an exact representation of the products.",
+            "type": "heading"
+          },
+          {
+            "level": 4,
+            "text": "* All design, features and specifications represented herein may change without notice.",
+            "type": "heading"
+          },
+          {
+            "level": 4,
+            "text": "* For further details on product specifications, please contact the sales representative of your region. https://semiconductor.samsung.com/about-us/global-network/sales-network",
+            "type": "heading"
+          },
+          {
+            "items": [
+              "4-phase self-calibration: A technology that self-corrects timing deviations between four clock signals. ↩︎",
+              "Phase skew: The phenomenon where internal semiconductor signals are delivered at slightly different intervals than intended. ↩︎",
+              "Comparison basis: Compared to the previous generation (1a) at room temperature and a representative voltage of 1.05 V. ↩︎",
+              "AC-coupled scheme: A circuit technology that blocks DC components and transmits only AC components of a signal. ↩︎",
+              "Low-level swing (LLS): A circuit technology that reduces power consumption by minimizing the voltage swing during data transmission. ↩︎",
+              "Data bus operating voltage: The voltage required for the circuit that transfers data between semiconductor components to function normally. ↩︎",
+              "Refresh: The periodic operation of restoring charge in DRAM to prevent data loss. ↩︎",
+              "Comparison basis: Compared to the previous generation (1a) at room temperature and a representative voltage of 1.05 V. ↩︎",
+              "MBT (monitoring burn-in test): A method that applies accelerated stress (high temperature/voltage) while monitoring electrical characteristics to detect latent defects. ↩︎",
+              "LFT (low frequency test): A process that verifies basic functions and electrical characteristics by operating the device at relatively low frequencies. ↩︎",
+              "HCI (hot carrier injection): A degradation phenomenon where high-energy electrons damage the semiconductor device, degrading performance. ↩︎",
+              "TDDB (time-dependent dielectric breakdown): A degradation phenomenon where cumulative voltage stress causes the insulating layer to eventually fail. ↩︎"
+            ],
+            "ordered": false,
+            "type": "list"
+          },
+          {
+            "level": 2,
+            "text": "Download",
+            "type": "heading"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl1.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl2.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl3.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl4.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl5.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl6.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl7.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl8.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl9.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl10.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "No files found",
+            "type": "paragraph"
+          },
+          {
+            "text": "Copy text\n\nDownload files",
+            "type": "paragraph"
+          },
+          {
+            "text": "Copied to clipboard",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "Share",
+            "type": "heading"
+          },
+          {
+            "text": "Close",
+            "type": "paragraph"
+          },
+          {
+            "text": "X",
+            "type": "paragraph"
+          },
+          {
+            "text": "Facebook",
+            "type": "paragraph"
+          },
+          {
+            "text": "LinkedIn",
+            "type": "paragraph"
+          },
+          {
+            "text": "Tumblr",
+            "type": "paragraph"
+          },
+          {
+            "text": "e-mail",
+            "type": "paragraph"
+          },
+          {
+            "text": "WhatsApp",
+            "type": "paragraph"
+          },
+          {
+            "text": "Copy link",
+            "type": "paragraph"
+          }
+        ],
+        "label": "English"
+      },
+      "zh": {
+        "blocks": [
+          {
+            "level": 2,
+            "text": "[CES Innovation Awards® 2027 Honoree] LPDDR5X SOCAMM2：一款由低功耗移动内存驱动的紧凑型AI服务器模块",
+            "type": "heading"
+          },
+          {
+            "text": "2026年12月22日",
+            "type": "paragraph"
+          },
+          {
+            "text": "音频 播放",
+            "type": "paragraph"
+          },
+          {
+            "items": [
+              "下载",
+              "分享 打开",
+              "打印"
+            ],
+            "ordered": false,
+            "type": "list"
+          },
+          {
+            "text": "添加为Google首选来源",
+            "type": "paragraph"
+          },
+          {
+            "text": "在上一期CES Innovation Awards®访谈中，我们与UFS 5.0背后的团队一起探讨了边缘AI设备的潜力。这一次，我们将目光转向LPDDR5X SOCAMM2——一款计算机硬件与组件类别的获奖产品，它为大规模AI服务器带来了高性能与高能效。",
+            "type": "paragraph"
+          },
+          {
+            "text": "LPDDR5X SOCAMM2是一款下一代内存模块，它将LPDDR（最初为移动设备开发的技术）的低功耗优势带到了高性能AI服务器中。该模块将高带宽与高能效相结合，并采用紧凑的外形尺寸，为服务器制造商在系统设计上提供了更大的灵活性。",
+            "type": "paragraph"
+          },
+          {
+            "text": "我们与KyoungSun Kim（PL，DRAM解决方案团队）、Jay Oh（PL，产品规划团队）、DaeSik Yim（DRAM设计团队）、Hong-Seung Yang（TL，DRAM产品工程团队）以及Hyunbo Kim（PL，应用工程团队）进行了座谈，讨论了从产品构思、核心技术到开发过程中面临的严峻挑战以及内存技术未来路线图等方方面面。",
+            "type": "paragraph"
+          },
+          {
+            "alt": "(From left) Hong-Seung Yang (TL), Jay Oh (PL), Hyunbo Kim (PL), KyoungSun Kim (PL), DaeSik Yim",
+            "caption": "▲ (From left) Hong-Seung Yang (TL), Jay Oh (PL), Hyunbo Kim (PL), KyoungSun Kim (PL), DaeSik Yim",
+            "height": 561,
+            "src": "semiconductor/media/32e0fd99795da636f9c5a8fc60477099d7e2c62fa7957209fd5157573d9cf6aa.jpg",
+            "type": "image",
+            "width": 1000
+          },
+          {
+            "level": 2,
+            "text": "Q1. 恭喜贵公司荣获CES 2027 Innovation Awards Honoree。能否介绍一下LPDDR5X SOCAMM2，并说明其作为AI服务器内存的关键优势？",
+            "type": "heading"
+          },
+          {
+            "text": "KyoungSun Kim（PL）：LPDDR5X SOCAMM2是一款基于低功耗LPDDR5X技术的下一代AI服务器内存模块，该技术长期用于移动设备。随着AI模型日益复杂、数据量不断增长，AI服务器面临的核心挑战是在降低功耗的同时提供高内存性能。LPDDR5X SOCAMM2正是为同时满足这两项需求而设计的。它每个模块可提供高达153.6 GB/s的带宽，能效比传统DDR5 RDIMM高出70%以上。这一组合有助于AI服务器更快、更高效地处理大型数据集。",
+            "type": "paragraph"
+          },
+          {
+            "alt": "▲ Samsung’s LPDDR5X SOCAMM2, CES Innovation Awards Honoree",
+            "caption": "▲ Samsung’s LPDDR5X SOCAMM2, CES Innovation Awards Honoree",
+            "height": 449,
+            "src": "semiconductor/media/1ad652a2d9e745026d530115b4099c1ada661ecc1e2008bf617f3aa46172e3ac.jpg",
+            "type": "image",
+            "width": 1000
+          },
+          {
+            "level": 2,
+            "text": "Q2. LPDDR传统上用于移动设备。是什么促使你们将其引入高性能AI服务器，LPDDR5X SOCAMM2的开发又是如何开始的？",
+            "type": "heading"
+          },
+          {
+            "text": "Jay Oh（PL）：随着AI技术的发展，服务器内存需要跟上步伐。基于DDR的RDIMM历来是通用服务器的标准配置。随着AI服务器规模扩大，设计人员除了要考虑内存性能和容量，还需要考虑功耗、热管理以及服务器内部空间。我们看到了将LPDDR久经验证的能效优势引入服务器的机会。服务器的性能要求和运行环境与移动设备存在显著差异，因此我们需要一种专为AI服务器设计的新外形尺寸。这一挑战成为LPDDR5X SOCAMM2开发的起点。",
+            "type": "paragraph"
+          },
+          {
+            "alt": "Jay Oh (PL), Product Planning Team",
+            "caption": "▲ Jay Oh (PL), Product Planning Team",
+            "height": 561,
+            "src": "semiconductor/media/fa426e61a7e13e88a772370d0863a89fcc45727aecded18bd4e2db003c8f997e.jpg",
+            "type": "image",
+            "width": 1000
+          },
+          {
+            "level": 2,
+            "text": "Q3. LPDDR5X SOCAMM2的外观和手感与当前服务器中广泛使用的RDIMM有很大不同。你们为什么选择这种新外形尺寸，它为实际服务器系统带来了哪些好处？",
+            "type": "heading"
+          },
+          {
+            "text": "KyoungSun Kim（PL）：最显著的差异在于模块尺寸和安装方式。LPDDR5X SOCAMM2的设计尺寸比标准DDR5 RDIMM小约70%，并且不同于垂直安装的RDIMM，我们采用了水平安装结构。这种设计不仅仅是为了节省空间，更是为了最大限度地高效利用服务器有限的内部容积。在AI服务器中，高性能组件密集排列，空间效率和散热至关重要。低矮的水平结构提高了空间利用率，并确保气流顺畅。",
+            "type": "paragraph"
+          },
+          {
+            "alt": "LPDDR5X SOCAMM2: Optimized design for AI infrastructure",
+            "caption": "▲ LPDDR5X SOCAMM2: Optimized design for AI infrastructure",
+            "height": 616,
+            "src": "semiconductor/media/43eaf0567ac34e06eb71f01e560c8a36e23d3c22d914b49482dc74a76bfd4a01.jpg",
+            "type": "image",
+            "width": 1000
+          },
+          {
+            "text": "此外，传统RDIMM配置通常需要多个独立散热器，而LPDDR5X SOCAMM2允许使用单个主散热器，从而简化散热架构并提高散热效率。此外，传统LPDDR通常直接焊接在主板上，难以更换或升级，而LPDDR5X SOCAMM2被设计为可拆卸模块。这使用户无需更换主板即可更换或升级内存模块，显著提升了维护便利性。简而言之，这种外形规格是一种兼顾空间、散热和可维护性的综合设计选择。",
+            "type": "paragraph"
+          },
+          {
+            "alt": "KyoungSun Kim (PL), DRAM Solution Team",
+            "caption": "▲ KyoungSun Kim (PL), DRAM Solution Team",
+            "height": 561,
+            "src": "semiconductor/media/f6ba00738251be2a4b76b2277503a342baf6f972444bec2ac619eaccbf1158dd.jpg",
+            "type": "image",
+            "width": 1000
+          },
+          {
+            "level": 2,
+            "text": "Q4. LPDDR5X SOCAMM2同时实现高带宽和高能效，令人印象深刻。这一性能背后的核心技术是什么？开发过程中你们的主要关注点是什么？",
+            "type": "heading"
+          },
+          {
+            "text": "DaeSik Yim：我们的首要任务是以尽可能快的速度和尽可能高的效率将数据传输到AI加速器。即使加速器性能强大，如果内存无法足够快地提供数据，其性能也会受到限制。同时，在更高数据速率下功耗急剧上升，可能会降低服务器的整体效率。",
+            "type": "paragraph"
+          },
+          {
+            "text": "为了平衡这些需求，LPDDR5X SOCAMM2利用LPDDR5X的高速能力，同时通过多项关键创新保持超低功耗：",
+            "type": "paragraph"
+          },
+          {
+            "text": "为确保高速数据传输，我们采用了4相自校准1，以自动校正内部信号之间的相位偏差2。这使我们能够将变异性较上一代降低多达33.7%。3",
+            "type": "paragraph"
+          },
+          {
+            "alt": "Self-calibration process",
+            "caption": "▲ Self-calibration process",
+            "height": 851,
+            "src": "semiconductor/media/b668e362c79c2bb1248ed5c323f7992295247fab2dcf89057f8576ca57bd6054.jpg",
+            "type": "image",
+            "width": 1000
+          },
+          {
+            "alt": "Skew distribution before and after self-calibration",
+            "caption": "▲ Skew distribution before and after self-calibration",
+            "height": 388,
+            "src": "semiconductor/media/94dad2e3a1d2b78f4202506b87c6f24481f85b83fcaba15fd714831f609fa819.jpg",
+            "type": "image",
+            "width": 1000
+          },
+          {
+            "text": "我们还采用了交流耦合方案4来拓宽I/O裕量，确保即使在读/写周期中出现轻微时序或电压误差时也能稳定运行。这使我们能够在单个24 GB LPDDR5X封装中实现10.7 Gbps的稳定数据速率。",
+            "type": "paragraph"
+          },
+          {
+            "alt": "Signal quality with and without AC-coupled techniques",
+            "caption": "▲ Signal quality with and without AC-coupled techniques",
+            "height": 375,
+            "src": "semiconductor/media/7afdd7535b7e6d9a45516c73a787fe8b456bce7c3fece4665a983e64d7cb1f49.jpg",
+            "type": "image",
+            "width": 1000
+          },
+          {
+            "text": "为降低高速运行期间的功耗，我们集成了低电平摆幅（LLS）5技术，将数据总线工作电压6从1.05 V降至0.7 V。此外，我们针对服务器环境优化了基于温度的刷新7策略，使系统总功耗降低6%。8",
+            "type": "paragraph"
+          },
+          {
+            "text": "我们的成就在于不仅打造了“更快”的内存，更打造了能够有效支持AI系统独特性能需求的内存。",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "Q5. 开发LPDDR5X SOCAMM2过程中最大的技术障碍是什么？你们是如何克服的？有没有哪些时刻令人印象深刻？",
+            "type": "heading"
+          },
+          {
+            "text": "Hyunbo Kim（PL）：在新产品开发中，实际实现往往与最初的设计假设存在偏差。对于LPDDR5X SOCAMM2而言，验证服务器级产品的信号完整性、热管理和安装可靠性要求极高。最大的障碍是完全缺乏可用于测试该模块的现成安装平台。",
+            "type": "paragraph"
+          },
+          {
+            "text": "为克服这一障碍，我们采取了主动策略，利用现有的移动SoC和客户端PC CPU主板，然后设计定制电路并重新布线信号，构建了我们自己的专有评估平台。在这些改造后的主板上成功验证LPDDR5X SOCAMM2的运行是一个重要里程碑。我们在构建此类平台过程中获得的专业知识，将成为未来下一代内存开发的重要资产。",
+            "type": "paragraph"
+          },
+          {
+            "text": "Hong-Seung Yang（TL）：我们最大的挑战是平衡“提高生产率”和“确保高质量”这两个相互冲突的目标。为解决这一问题，我们专注于通过针对服务器应用量身定制的低功耗设计和验证方法学来优化测试。我们没有简单地在MBT9和LFT10流程中延长测试时间，而是利用数据驱动分析来确定最佳测试时长，同时提高生产效率和可靠性。",
+            "type": "paragraph"
+          },
+          {
+            "text": "此外，为应对与AI工作负载相关的不可预测的缺陷风险，我们将实时监控与加速建模相结合，建立了一套用于早期检测工艺数据异常的系统。我们还在开发阶段分析了HCI11和TDDB12等深层退化机制，并将这些发现纳入工艺优化。通过将重点从“被动应对”转向“主动预防”，我们得以实现更高水平的产品成熟度。",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "Q6. 无论技术多么出色，其价值都由它对客户产生的影响来定义。LPDDR5X SOCAMM2为AI平台和服务器系统提供了什么价值，您预计它将为更广泛的AI行业带来哪些变化？",
+            "type": "heading"
+          },
+          {
+            "text": "Jay Oh（PL）：LPDDR5X SOCAMM2的价值在于AI系统能够多有效地利用其性能。每个AI平台都有不同的处理器配置和内存需求，因此内存需要针对每个平台进行优化。对于AI平台开发者而言，LPDDR5X SOCAMM2有助于平衡系统性能与能效。对于服务器制造商而言，它提供了设计灵活性，以满足不同的系统需求。对于数据中心运营商而言，它有助于降低功耗和冷却需求，使AI基础设施的运营和扩展更加高效。随着AI的持续演进，我们希望LPDDR5X SOCAMM2能够帮助提升全球AI基础设施的效率。",
+            "type": "paragraph"
+          },
+          {
+            "text": "在本期内容中，我们探讨了LPDDR5X SOCAMM2的核心技术及其开发历程——这一解决方案成功地将移动内存的低功耗优势延伸到了AI服务器领域。LPDDR5X SOCAMM2通过其创新设计提升了AI基础设施的性能和能效，正在开辟新的可能性。",
+            "type": "paragraph"
+          },
+          {
+            "level": 4,
+            "text": "* 本博客内容仅供参考。Samsung及其任何关联公司及其各自的高管、顾问、代理或员工（统称“Samsung”）均不对本博客所含信息、陈述、观点或事项的准确性、合理性或完整性作出任何明示或暗示的陈述或保证，且相关内容均按“现状”提供。",
+            "type": "heading"
+          },
+          {
+            "level": 4,
+            "text": "* Samsung不对因使用本博客内容或以其他方式与本博客内容相关而产生的任何损害承担责任。本博客中的任何内容均不授予您对本博客所提供的信息、材料或内容的任何许可或权利，也不授予任何其他知识产权。",
+            "type": "heading"
+          },
+          {
+            "level": 4,
+            "text": "* 本博客内容还可能包含前瞻性陈述。前瞻性陈述并非对未来业绩的保证，Samsung、市场或Samsung所处行业的实际发展可能与本博客所载前瞻性陈述中作出或暗示的内容存在重大差异。",
+            "type": "heading"
+          },
+          {
+            "level": 4,
+            "text": "* 本文包含的所有产品规格和性能数据均反映内部测试结果，并可能因用户系统配置而有所不同。实际性能可能因使用条件和环境而异。",
+            "type": "heading"
+          },
+          {
+            "level": 4,
+            "text": "* 测试结果并不保证在此类测试条件下的未来性能，任何用户实际体验到的吞吐量或性能可能因多种因素而异。",
+            "type": "heading"
+          },
+          {
+            "level": 4,
+            "text": "* 所示所有图片仅供参考，可能并非产品的准确呈现。",
+            "type": "heading"
+          },
+          {
+            "level": 4,
+            "text": "* 本文所述的所有设计、功能和规格如有变更，恕不另行通知。",
+            "type": "heading"
+          },
+          {
+            "level": 4,
+            "text": "* 有关产品规格的更多详情，请联系您所在地区的销售代表。https://semiconductor.samsung.com/about-us/global-network/sales-network",
+            "type": "heading"
+          },
+          {
+            "items": [
+              "4相自校准：一种自动校正四个时钟信号之间时序偏差的技术。↩︎",
+              "相位偏斜：半导体内部信号以与预期略有不同的间隔传输的现象。↩︎",
+              "对比基准：在室温和1.05 V代表性电压下，与上一代（1a）相比。↩︎",
+              "交流耦合方案：一种阻断直流分量、仅传输信号交流分量的电路技术。↩︎",
+              "低电平摆幅（LLS）：一种通过最小化数据传输期间的电压摆幅来降低功耗的电路技术。↩︎",
+              "数据总线工作电压：半导体元件之间传输数据的电路正常工作所需的电压。↩︎",
+              "刷新：定期恢复DRAM中的电荷以防止数据丢失的操作。↩︎",
+              "对比基准：在室温和1.05 V代表性电压下，与上一代（1a）相比。↩︎",
+              "MBT（监控老化测试）：一种在施加加速应力（高温/高压）的同时监控电学特性以检测潜在缺陷的方法。↩︎",
+              "LFT（低频测试）：一种通过以相对较低的频率运行器件来验证基本功能和电学特性的流程。↩︎",
+              "HCI（热载流子注入）：一种高能电子损伤半导体器件、导致性能退化的退化现象。↩︎",
+              "TDDB（经时介电击穿）：一种累积电压应力最终导致绝缘层失效的退化现象。↩︎"
+            ],
+            "ordered": false,
+            "type": "list"
+          },
+          {
+            "level": 2,
+            "text": "下载",
+            "type": "heading"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl1.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl2.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl3.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl4.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl5.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl6.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl7.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl8.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl9.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl10.jpg",
+            "type": "paragraph"
+          },
+          {
+            "text": "未找到文件",
+            "type": "paragraph"
+          },
+          {
+            "text": "复制文本\n\n下载文件",
+            "type": "paragraph"
+          },
+          {
+            "text": "已复制到剪贴板",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "分享",
+            "type": "heading"
+          },
+          {
+            "text": "关闭",
+            "type": "paragraph"
+          },
+          {
+            "text": "X",
+            "type": "paragraph"
+          },
+          {
+            "text": "Facebook",
+            "type": "paragraph"
+          },
+          {
+            "text": "LinkedIn",
+            "type": "paragraph"
+          },
+          {
+            "text": "Tumblr",
+            "type": "paragraph"
+          },
+          {
+            "text": "电子邮件",
+            "type": "paragraph"
+          },
+          {
+            "text": "WhatsApp",
+            "type": "paragraph"
+          },
+          {
+            "text": "复制链接",
+            "type": "paragraph"
+          }
+        ],
+        "label": "中文"
+      }
+    },
+    "schemaVersion": 1,
+    "sourceLanguage": "en",
+    "translationStatus": "complete",
+    "updatedAt": "2026-12-22T04:10:37.922370+00:00"
+  },
+  "axes": {
+    "ACT": 3,
+    "EVI": 4,
+    "IMP": 6,
+    "NOV": 5,
+    "REL": 6
+  },
+  "disclosureRole": "primary",
+  "eventType": "product",
+  "evidence": [
+    {
+      "quote": "LPDDR5X SOCAMM2 is a next-generation AI server memory module built on the low-po",
+      "sourceURL": "https://news.samsung.com/global/ces-innovation-awards-2027-honoree-lpddr5x-socamm2-a-compact-ai-server-module-powered-by-low-power-mobile-memory"
+    }
+  ],
+  "factKey": null,
+  "fetchedAt": "2026-12-22T04:02:58.882544+00:00",
+  "id": "semi-a218852ba54300b079dbb604",
+  "publishedAt": "2026-12-22T10:48:29+09:00",
+  "reason": "三星官方博客披露具体产品、带宽/能效/尺寸指标及自校准、AC耦合、LLS等工艺细节，属可核验的产品技术事实；但数据为内部测试、无客户量产或价格信息，故证据与可行动性中等。；存在待复核项",
+  "relatedSources": [],
+  "relevance": "PASS",
+  "score": 51,
+  "selected": false,
+  "sourceCredibility": "A",
+  "sourceId": "source-35",
+  "sourceMode": "SIGNAL",
+  "sourceName": "三星半导体",
+  "sourceTier": "T1",
+  "sourceType": "official",
+  "sourceURL": "https://news.samsung.com/global/ces-innovation-awards-2027-honoree-lpddr5x-socamm2-a-compact-ai-server-module-powered-by-low-power-mobile-memory",
+  "status": "review",
+  "summary": "三星称其LPDDR5X SOCAMM2为面向AI服务器的下一代内存模组，单模组带宽最高153.6 GB/s，能效较传统DDR5 RDIMM高70%以上，体积约小70%，采用水平安装与可拆卸设计；公司称相关性能数据来自内部测试，实际表现随系统配置变化。",
+  "tags": [
+    "DRAM、NAND、HBM 与代工"
+  ],
+  "title": "[CES Innovation Awards® 2027 Honoree] LPDDR5X SOCAMM2: A Compact AI Server Module Powered by Low-Power Mob ...",
+  "verification": {
+    "contentHash": "64048997c7458db39022163a3c16eefca219e941ff00783377ff1a226c09b140",
+    "publisherDateVerified": true
+  }
+}

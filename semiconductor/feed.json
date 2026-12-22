@@ -1,16 +1,775 @@
 {
   "complete": false,
   "counts": {
-    "archived": 14,
-    "assessed": 11,
-    "blocked": 25,
-    "cached": 55,
+    "archived": 15,
+    "assessed": 12,
+    "blocked": 23,
+    "cached": 54,
     "collected": 66,
     "invalid": 0,
     "pending": 13
   },
   "coverageStart": "2026-10-21T16:05:00-04:00",
   "items": [
+    {
+      "articleBody": "In our previous CES Innovation Awards® interview, we explored the potential of edge AI devices with the team behind UFS 5.0. This time, we turn our attention to LPDDR5X SOCAMM2, an honoree in the Computer Hardware & Components category that brings high performance and power efficiency to large-scale AI servers. LPDDR5X SOCAMM2 is a next-generation memory module that brings the low-power advantages of LPDDR, a technology originally developed for mobile devices, to high-performance AI servers. The module combines high bandwidth and power efficiency with a compact form factor that gives server manufacturers more flexibility in system design. We sat down with KyoungSun Kim (PL, DRAM Solution Team), Jay Oh (PL, Product Planning Team), DaeSik Yim (DRAM Design Team), Hong-Seung Yang (TL, DRAM Product Engineering Team), and Hyunbo Kim (PL, Application Engineering Team) to discuss everything from the product's inception and core technologies to the intense challenges faced during development and the future roadmap of memory technology. ▲ (From left) Hong-Seung Yang (TL), Jay Oh (PL), Hyunbo Kim (PL),KyoungSun Kim (PL), DaeSik Yim Q1. Congratulations on being named a CES 2027 Innovation Awards Honoree. Could you introduce LPDDR5X SOCAMM2 and explain its key strengths as AI server memory? KyoungSun Kim (PL): LPDDR5X SOCAMM2 is a next-generation AI server memory module built on the low-power LPDDR5X technology that has long been used in mobile devices. As AI models become more sophisticated and data volumes grow, a central challenge for AI servers is delivering high memory performance while reducing power consumption. LPDDR5X SOCAMM2 was engineered to address both demands. It delivers up to 153.6 GB/s of bandwidth per module and more than 70% higher power efficiency than conventional DDR5 RDIMMs. This combination helps AI servers process large datasets faster and more efficiently. ▲ Samsung’s LPDDR5X SOCAMM2, CES Innovation Awards Honoree Q2. LPDDR has traditionally been used in mobile devices. What motivated you to bring it to high-performance AI servers, and how did LPDDR5X SOCAMM2 development begin? Jay Oh (PL): As AI technology evolves, server memory needs to keep pace. DDR-based RDIMMs have historically been the standard for general-purpose servers. As AI servers scale, designers need to consider power consumption, thermal management and space inside the server alongside memory performance and capacity. We saw an opportunity to bring LPDDR’s proven power efficiency to servers. Server performance requirements and operating environments differ significantly from those of mobile devices, so we needed a new form factor designed specifically for AI servers. That challenge became the starting point for LPDDR5X SOCAMM2. ▲ Jay Oh (PL), Product Planning Team Q3. LPDDR5X SOCAMM2 looks and feels quite different from the widely used RDIMMs in current servers. Why did you choose this new form factor, and what benefits does it provide to actual server systems? KyoungSun Kim (PL): The most significant differences are in the module size and the mounting method. LPDDR5X SOCAMM2 is designed to be approximately 70% smaller than a standard DDR5 RDIMM, and unlike RDIMMs that are installed vertically, we adopted a horizontal mounting structure. This design isn't just about saving space; it's about maximizing the efficient use of the limited internal volume of a server. In AI servers, where high-performance components are densely packed, spatial efficiency and cooling are critical. The low-profile horizontal structure enhances space utilization and ensures smooth airflow. ▲ LPDDR5X SOCAMM2: Optimized design for AI infrastructure Additionally, while traditional RDIMM configurations often require multiple individual heatsinks, LPDDR5X SOCAMM2 allows for the use of a single main heatsink, simplifying the cooling architecture and improving cooling efficiency. Furthermore, whereas conventional LPDDR is typically soldered directly to the motherboard - making it difficult to replace or upgrade – LPDDR5X SOCAMM2 is designed as a detachable module. This allows users to replace or upgrade memory modules without changing the motherboard, significantly improving maintenance convenience. In short, this form factor is a comprehensive design choice that balances space, cooling, and serviceability. ▲ KyoungSun Kim (PL), DRAM Solution Team Q4. It is impressive that LPDDR5X SOCAMM2 achieves both high bandwidth and high-power efficiency. What are the core technologies behind this performance, and what was your main focus during development? DaeSik Yim: Our priority was to deliver data to the AI accelerator as quickly and efficiently as possible. Even a powerful accelerator can be limited if memory cannot supply data fast enough. At the same time, a sharp increase in power consumption at higher data rates can reduce the overall efficiency of the server. To balance these needs, LPDDR5X SOCAMM2 leverages the high-speed capabilities of LPDDR5X while maintaining ultra-low power consumption through several key innovations: To ensure high-speed data transmission, we applied 4-phase self-calibration1 to automatically correct phase skew2 between internal signals. This allowed us to reduce variability by up to 33.7% compared to the previous generation.3 ▲ Self-calibration process ▲ Skew distribution before and after self-calibration We also implemented an AC-coupled scheme4 to widen the I/O margin, ensuring stable operation even if minor timing or voltage errors occur during read/write cycles. This enabled us to achieve a stable data rate of 10.7 Gbps in a single 24 GB LPDDR5X package. ▲ Signal quality with and without AC-coupled techniques To mitigate power consumption during high-speed operations, we integrated low-level swing (LLS)5 technology, which reduced the data bus operating voltage6 from 1.05 V to 0.7 V. Additionally, we optimized the temperature-based refresh7 policy for server environments, reducing total system power consumption by 6%.8 Our achievement lies in not just making a 'faster' memory, but a memory that effectively supports the unique performance demands of AI systems. ▲ DaeSik Yim, DRAM Design Team Q5. What was the biggest technical hurdle in developing LPDDR5X SOCAMM2, and how did you overcome it? Were there any moments that stood out? Hyunbo Kim (PL): In new product development, the reality of implementation often diverges from the initial design assumptions. For LPDDR5X SOCAMM2, verifying signal integrity, thermal management, and mounting reliability for a server-grade product was incredibly demanding. The biggest obstacle was the complete lack of an existing mounting platform to test the module. To overcome this, we took a proactive approach by utilizing existing mobile SoCs and client PC CPU boards, then designing custom circuits and rerouting signals to build our own proprietary evaluation platform. Successfully verifying LPDDR5X SOCAMM2's operation on these modified boards was a major milestone. The expertise we gained in building such platforms will be a vital asset for our future next-generation memory developments. Hong-Seung Yang (TL): Our greatest challenge was balancing the two conflicting goals of 'increasing productivity' and 'ensuring high quality.' To solve this, we focused on optimizing tests through low-power design and verification methodologies tailored for server applications. Rather than simply extending test times in the MBT9 and LFT10 processes, we used data-driven analysis to derive optimal test durations, simultaneously improving production efficiency and reliability. Furthermore, to counter the unpredictable defect risks associated with AI workloads, we combined real-time monitoring with accelerated modeling to establish a system for early detection of anomalies in process data. We also analyzed deep degradation mechanisms like HCI11 and TDDB12 during the development stage to incorporate these findings into process optimization. By shifting our focus from 'reactive measures' to 'proactive prevention,' we were able to achieve a much higher level of product maturity. ▲ (From left) Hyunbo Kim (PL), Application Engineering Team,Hong-Seung Yang (TL), DRAM Product Engineering Team Q6. No matter how great the technology, its value is defined by the impact it has on customers. What value does LPDDR5X SOCAMM2 provide to AI platforms and server systems, and what changes do you expect it to bring to the broader AI industry? Jay Oh (PL): The value of LPDDR5X SOCAMM2 comes from how effectively an AI system can use its performance. Every AI platform has different processor configurations and memory requirements, so memory needs to be optimized for each platform. For AI platform developers, LPDDR5X SOCAMM2 helps balance system performance and power efficiency. For server manufacturers, it offers design flexibility to meet different system requirements. For data center operators, it can help reduce power and cooling demands, making it easier to operate and scale AI infrastructure efficiently. As AI continues to evolve, we hope LPDDR5X SOCAMM2 will help improve the efficiency of AI infrastructure worldwide. ▲ (From left) Hong-Seung Yang (TL), Hyunbo Kim (PL), Jay Oh (PL),KyoungSun Kim (PL), DaeSik Yim In this session, we explored the core technologies and the development journey of LPDDR5X SOCAMM2 — a solution that has successfully extended the low-power benefits of mobile memory into the AI server domain. LPDDR5X SOCAMM2 is opening new possibilities by enhancing both the performance and power efficiency of AI infrastructure through its innovative design. * The contents of this blog are provided for informational purposes only. No representation or warranty (whether express or implied) is made by Samsung or any of its affiliates and their respective officers, advisers, agents, or employees (collectively, \"Samsung\") as to the accuracy, reasonableness or completeness of the information, statements, opinions, or matters contained in this blog, and they are provided on an \"AS IS\" basis. * Samsung will not be responsible for any damages arising out of the use of, or otherwise relating to, the contents of this blog. Nothing in this blog grants you any license or rights in or to information, materials, or contents provided in this blog, or any other intellectual property. * The contents of this blog may also include forward looking statements. Forward looking statements are not guarantees of future performance and that the actual developments of Samsung, the market, or the industry in which Samsung operates may differ materially from those made or suggested by the forward-looking statements contained in this blog. * All product specifications and performance data included in this article reflect internal test results and are subject to variations by user's system configurations. Actual performance may vary depending on use conditions and environment. * Test results do not guarantee future performance under such test conditions, and the actual throughput or performance that any user will experience may vary depending upon many factors. * All images shown are provided for illustrative purposes only and may not be an exact representation of the products. * All design, features and specifications represented herein may change without notice. * For further details on product specifications, please contact the sales representative of your region. https://semiconductor.samsung.com/about-us/global-network/sales-network",
+      "articleBodyZh": "[CES Innovation Awards® 2027 Honoree] LPDDR5X SOCAMM2：一款由低功耗移动内存驱动的紧凑型AI服务器模块\n\n2026年12月22日\n\n音频 播放\n\n下载\n\n分享 打开\n\n打印\n\n添加为Google首选来源\n\n在上一期CES Innovation Awards®访谈中，我们与UFS 5.0背后的团队一起探讨了边缘AI设备的潜力。这一次，我们将目光转向LPDDR5X SOCAMM2——一款计算机硬件与组件类别的获奖产品，它为大规模AI服务器带来了高性能与高能效。\n\nLPDDR5X SOCAMM2是一款下一代内存模块，它将LPDDR（最初为移动设备开发的技术）的低功耗优势带到了高性能AI服务器中。该模块将高带宽与高能效相结合，并采用紧凑的外形尺寸，为服务器制造商在系统设计上提供了更大的灵活性。\n\n我们与KyoungSun Kim（PL，DRAM解决方案团队）、Jay Oh（PL，产品规划团队）、DaeSik Yim（DRAM设计团队）、Hong-Seung Yang（TL，DRAM产品工程团队）以及Hyunbo Kim（PL，应用工程团队）进行了座谈，讨论了从产品构思、核心技术到开发过程中面临的严峻挑战以及内存技术未来路线图等方方面面。\n\nQ1. 恭喜贵公司荣获CES 2027 Innovation Awards Honoree。能否介绍一下LPDDR5X SOCAMM2，并说明其作为AI服务器内存的关键优势？\n\nKyoungSun Kim（PL）：LPDDR5X SOCAMM2是一款基于低功耗LPDDR5X技术的下一代AI服务器内存模块，该技术长期用于移动设备。随着AI模型日益复杂、数据量不断增长，AI服务器面临的核心挑战是在降低功耗的同时提供高内存性能。LPDDR5X SOCAMM2正是为同时满足这两项需求而设计的。它每个模块可提供高达153.6 GB/s的带宽，能效比传统DDR5 RDIMM高出70%以上。这一组合有助于AI服务器更快、更高效地处理大型数据集。\n\nQ2. LPDDR传统上用于移动设备。是什么促使你们将其引入高性能AI服务器，LPDDR5X SOCAMM2的开发又是如何开始的？\n\nJay Oh（PL）：随着AI技术的发展，服务器内存需要跟上步伐。基于DDR的RDIMM历来是通用服务器的标准配置。随着AI服务器规模扩大，设计人员除了要考虑内存性能和容量，还需要考虑功耗、热管理以及服务器内部空间。我们看到了将LPDDR久经验证的能效优势引入服务器的机会。服务器的性能要求和运行环境与移动设备存在显著差异，因此我们需要一种专为AI服务器设计的新外形尺寸。这一挑战成为LPDDR5X SOCAMM2开发的起点。\n\nQ3. LPDDR5X SOCAMM2的外观和手感与当前服务器中广泛使用的RDIMM有很大不同。你们为什么选择这种新外形尺寸，它为实际服务器系统带来了哪些好处？\n\nKyoungSun Kim（PL）：最显著的差异在于模块尺寸和安装方式。LPDDR5X SOCAMM2的设计尺寸比标准DDR5 RDIMM小约70%，并且不同于垂直安装的RDIMM，我们采用了水平安装结构。这种设计不仅仅是为了节省空间，更是为了最大限度地高效利用服务器有限的内部容积。在AI服务器中，高性能组件密集排列，空间效率和散热至关重要。低矮的水平结构提高了空间利用率，并确保气流顺畅。\n\n此外，传统RDIMM配置通常需要多个独立散热器，而LPDDR5X SOCAMM2允许使用单个主散热器，从而简化散热架构并提高散热效率。此外，传统LPDDR通常直接焊接在主板上，难以更换或升级，而LPDDR5X SOCAMM2被设计为可拆卸模块。这使用户无需更换主板即可更换或升级内存模块，显著提升了维护便利性。简而言之，这种外形规格是一种兼顾空间、散热和可维护性的综合设计选择。\n\nQ4. LPDDR5X SOCAMM2同时实现高带宽和高能效，令人印象深刻。这一性能背后的核心技术是什么？开发过程中你们的主要关注点是什么？\n\nDaeSik Yim：我们的首要任务是以尽可能快的速度和尽可能高的效率将数据传输到AI加速器。即使加速器性能强大，如果内存无法足够快地提供数据，其性能也会受到限制。同时，在更高数据速率下功耗急剧上升，可能会降低服务器的整体效率。\n\n为了平衡这些需求，LPDDR5X SOCAMM2利用LPDDR5X的高速能力，同时通过多项关键创新保持超低功耗：\n\n为确保高速数据传输，我们采用了4相自校准1，以自动校正内部信号之间的相位偏差2。这使我们能够将变异性较上一代降低多达33.7%。3\n\n我们还采用了交流耦合方案4来拓宽I/O裕量，确保即使在读/写周期中出现轻微时序或电压误差时也能稳定运行。这使我们能够在单个24 GB LPDDR5X封装中实现10.7 Gbps的稳定数据速率。\n\n为降低高速运行期间的功耗，我们集成了低电平摆幅（LLS）5技术，将数据总线工作电压6从1.05 V降至0.7 V。此外，我们针对服务器环境优化了基于温度的刷新7策略，使系统总功耗降低6%。8\n\n我们的成就在于不仅打造了“更快”的内存，更打造了能够有效支持AI系统独特性能需求的内存。\n\nQ5. 开发LPDDR5X SOCAMM2过程中最大的技术障碍是什么？你们是如何克服的？有没有哪些时刻令人印象深刻？\n\nHyunbo Kim（PL）：在新产品开发中，实际实现往往与最初的设计假设存在偏差。对于LPDDR5X SOCAMM2而言，验证服务器级产品的信号完整性、热管理和安装可靠性要求极高。最大的障碍是完全缺乏可用于测试该模块的现成安装平台。\n\n为克服这一障碍，我们采取了主动策略，利用现有的移动SoC和客户端PC CPU主板，然后设计定制电路并重新布线信号，构建了我们自己的专有评估平台。在这些改造后的主板上成功验证LPDDR5X SOCAMM2的运行是一个重要里程碑。我们在构建此类平台过程中获得的专业知识，将成为未来下一代内存开发的重要资产。\n\nHong-Seung Yang（TL）：我们最大的挑战是平衡“提高生产率”和“确保高质量”这两个相互冲突的目标。为解决这一问题，我们专注于通过针对服务器应用量身定制的低功耗设计和验证方法学来优化测试。我们没有简单地在MBT9和LFT10流程中延长测试时间，而是利用数据驱动分析来确定最佳测试时长，同时提高生产效率和可靠性。\n\n此外，为应对与AI工作负载相关的不可预测的缺陷风险，我们将实时监控与加速建模相结合，建立了一套用于早期检测工艺数据异常的系统。我们还在开发阶段分析了HCI11和TDDB12等深层退化机制，并将这些发现纳入工艺优化。通过将重点从“被动应对”转向“主动预防”，我们得以实现更高水平的产品成熟度。\n\nQ6. 无论技术多么出色，其价值都由它对客户产生的影响来定义。LPDDR5X SOCAMM2为AI平台和服务器系统提供了什么价值，您预计它将为更广泛的AI行业带来哪些变化？\n\nJay Oh（PL）：LPDDR5X SOCAMM2的价值在于AI系统能够多有效地利用其性能。每个AI平台都有不同的处理器配置和内存需求，因此内存需要针对每个平台进行优化。对于AI平台开发者而言，LPDDR5X SOCAMM2有助于平衡系统性能与能效。对于服务器制造商而言，它提供了设计灵活性，以满足不同的系统需求。对于数据中心运营商而言，它有助于降低功耗和冷却需求，使AI基础设施的运营和扩展更加高效。随着AI的持续演进，我们希望LPDDR5X SOCAMM2能够帮助提升全球AI基础设施的效率。\n\n在本期内容中，我们探讨了LPDDR5X SOCAMM2的核心技术及其开发历程——这一解决方案成功地将移动内存的低功耗优势延伸到了AI服务器领域。LPDDR5X SOCAMM2通过其创新设计提升了AI基础设施的性能和能效，正在开辟新的可能性。\n\n* 本博客内容仅供参考。Samsung及其任何关联公司及其各自的高管、顾问、代理或员工（统称“Samsung”）均不对本博客所含信息、陈述、观点或事项的准确性、合理性或完整性作出任何明示或暗示的陈述或保证，且相关内容均按“现状”提供。\n\n* Samsung不对因使用本博客内容或以其他方式与本博客内容相关而产生的任何损害承担责任。本博客中的任何内容均不授予您对本博客所提供的信息、材料或内容的任何许可或权利，也不授予任何其他知识产权。\n\n* 本博客内容还可能包含前瞻性陈述。前瞻性陈述并非对未来业绩的保证，Samsung、市场或Samsung所处行业的实际发展可能与本博客所载前瞻性陈述中作出或暗示的内容存在重大差异。\n\n* 本文包含的所有产品规格和性能数据均反映内部测试结果，并可能因用户系统配置而有所不同。实际性能可能因使用条件和环境而异。\n\n* 测试结果并不保证在此类测试条件下的未来性能，任何用户实际体验到的吞吐量或性能可能因多种因素而异。\n\n* 所示所有图片仅供参考，可能并非产品的准确呈现。\n\n* 本文所述的所有设计、功能和规格如有变更，恕不另行通知。\n\n* 有关产品规格的更多详情，请联系您所在地区的销售代表。https://semiconductor.samsung.com/about-us/global-network/sales-network\n\n4相自校准：一种自动校正四个时钟信号之间时序偏差的技术。↩︎\n\n相位偏斜：半导体内部信号以与预期略有不同的间隔传输的现象。↩︎\n\n对比基准：在室温和1.05 V代表性电压下，与上一代（1a）相比。↩︎\n\n交流耦合方案：一种阻断直流分量、仅传输信号交流分量的电路技术。↩︎\n\n低电平摆幅（LLS）：一种通过最小化数据传输期间的电压摆幅来降低功耗的电路技术。↩︎\n\n数据总线工作电压：半导体元件之间传输数据的电路正常工作所需的电压。↩︎\n\n刷新：定期恢复DRAM中的电荷以防止数据丢失的操作。↩︎\n\n对比基准：在室温和1.05 V代表性电压下，与上一代（1a）相比。↩︎\n\nMBT（监控老化测试）：一种在施加加速应力（高温/高压）的同时监控电学特性以检测潜在缺陷的方法。↩︎\n\nLFT（低频测试）：一种通过以相对较低的频率运行器件来验证基本功能和电学特性的流程。↩︎\n\nHCI（热载流子注入）：一种高能电子损伤半导体器件、导致性能退化的退化现象。↩︎\n\nTDDB（经时介电击穿）：一种累积电压应力最终导致绝缘层失效的退化现象。↩︎\n\n下载\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl1.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl2.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl3.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl4.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl5.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl6.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl7.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl8.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl9.jpg\n\nSamsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl10.jpg\n\n未找到文件\n\n复制文本\n\n下载文件\n\n已复制到剪贴板\n\n分享\n\n关闭\n\nX\n\nFacebook\n\nLinkedIn\n\nTumblr\n\n电子邮件\n\nWhatsApp\n\n复制链接",
+      "articleContent": {
+        "languages": {
+          "original": {
+            "blocks": [
+              {
+                "level": 2,
+                "text": "[CES Innovation Awards® 2027 Honoree] LPDDR5X SOCAMM2: A Compact AI Server Module Powered by Low-Power Mobile Memory",
+                "type": "heading"
+              },
+              {
+                "text": "on December 22, 2026",
+                "type": "paragraph"
+              },
+              {
+                "text": "AUDIO Play",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "Download",
+                  "Share open",
+                  "Print"
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "text": "Add as preferred\nsource on Google",
+                "type": "paragraph"
+              },
+              {
+                "text": "In our previous CES Innovation Awards® interview, we explored the potential of edge AI devices with the team behind UFS 5.0. This time, we turn our attention to LPDDR5X SOCAMM2, an honoree in the Computer Hardware & Components category that brings high performance and power efficiency to large-scale AI servers.",
+                "type": "paragraph"
+              },
+              {
+                "text": "LPDDR5X SOCAMM2 is a next-generation memory module that brings the low-power advantages of LPDDR, a technology originally developed for mobile devices, to high-performance AI servers. The module combines high bandwidth and power efficiency with a compact form factor that gives server manufacturers more flexibility in system design.",
+                "type": "paragraph"
+              },
+              {
+                "text": "We sat down with KyoungSun Kim (PL, DRAM Solution Team), Jay Oh (PL, Product Planning Team), DaeSik Yim (DRAM Design Team), Hong-Seung Yang (TL, DRAM Product Engineering Team), and Hyunbo Kim (PL, Application Engineering Team) to discuss everything from the product’s inception and core technologies to the intense challenges faced during development and the future roadmap of memory technology.",
+                "type": "paragraph"
+              },
+              {
+                "alt": "(From left) Hong-Seung Yang (TL), Jay Oh (PL), Hyunbo Kim (PL), KyoungSun Kim (PL), DaeSik Yim",
+                "caption": "▲ (From left) Hong-Seung Yang (TL), Jay Oh (PL), Hyunbo Kim (PL), KyoungSun Kim (PL), DaeSik Yim",
+                "height": 561,
+                "src": "semiconductor/media/32e0fd99795da636f9c5a8fc60477099d7e2c62fa7957209fd5157573d9cf6aa.jpg",
+                "type": "image",
+                "width": 1000
+              },
+              {
+                "level": 2,
+                "text": "Q1. Congratulations on being named a CES 2027 Innovation Awards Honoree. Could you introduce LPDDR5X SOCAMM2 and explain its key strengths as AI server memory?",
+                "type": "heading"
+              },
+              {
+                "text": "KyoungSun Kim (PL): LPDDR5X SOCAMM2 is a next-generation AI server memory module built on the low-power LPDDR5X technology that has long been used in mobile devices. As AI models become more sophisticated and data volumes grow, a central challenge for AI servers is delivering high memory performance while reducing power consumption. LPDDR5X SOCAMM2 was engineered to address both demands. It delivers up to 153.6 GB/s of bandwidth per module and more than 70% higher power efficiency than conventional DDR5 RDIMMs. This combination helps AI servers process large datasets faster and more efficiently.",
+                "type": "paragraph"
+              },
+              {
+                "alt": "▲ Samsung’s LPDDR5X SOCAMM2, CES Innovation Awards Honoree",
+                "caption": "▲ Samsung’s LPDDR5X SOCAMM2, CES Innovation Awards Honoree",
+                "height": 449,
+                "src": "semiconductor/media/1ad652a2d9e745026d530115b4099c1ada661ecc1e2008bf617f3aa46172e3ac.jpg",
+                "type": "image",
+                "width": 1000
+              },
+              {
+                "level": 2,
+                "text": "Q2. LPDDR has traditionally been used in mobile devices. What motivated you to bring it to high-performance AI servers, and how did LPDDR5X SOCAMM2 development begin?",
+                "type": "heading"
+              },
+              {
+                "text": "Jay Oh (PL): As AI technology evolves, server memory needs to keep pace. DDR-based RDIMMs have historically been the standard for general-purpose servers. As AI servers scale, designers need to consider power consumption, thermal management and space inside the server alongside memory performance and capacity. We saw an opportunity to bring LPDDR’s proven power efficiency to servers. Server performance requirements and operating environments differ significantly from those of mobile devices, so we needed a new form factor designed specifically for AI servers. That challenge became the starting point for LPDDR5X SOCAMM2.",
+                "type": "paragraph"
+              },
+              {
+                "alt": "Jay Oh (PL), Product Planning Team",
+                "caption": "▲ Jay Oh (PL), Product Planning Team",
+                "height": 561,
+                "src": "semiconductor/media/fa426e61a7e13e88a772370d0863a89fcc45727aecded18bd4e2db003c8f997e.jpg",
+                "type": "image",
+                "width": 1000
+              },
+              {
+                "level": 2,
+                "text": "Q3. LPDDR5X SOCAMM2 looks and feels quite different from the widely used RDIMMs in current servers. Why did you choose this new form factor, and what benefits does it provide to actual server systems?",
+                "type": "heading"
+              },
+              {
+                "text": "KyoungSun Kim (PL): The most significant differences are in the module size and the mounting method. LPDDR5X SOCAMM2 is designed to be approximately 70% smaller than a standard DDR5 RDIMM, and unlike RDIMMs that are installed vertically, we adopted a horizontal mounting structure. This design isn’t just about saving space; it’s about maximizing the efficient use of the limited internal volume of a server. In AI servers, where high-performance components are densely packed, spatial efficiency and cooling are critical. The low-profile horizontal structure enhances space utilization and ensures smooth airflow.",
+                "type": "paragraph"
+              },
+              {
+                "alt": "LPDDR5X SOCAMM2: Optimized design for AI infrastructure",
+                "caption": "▲ LPDDR5X SOCAMM2: Optimized design for AI infrastructure",
+                "height": 616,
+                "src": "semiconductor/media/43eaf0567ac34e06eb71f01e560c8a36e23d3c22d914b49482dc74a76bfd4a01.jpg",
+                "type": "image",
+                "width": 1000
+              },
+              {
+                "text": "Additionally, while traditional RDIMM configurations often require multiple individual heatsinks, LPDDR5X SOCAMM2 allows for the use of a single main heatsink, simplifying the cooling architecture and improving cooling efficiency. Furthermore, whereas conventional LPDDR is typically soldered directly to the motherboard – making it difficult to replace or upgrade – LPDDR5X SOCAMM2 is designed as a detachable module. This allows users to replace or upgrade memory modules without changing the motherboard, significantly improving maintenance convenience. In short, this form factor is a comprehensive design choice that balances space, cooling, and serviceability.",
+                "type": "paragraph"
+              },
+              {
+                "alt": "KyoungSun Kim (PL), DRAM Solution Team",
+                "caption": "▲ KyoungSun Kim (PL), DRAM Solution Team",
+                "height": 561,
+                "src": "semiconductor/media/f6ba00738251be2a4b76b2277503a342baf6f972444bec2ac619eaccbf1158dd.jpg",
+                "type": "image",
+                "width": 1000
+              },
+              {
+                "level": 2,
+                "text": "Q4. It is impressive that LPDDR5X SOCAMM2 achieves both high bandwidth and high-power efficiency. What are the core technologies behind this performance, and what was your main focus during development?",
+                "type": "heading"
+              },
+              {
+                "text": "DaeSik Yim: Our priority was to deliver data to the AI accelerator as quickly and efficiently as possible. Even a powerful accelerator can be limited if memory cannot supply data fast enough. At the same time, a sharp increase in power consumption at higher data rates can reduce the overall efficiency of the server.",
+                "type": "paragraph"
+              },
+              {
+                "text": "To balance these needs, LPDDR5X SOCAMM2 leverages the high-speed capabilities of LPDDR5X while maintaining ultra-low power consumption through several key innovations:",
+                "type": "paragraph"
+              },
+              {
+                "text": "To ensure high-speed data transmission, we applied 4-phase self-calibration1 to automatically correct phase skew2 between internal signals. This allowed us to reduce variability by up to 33.7% compared to the previous generation.3",
+                "type": "paragraph"
+              },
+              {
+                "alt": "Self-calibration process",
+                "caption": "▲ Self-calibration process",
+                "height": 851,
+                "src": "semiconductor/media/b668e362c79c2bb1248ed5c323f7992295247fab2dcf89057f8576ca57bd6054.jpg",
+                "type": "image",
+                "width": 1000
+              },
+              {
+                "alt": "Skew distribution before and after self-calibration",
+                "caption": "▲ Skew distribution before and after self-calibration",
+                "height": 388,
+                "src": "semiconductor/media/94dad2e3a1d2b78f4202506b87c6f24481f85b83fcaba15fd714831f609fa819.jpg",
+                "type": "image",
+                "width": 1000
+              },
+              {
+                "text": "We also implemented an AC-coupled scheme4 to widen the I/O margin, ensuring stable operation even if minor timing or voltage errors occur during read/write cycles. This enabled us to achieve a stable data rate of 10.7 Gbps in a single 24 GB LPDDR5X package.",
+                "type": "paragraph"
+              },
+              {
+                "alt": "Signal quality with and without AC-coupled techniques",
+                "caption": "▲ Signal quality with and without AC-coupled techniques",
+                "height": 375,
+                "src": "semiconductor/media/7afdd7535b7e6d9a45516c73a787fe8b456bce7c3fece4665a983e64d7cb1f49.jpg",
+                "type": "image",
+                "width": 1000
+              },
+              {
+                "text": "To mitigate power consumption during high-speed operations, we integrated low-level swing (LLS)5 technology, which reduced the data bus operating voltage6 from 1.05 V to 0.7 V. Additionally, we optimized the temperature-based refresh7 policy for server environments, reducing total system power consumption by 6%.8",
+                "type": "paragraph"
+              },
+              {
+                "text": "Our achievement lies in not just making a ‘faster’ memory, but a memory that effectively supports the unique performance demands of AI systems.",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "Q5. What was the biggest technical hurdle in developing LPDDR5X SOCAMM2, and how did you overcome it? Were there any moments that stood out?",
+                "type": "heading"
+              },
+              {
+                "text": "Hyunbo Kim (PL): In new product development, the reality of implementation often diverges from the initial design assumptions. For LPDDR5X SOCAMM2, verifying signal integrity, thermal management, and mounting reliability for a server-grade product was incredibly demanding. The biggest obstacle was the complete lack of an existing mounting platform to test the module.",
+                "type": "paragraph"
+              },
+              {
+                "text": "To overcome this, we took a proactive approach by utilizing existing mobile SoCs and client PC CPU boards, then designing custom circuits and rerouting signals to build our own proprietary evaluation platform. Successfully verifying LPDDR5X SOCAMM2’s operation on these modified boards was a major milestone. The expertise we gained in building such platforms will be a vital asset for our future next-generation memory developments.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Hong-Seung Yang (TL): Our greatest challenge was balancing the two conflicting goals of ‘increasing productivity’ and ‘ensuring high quality.’ To solve this, we focused on optimizing tests through low-power design and verification methodologies tailored for server applications. Rather than simply extending test times in the MBT9 and LFT10 processes, we used data-driven analysis to derive optimal test durations, simultaneously improving production efficiency and reliability.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Furthermore, to counter the unpredictable defect risks associated with AI workloads, we combined real-time monitoring with accelerated modeling to establish a system for early detection of anomalies in process data. We also analyzed deep degradation mechanisms like HCI11 and TDDB12 during the development stage to incorporate these findings into process optimization. By shifting our focus from ‘reactive measures’ to ‘proactive prevention,’ we were able to achieve a much higher level of product maturity.",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "Q6. No matter how great the technology, its value is defined by the impact it has on customers. What value does LPDDR5X SOCAMM2 provide to AI platforms and server systems, and what changes do you expect it to bring to the broader AI industry?",
+                "type": "heading"
+              },
+              {
+                "text": "Jay Oh (PL): The value of LPDDR5X SOCAMM2 comes from how effectively an AI system can use its performance. Every AI platform has different processor configurations and memory requirements, so memory needs to be optimized for each platform. For AI platform developers, LPDDR5X SOCAMM2 helps balance system performance and power efficiency. For server manufacturers, it offers design flexibility to meet different system requirements. For data center operators, it can help reduce power and cooling demands, making it easier to operate and scale AI infrastructure efficiently. As AI continues to evolve, we hope LPDDR5X SOCAMM2 will help improve the efficiency of AI infrastructure worldwide.",
+                "type": "paragraph"
+              },
+              {
+                "text": "In this session, we explored the core technologies and the development journey of LPDDR5X SOCAMM2 — a solution that has successfully extended the low-power benefits of mobile memory into the AI server domain. LPDDR5X SOCAMM2 is opening new possibilities by enhancing both the performance and power efficiency of AI infrastructure through its innovative design.",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "* The contents of this blog are provided for informational purposes only. No representation or warranty (whether express or implied) is made by Samsung or any of its affiliates and their respective officers, advisers, agents, or employees (collectively, “Samsung”) as to the accuracy, reasonableness or completeness of the information, statements, opinions, or matters contained in this blog, and they are provided on an “AS IS” basis.",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "* Samsung will not be responsible for any damages arising out of the use of, or otherwise relating to, the contents of this blog. Nothing in this blog grants you any license or rights in or to information, materials, or contents provided in this blog, or any other intellectual property.",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "* The contents of this blog may also include forward looking statements. Forward looking statements are not guarantees of future performance and that the actual developments of Samsung, the market, or the industry in which Samsung operates may differ materially from those made or suggested by the forward-looking statements contained in this blog.",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "* All product specifications and performance data included in this article reflect internal test results and are subject to variations by user’s system configurations. Actual performance may vary depending on use conditions and environment.",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "* Test results do not guarantee future performance under such test conditions, and the actual throughput or performance that any user will experience may vary depending upon many factors.",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "* All images shown are provided for illustrative purposes only and may not be an exact representation of the products.",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "* All design, features and specifications represented herein may change without notice.",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "* For further details on product specifications, please contact the sales representative of your region. https://semiconductor.samsung.com/about-us/global-network/sales-network",
+                "type": "heading"
+              },
+              {
+                "items": [
+                  "4-phase self-calibration: A technology that self-corrects timing deviations between four clock signals. ↩︎",
+                  "Phase skew: The phenomenon where internal semiconductor signals are delivered at slightly different intervals than intended. ↩︎",
+                  "Comparison basis: Compared to the previous generation (1a) at room temperature and a representative voltage of 1.05 V. ↩︎",
+                  "AC-coupled scheme: A circuit technology that blocks DC components and transmits only AC components of a signal. ↩︎",
+                  "Low-level swing (LLS): A circuit technology that reduces power consumption by minimizing the voltage swing during data transmission. ↩︎",
+                  "Data bus operating voltage: The voltage required for the circuit that transfers data between semiconductor components to function normally. ↩︎",
+                  "Refresh: The periodic operation of restoring charge in DRAM to prevent data loss. ↩︎",
+                  "Comparison basis: Compared to the previous generation (1a) at room temperature and a representative voltage of 1.05 V. ↩︎",
+                  "MBT (monitoring burn-in test): A method that applies accelerated stress (high temperature/voltage) while monitoring electrical characteristics to detect latent defects. ↩︎",
+                  "LFT (low frequency test): A process that verifies basic functions and electrical characteristics by operating the device at relatively low frequencies. ↩︎",
+                  "HCI (hot carrier injection): A degradation phenomenon where high-energy electrons damage the semiconductor device, degrading performance. ↩︎",
+                  "TDDB (time-dependent dielectric breakdown): A degradation phenomenon where cumulative voltage stress causes the insulating layer to eventually fail. ↩︎"
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "level": 2,
+                "text": "Download",
+                "type": "heading"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl1.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl2.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl3.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl4.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl5.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl6.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl7.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl8.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl9.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl10.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "No files found",
+                "type": "paragraph"
+              },
+              {
+                "text": "Copy text\n\nDownload files",
+                "type": "paragraph"
+              },
+              {
+                "text": "Copied to clipboard",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "Share",
+                "type": "heading"
+              },
+              {
+                "text": "Close",
+                "type": "paragraph"
+              },
+              {
+                "text": "X",
+                "type": "paragraph"
+              },
+              {
+                "text": "Facebook",
+                "type": "paragraph"
+              },
+              {
+                "text": "LinkedIn",
+                "type": "paragraph"
+              },
+              {
+                "text": "Tumblr",
+                "type": "paragraph"
+              },
+              {
+                "text": "e-mail",
+                "type": "paragraph"
+              },
+              {
+                "text": "WhatsApp",
+                "type": "paragraph"
+              },
+              {
+                "text": "Copy link",
+                "type": "paragraph"
+              }
+            ],
+            "label": "English"
+          },
+          "zh": {
+            "blocks": [
+              {
+                "level": 2,
+                "text": "[CES Innovation Awards® 2027 Honoree] LPDDR5X SOCAMM2：一款由低功耗移动内存驱动的紧凑型AI服务器模块",
+                "type": "heading"
+              },
+              {
+                "text": "2026年12月22日",
+                "type": "paragraph"
+              },
+              {
+                "text": "音频 播放",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "下载",
+                  "分享 打开",
+                  "打印"
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "text": "添加为Google首选来源",
+                "type": "paragraph"
+              },
+              {
+                "text": "在上一期CES Innovation Awards®访谈中，我们与UFS 5.0背后的团队一起探讨了边缘AI设备的潜力。这一次，我们将目光转向LPDDR5X SOCAMM2——一款计算机硬件与组件类别的获奖产品，它为大规模AI服务器带来了高性能与高能效。",
+                "type": "paragraph"
+              },
+              {
+                "text": "LPDDR5X SOCAMM2是一款下一代内存模块，它将LPDDR（最初为移动设备开发的技术）的低功耗优势带到了高性能AI服务器中。该模块将高带宽与高能效相结合，并采用紧凑的外形尺寸，为服务器制造商在系统设计上提供了更大的灵活性。",
+                "type": "paragraph"
+              },
+              {
+                "text": "我们与KyoungSun Kim（PL，DRAM解决方案团队）、Jay Oh（PL，产品规划团队）、DaeSik Yim（DRAM设计团队）、Hong-Seung Yang（TL，DRAM产品工程团队）以及Hyunbo Kim（PL，应用工程团队）进行了座谈，讨论了从产品构思、核心技术到开发过程中面临的严峻挑战以及内存技术未来路线图等方方面面。",
+                "type": "paragraph"
+              },
+              {
+                "alt": "(From left) Hong-Seung Yang (TL), Jay Oh (PL), Hyunbo Kim (PL), KyoungSun Kim (PL), DaeSik Yim",
+                "caption": "▲ (From left) Hong-Seung Yang (TL), Jay Oh (PL), Hyunbo Kim (PL), KyoungSun Kim (PL), DaeSik Yim",
+                "height": 561,
+                "src": "semiconductor/media/32e0fd99795da636f9c5a8fc60477099d7e2c62fa7957209fd5157573d9cf6aa.jpg",
+                "type": "image",
+                "width": 1000
+              },
+              {
+                "level": 2,
+                "text": "Q1. 恭喜贵公司荣获CES 2027 Innovation Awards Honoree。能否介绍一下LPDDR5X SOCAMM2，并说明其作为AI服务器内存的关键优势？",
+                "type": "heading"
+              },
+              {
+                "text": "KyoungSun Kim（PL）：LPDDR5X SOCAMM2是一款基于低功耗LPDDR5X技术的下一代AI服务器内存模块，该技术长期用于移动设备。随着AI模型日益复杂、数据量不断增长，AI服务器面临的核心挑战是在降低功耗的同时提供高内存性能。LPDDR5X SOCAMM2正是为同时满足这两项需求而设计的。它每个模块可提供高达153.6 GB/s的带宽，能效比传统DDR5 RDIMM高出70%以上。这一组合有助于AI服务器更快、更高效地处理大型数据集。",
+                "type": "paragraph"
+              },
+              {
+                "alt": "▲ Samsung’s LPDDR5X SOCAMM2, CES Innovation Awards Honoree",
+                "caption": "▲ Samsung’s LPDDR5X SOCAMM2, CES Innovation Awards Honoree",
+                "height": 449,
+                "src": "semiconductor/media/1ad652a2d9e745026d530115b4099c1ada661ecc1e2008bf617f3aa46172e3ac.jpg",
+                "type": "image",
+                "width": 1000
+              },
+              {
+                "level": 2,
+                "text": "Q2. LPDDR传统上用于移动设备。是什么促使你们将其引入高性能AI服务器，LPDDR5X SOCAMM2的开发又是如何开始的？",
+                "type": "heading"
+              },
+              {
+                "text": "Jay Oh（PL）：随着AI技术的发展，服务器内存需要跟上步伐。基于DDR的RDIMM历来是通用服务器的标准配置。随着AI服务器规模扩大，设计人员除了要考虑内存性能和容量，还需要考虑功耗、热管理以及服务器内部空间。我们看到了将LPDDR久经验证的能效优势引入服务器的机会。服务器的性能要求和运行环境与移动设备存在显著差异，因此我们需要一种专为AI服务器设计的新外形尺寸。这一挑战成为LPDDR5X SOCAMM2开发的起点。",
+                "type": "paragraph"
+              },
+              {
+                "alt": "Jay Oh (PL), Product Planning Team",
+                "caption": "▲ Jay Oh (PL), Product Planning Team",
+                "height": 561,
+                "src": "semiconductor/media/fa426e61a7e13e88a772370d0863a89fcc45727aecded18bd4e2db003c8f997e.jpg",
+                "type": "image",
+                "width": 1000
+              },
+              {
+                "level": 2,
+                "text": "Q3. LPDDR5X SOCAMM2的外观和手感与当前服务器中广泛使用的RDIMM有很大不同。你们为什么选择这种新外形尺寸，它为实际服务器系统带来了哪些好处？",
+                "type": "heading"
+              },
+              {
+                "text": "KyoungSun Kim（PL）：最显著的差异在于模块尺寸和安装方式。LPDDR5X SOCAMM2的设计尺寸比标准DDR5 RDIMM小约70%，并且不同于垂直安装的RDIMM，我们采用了水平安装结构。这种设计不仅仅是为了节省空间，更是为了最大限度地高效利用服务器有限的内部容积。在AI服务器中，高性能组件密集排列，空间效率和散热至关重要。低矮的水平结构提高了空间利用率，并确保气流顺畅。",
+                "type": "paragraph"
+              },
+              {
+                "alt": "LPDDR5X SOCAMM2: Optimized design for AI infrastructure",
+                "caption": "▲ LPDDR5X SOCAMM2: Optimized design for AI infrastructure",
+                "height": 616,
+                "src": "semiconductor/media/43eaf0567ac34e06eb71f01e560c8a36e23d3c22d914b49482dc74a76bfd4a01.jpg",
+                "type": "image",
+                "width": 1000
+              },
+              {
+                "text": "此外，传统RDIMM配置通常需要多个独立散热器，而LPDDR5X SOCAMM2允许使用单个主散热器，从而简化散热架构并提高散热效率。此外，传统LPDDR通常直接焊接在主板上，难以更换或升级，而LPDDR5X SOCAMM2被设计为可拆卸模块。这使用户无需更换主板即可更换或升级内存模块，显著提升了维护便利性。简而言之，这种外形规格是一种兼顾空间、散热和可维护性的综合设计选择。",
+                "type": "paragraph"
+              },
+              {
+                "alt": "KyoungSun Kim (PL), DRAM Solution Team",
+                "caption": "▲ KyoungSun Kim (PL), DRAM Solution Team",
+                "height": 561,
+                "src": "semiconductor/media/f6ba00738251be2a4b76b2277503a342baf6f972444bec2ac619eaccbf1158dd.jpg",
+                "type": "image",
+                "width": 1000
+              },
+              {
+                "level": 2,
+                "text": "Q4. LPDDR5X SOCAMM2同时实现高带宽和高能效，令人印象深刻。这一性能背后的核心技术是什么？开发过程中你们的主要关注点是什么？",
+                "type": "heading"
+              },
+              {
+                "text": "DaeSik Yim：我们的首要任务是以尽可能快的速度和尽可能高的效率将数据传输到AI加速器。即使加速器性能强大，如果内存无法足够快地提供数据，其性能也会受到限制。同时，在更高数据速率下功耗急剧上升，可能会降低服务器的整体效率。",
+                "type": "paragraph"
+              },
+              {
+                "text": "为了平衡这些需求，LPDDR5X SOCAMM2利用LPDDR5X的高速能力，同时通过多项关键创新保持超低功耗：",
+                "type": "paragraph"
+              },
+              {
+                "text": "为确保高速数据传输，我们采用了4相自校准1，以自动校正内部信号之间的相位偏差2。这使我们能够将变异性较上一代降低多达33.7%。3",
+                "type": "paragraph"
+              },
+              {
+                "alt": "Self-calibration process",
+                "caption": "▲ Self-calibration process",
+                "height": 851,
+                "src": "semiconductor/media/b668e362c79c2bb1248ed5c323f7992295247fab2dcf89057f8576ca57bd6054.jpg",
+                "type": "image",
+                "width": 1000
+              },
+              {
+                "alt": "Skew distribution before and after self-calibration",
+                "caption": "▲ Skew distribution before and after self-calibration",
+                "height": 388,
+                "src": "semiconductor/media/94dad2e3a1d2b78f4202506b87c6f24481f85b83fcaba15fd714831f609fa819.jpg",
+                "type": "image",
+                "width": 1000
+              },
+              {
+                "text": "我们还采用了交流耦合方案4来拓宽I/O裕量，确保即使在读/写周期中出现轻微时序或电压误差时也能稳定运行。这使我们能够在单个24 GB LPDDR5X封装中实现10.7 Gbps的稳定数据速率。",
+                "type": "paragraph"
+              },
+              {
+                "alt": "Signal quality with and without AC-coupled techniques",
+                "caption": "▲ Signal quality with and without AC-coupled techniques",
+                "height": 375,
+                "src": "semiconductor/media/7afdd7535b7e6d9a45516c73a787fe8b456bce7c3fece4665a983e64d7cb1f49.jpg",
+                "type": "image",
+                "width": 1000
+              },
+              {
+                "text": "为降低高速运行期间的功耗，我们集成了低电平摆幅（LLS）5技术，将数据总线工作电压6从1.05 V降至0.7 V。此外，我们针对服务器环境优化了基于温度的刷新7策略，使系统总功耗降低6%。8",
+                "type": "paragraph"
+              },
+              {
+                "text": "我们的成就在于不仅打造了“更快”的内存，更打造了能够有效支持AI系统独特性能需求的内存。",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "Q5. 开发LPDDR5X SOCAMM2过程中最大的技术障碍是什么？你们是如何克服的？有没有哪些时刻令人印象深刻？",
+                "type": "heading"
+              },
+              {
+                "text": "Hyunbo Kim（PL）：在新产品开发中，实际实现往往与最初的设计假设存在偏差。对于LPDDR5X SOCAMM2而言，验证服务器级产品的信号完整性、热管理和安装可靠性要求极高。最大的障碍是完全缺乏可用于测试该模块的现成安装平台。",
+                "type": "paragraph"
+              },
+              {
+                "text": "为克服这一障碍，我们采取了主动策略，利用现有的移动SoC和客户端PC CPU主板，然后设计定制电路并重新布线信号，构建了我们自己的专有评估平台。在这些改造后的主板上成功验证LPDDR5X SOCAMM2的运行是一个重要里程碑。我们在构建此类平台过程中获得的专业知识，将成为未来下一代内存开发的重要资产。",
+                "type": "paragraph"
+              },
+              {
+                "text": "Hong-Seung Yang（TL）：我们最大的挑战是平衡“提高生产率”和“确保高质量”这两个相互冲突的目标。为解决这一问题，我们专注于通过针对服务器应用量身定制的低功耗设计和验证方法学来优化测试。我们没有简单地在MBT9和LFT10流程中延长测试时间，而是利用数据驱动分析来确定最佳测试时长，同时提高生产效率和可靠性。",
+                "type": "paragraph"
+              },
+              {
+                "text": "此外，为应对与AI工作负载相关的不可预测的缺陷风险，我们将实时监控与加速建模相结合，建立了一套用于早期检测工艺数据异常的系统。我们还在开发阶段分析了HCI11和TDDB12等深层退化机制，并将这些发现纳入工艺优化。通过将重点从“被动应对”转向“主动预防”，我们得以实现更高水平的产品成熟度。",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "Q6. 无论技术多么出色，其价值都由它对客户产生的影响来定义。LPDDR5X SOCAMM2为AI平台和服务器系统提供了什么价值，您预计它将为更广泛的AI行业带来哪些变化？",
+                "type": "heading"
+              },
+              {
+                "text": "Jay Oh（PL）：LPDDR5X SOCAMM2的价值在于AI系统能够多有效地利用其性能。每个AI平台都有不同的处理器配置和内存需求，因此内存需要针对每个平台进行优化。对于AI平台开发者而言，LPDDR5X SOCAMM2有助于平衡系统性能与能效。对于服务器制造商而言，它提供了设计灵活性，以满足不同的系统需求。对于数据中心运营商而言，它有助于降低功耗和冷却需求，使AI基础设施的运营和扩展更加高效。随着AI的持续演进，我们希望LPDDR5X SOCAMM2能够帮助提升全球AI基础设施的效率。",
+                "type": "paragraph"
+              },
+              {
+                "text": "在本期内容中，我们探讨了LPDDR5X SOCAMM2的核心技术及其开发历程——这一解决方案成功地将移动内存的低功耗优势延伸到了AI服务器领域。LPDDR5X SOCAMM2通过其创新设计提升了AI基础设施的性能和能效，正在开辟新的可能性。",
+                "type": "paragraph"
+              },
+              {
+                "level": 4,
+                "text": "* 本博客内容仅供参考。Samsung及其任何关联公司及其各自的高管、顾问、代理或员工（统称“Samsung”）均不对本博客所含信息、陈述、观点或事项的准确性、合理性或完整性作出任何明示或暗示的陈述或保证，且相关内容均按“现状”提供。",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "* Samsung不对因使用本博客内容或以其他方式与本博客内容相关而产生的任何损害承担责任。本博客中的任何内容均不授予您对本博客所提供的信息、材料或内容的任何许可或权利，也不授予任何其他知识产权。",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "* 本博客内容还可能包含前瞻性陈述。前瞻性陈述并非对未来业绩的保证，Samsung、市场或Samsung所处行业的实际发展可能与本博客所载前瞻性陈述中作出或暗示的内容存在重大差异。",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "* 本文包含的所有产品规格和性能数据均反映内部测试结果，并可能因用户系统配置而有所不同。实际性能可能因使用条件和环境而异。",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "* 测试结果并不保证在此类测试条件下的未来性能，任何用户实际体验到的吞吐量或性能可能因多种因素而异。",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "* 所示所有图片仅供参考，可能并非产品的准确呈现。",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "* 本文所述的所有设计、功能和规格如有变更，恕不另行通知。",
+                "type": "heading"
+              },
+              {
+                "level": 4,
+                "text": "* 有关产品规格的更多详情，请联系您所在地区的销售代表。https://semiconductor.samsung.com/about-us/global-network/sales-network",
+                "type": "heading"
+              },
+              {
+                "items": [
+                  "4相自校准：一种自动校正四个时钟信号之间时序偏差的技术。↩︎",
+                  "相位偏斜：半导体内部信号以与预期略有不同的间隔传输的现象。↩︎",
+                  "对比基准：在室温和1.05 V代表性电压下，与上一代（1a）相比。↩︎",
+                  "交流耦合方案：一种阻断直流分量、仅传输信号交流分量的电路技术。↩︎",
+                  "低电平摆幅（LLS）：一种通过最小化数据传输期间的电压摆幅来降低功耗的电路技术。↩︎",
+                  "数据总线工作电压：半导体元件之间传输数据的电路正常工作所需的电压。↩︎",
+                  "刷新：定期恢复DRAM中的电荷以防止数据丢失的操作。↩︎",
+                  "对比基准：在室温和1.05 V代表性电压下，与上一代（1a）相比。↩︎",
+                  "MBT（监控老化测试）：一种在施加加速应力（高温/高压）的同时监控电学特性以检测潜在缺陷的方法。↩︎",
+                  "LFT（低频测试）：一种通过以相对较低的频率运行器件来验证基本功能和电学特性的流程。↩︎",
+                  "HCI（热载流子注入）：一种高能电子损伤半导体器件、导致性能退化的退化现象。↩︎",
+                  "TDDB（经时介电击穿）：一种累积电压应力最终导致绝缘层失效的退化现象。↩︎"
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "level": 2,
+                "text": "下载",
+                "type": "heading"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl1.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl2.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl3.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl4.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl5.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl6.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl7.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl8.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl9.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "Samsung-Semiconductors-LPDDR5X-SOCAMM2-CES-2027-CES-Innovation-Awards_dl10.jpg",
+                "type": "paragraph"
+              },
+              {
+                "text": "未找到文件",
+                "type": "paragraph"
+              },
+              {
+                "text": "复制文本\n\n下载文件",
+                "type": "paragraph"
+              },
+              {
+                "text": "已复制到剪贴板",
+                "type": "paragraph"
+              },
+              {
+                "level": 2,
+                "text": "分享",
+                "type": "heading"
+              },
+              {
+                "text": "关闭",
+                "type": "paragraph"
+              },
+              {
+                "text": "X",
+                "type": "paragraph"
+              },
+              {
+                "text": "Facebook",
+                "type": "paragraph"
+              },
+              {
+                "text": "LinkedIn",
+                "type": "paragraph"
+              },
+              {
+                "text": "Tumblr",
+                "type": "paragraph"
+              },
+              {
+                "text": "电子邮件",
+                "type": "paragraph"
+              },
+              {
+                "text": "WhatsApp",
+                "type": "paragraph"
+              },
+              {
+                "text": "复制链接",
+                "type": "paragraph"
+              }
+            ],
+            "label": "中文"
+          }
+        },
+        "schemaVersion": 1,
+        "sourceLanguage": "en",
+        "translationStatus": "complete",
+        "updatedAt": "2026-12-22T04:10:37.922370+00:00"
+      },
+      "axes": {
+        "ACT": 3,
+        "EVI": 4,
+        "IMP": 6,
+        "NOV": 5,
+        "REL": 6
+      },
+      "disclosureRole": "primary",
+      "eventType": "product",
+      "evidence": [
+        {
+          "quote": "LPDDR5X SOCAMM2 is a next-generation AI server memory module built on the low-po",
+          "sourceURL": "https://news.samsung.com/global/ces-innovation-awards-2027-honoree-lpddr5x-socamm2-a-compact-ai-server-module-powered-by-low-power-mobile-memory"
+        }
+      ],
+      "factKey": null,
+      "fetchedAt": "2026-12-22T04:02:58.882544+00:00",
+      "id": "semi-a218852ba54300b079dbb604",
+      "publishedAt": "2026-12-22T10:48:29+09:00",
+      "reason": "三星官方博客披露具体产品、带宽/能效/尺寸指标及自校准、AC耦合、LLS等工艺细节，属可核验的产品技术事实；但数据为内部测试、无客户量产或价格信息，故证据与可行动性中等。；存在待复核项",
+      "relatedSources": [],
+      "relevance": "PASS",
+      "score": 51,
+      "selected": false,
+      "sourceCredibility": "A",
+      "sourceId": "source-35",
+      "sourceMode": "SIGNAL",
+      "sourceName": "三星半导体",
+      "sourceTier": "T1",
+      "sourceType": "official",
+      "sourceURL": "https://news.samsung.com/global/ces-innovation-awards-2027-honoree-lpddr5x-socamm2-a-compact-ai-server-module-powered-by-low-power-mobile-memory",
+      "status": "review",
+      "summary": "三星称其LPDDR5X SOCAMM2为面向AI服务器的下一代内存模组，单模组带宽最高153.6 GB/s，能效较传统DDR5 RDIMM高70%以上，体积约小70%，采用水平安装与可拆卸设计；公司称相关性能数据来自内部测试，实际表现随系统配置变化。",
+      "tags": [
+        "DRAM、NAND、HBM 与代工"
+      ],
+      "title": "[CES Innovation Awards® 2027 Honoree] LPDDR5X SOCAMM2: A Compact AI Server Module Powered by Low-Power Mob ...",
+      "verification": {
+        "contentHash": "64048997c7458db39022163a3c16eefca219e941ff00783377ff1a226c09b140",
+        "publisherDateVerified": true
+      }
+    },
     {
       "articleBody": "2026-12-19\n\n1 点赞\n\n882 浏览\n\n12月18日，在高阶辅助驾驶加速走向主流市场、物理AI加快迈向规模化应用的关键阶段，以“新征程 共远征”为主题的2026地平线技术生态大会在深圳应势开幕。大会汇聚地平线生态与供应链伙伴，以及来自整车、具身智能等领域的产业决策者和行业专家，各方围绕智能汽车与智能机器人的技术演进、量产落地和生态协同展开深入探讨，共议物理AI从技术突破走向产业应用的新征程。地平线创始人兼CEO余凯博士发表开场主旨演讲，开启大会关于物理AI的深度讨论。\n\n大模型加速上车、机器人加快落地，正在将产业发展的焦点推向更高阶的计算效率与端侧智能。物理AI如何跨越技术验证，走向规模化、产业化应用，已成为全行业共同面对的时代命题。在主旨演讲中，余凯系统发布了面向智能汽车与具身智能的一系列技术进展与产业成果：星空6P和咖咖虾正式量产上车、面向L4级自动驾驶的超级计算平台征程7P、HSD下一代基座模型以及面向具身智能的HoloWorld开源模型框架。从智能驾驶的规模化普及，到面向物理AI计算底座的前瞻布局，余凯进一步阐明了地平线的发展方向：以产品技术筑牢根基，以开放协同拓宽征途，地平线将持续携手全球产业伙伴，把物理AI的技术蓝图，铺展为真实世界的规模化图景，共赴智能时代的新远征。\n\n星空6P量产启程，征程与HSD持续攀高，地平线生态已成为中国最大智驾生态\n\n演讲开篇，余凯直面当下汽车产业周期起伏、供应链震荡等多重现实变局，阐释了地平线从产品技术到生态模式的破局思路，他坦言：“企业的经营，永远不能避免黑天鹅和灰犀牛，但这不是我们停止前进的理由。地平线正以丰富的产品矩阵与灵活的商业模式，铸就高韧性的供应链能力。”\n\n星空芯片量产提速，高端市场持续突破。星空6P首发量产搭载于奇瑞风云T9L，后续还将陆续落地中国、德国豪华品牌旗舰车型、中国领先新能源品牌主流车型。星空6P单颗芯片即可满足舱驾一体、纯智驾、纯智舱三种用途，并可实现技术降本：舱驾一体方案中，DDR用量减少30%，单车成本节省约500美元；独立智驾方案中，DDR用量减少25%，单车成本节省约200美元，是车企兼顾舱驾融合体验与成本控制的新选择。\n\n征程芯片出货持续走高，构筑规模底座。地平线车规芯片累计出货量已突破1700万套，覆盖超40个汽车品牌、近500款车型，赋能超1000万车主。从一颗芯片出发，地平线持续与产业伙伴推动中国智驾规模化发展，逐步构建起覆盖智驾产业链的协作网络，发展成为中国智驾领域规模最大的开放生态。\n\nHSD商业落地迎来加速期，释放增长势能。过去一年，HSD持续推动高阶智驾规模化落地，携手大众、长城等合作伙伴，将城区辅助驾驶带入10万元级市场，商业化进程持续提速；HSD Together合作车型也同步开启交付。\n\n具身智能底座规模渐成，打开物理AI新价值曲线。在机器人领域，地瓜机器人芯片累计出货量突破1000万，成为机器人计算生态基座，覆盖下游100多个机器人品类。凭借超70%的客户覆盖率，地瓜旭日S系列已成为具身智能领域首选。此外，地瓜机器人还拥有25万全球开发者，覆盖42个国家与地区，为具身产业持续培育创新力量。\n\n从星空6P推动舱驾融合与技术降本，到征程家族支撑智驾规模化普及，再到HSD与地瓜机器人生态持续壮大，地平线用产品、生态、场景的全维布局沉淀出穿越周期的高韧性，构建多条增长曲线，更将技术能力从智能汽车拓展至更加广阔的物理世界。\n\n征程7P搭载两大原生IP及原生SoC架构，打造迈向L4自动驾驶的超级计算平台\n\n当下，智驾普惠打开了规模化空间，高阶自动驾驶也正加速演进。面向L4时代，行业需求早已不止于算力提升，视觉处理效率、系统带宽与实时响应能力都迎来了更高标准。在大会上，余凯带来迈向L4的超级计算平台征程7P，这是国内首款基于物理AI计算架构打造的智能驾驶芯片，采用原生SoC架构，融合第四代BPU黎曼与CV ISP两大原生IP，计划于2027年正式推向市场。\n\n第四代BPU黎曼率先搭载于征程7P芯片，是国内首个物理AI原生智能计算架构，定位为面向通用机器人的终极计算底座。黎曼架构带来强大的计算性能、灵活的通用算力以及丰富的精度支持，面向物理AI又快又准。它原生支持LLM、VLA、World Model等大模型架构，对比上一代产品，视觉Transformer性能实现5倍提升、面效比提升3倍、通用Vector算力提升3倍、Softmax性能提升10倍；支持2~32bit全精度覆盖，精度按需选择，开发效率提升5倍。\n\n同样首发搭载于征程7P上的地平线原生CV ISP，是国内首个“光子进，控制出”的端到端机器视觉系统，可与智驾算法联合训练，算法自动调参，节省人工环节。在处理效率方面，CV ISP视觉链路延时大幅下降，从主流方案的30毫秒降低至400微秒。在车辆以120公里/小时行驶时，由视觉处理延时带来的制动距离可从1米缩短至1厘米，几乎归零，留下更多安全决策窗口。在图像信息采集方面，CV ISP支持12路摄像头全在线并行处理，实现全链路12bit信号采集和传输，原始特征直达机器。相比传统方案，12bit能够保留更丰富的明暗层次，信息量提升16倍，提升车辆在逆光、暗光、夜间无路灯、雨雾以及小目标识别等复杂场景下的感知能力。\n\n两大原生IP深度协同，支持智能驾驶、舱驾融合、消费级机器人、具身智能等物理AI全场景应用，助力征程7P计算能力全面跃迁。征程7P还支持LPDDR6，带宽高达768GB/s，加上ISP等模块对带宽的节省，BPU可用带宽较上代提升4倍。超大带宽带来澎湃传输力与更低时延，能够释放大模型的性能极限。\n\n余凯将征程7P的核心优势概括为澎湃的传输力、强大的AI性能以及极致的多模态接入与处理能力。面向L4自动驾驶需求，征程7P核心模块全面原生，关键性能大幅跃迁，是“超级高、超级快、超级准”的计算平台。\n\n智驾技术仍需跃迁式演进，HSD Next Version将迈入“千公里级接管”时代\n\n智驾能力的增长曲线蕴藏着更大的想象空间。余凯研判：“智驾行业的Scaling Law才刚刚开始，当前技术进展远未触及智驾能力天花板，更庞大的算力与参数，将引爆更强悍的性能与进化。智驾技术不是线性爬坡，而是跃迁式演进。”\n\n余凯指出，当前行业城区智驾系统MPCI（平均关键接管里程）仍处于百公里级别，与L4自动驾驶要求还有显著差距。围绕这一判断，地平线HSD经过一年的快速迭代，通过持续提升模型规模与技术能力，逐步实现从全场景可用到复杂场景驾驭，完成功能Scaling这一阶段。接下来将通过端侧扩容、云端进化推动模型能力大幅度跃迁至能力Scaling阶段。从HSD V1.0到V2.1，再到即将推出的HSD Next Version，地平线持续推动MPCI快速提升，将引领智驾迈入“千公里接管”时代。\n\n当MPCI突破千公里级别，智驾也将迎来新的产业阶段。地平线以同源HSD基座模型驱动L2到L4协同演进，并启动全链路验证。在获批L4级自动驾驶道路测试资格后，地平线L4自动驾驶从封闭测试驶入真实开放道路，迈出规模化验证的关键一步。\n\n在产业狂飙中保持冷静，呼吁科学严谨的算力口径\n\n随着智驾加速普及、行业高速扩张、竞争空前加剧，市场中算力过度营销的现象愈演愈烈。针对行业中存在的等效算力放大现象，地平线认为等效算力缺乏统一标准、第三方无法检验。对此，余凯提出深刻思辨：“在狂飙中，我们仍需保持冷静。过度营销正在透支用户信任，而重建信任的第一步，是让算力回归真实。”\n\n循着这一方向指引，地平线联合中国汽车芯片标准检测认证联盟，倡导行业跳出TOPS纸面数字竞赛，采用科学严谨的算力宣传口径。地平线郑重承诺：未来采用8bit稠密算力作为统一算力口径。在余凯看来，任何时代、任何环境，做好产品和技术，是一家科技公司最根本的本分。相比追逐纸面参数与短期声量，持续创造价值的技术能力与健康繁荣的产业生态才是行稳致远的核心。\n\n咖咖虾开启整车智能体新范式，从“能聊天”进化为“能代劳”\n\n当大模型进入汽车，智能座舱的价值不再局限于语音交互与信息娱乐，而是能够理解需求、规划任务，然后主动执行。本次大会，余凯展示了国内首个整车智能体操作系统咖咖虾KKClaw，打通智驾与智舱，Agent控智驾、Agent原生交互、AIGC内容引擎和Agent分身四大核心持续提升，将汽车从交通工具升级为可执行任务的Agent载体。KKClaw即将在全新奇瑞风云T9L上量产首发，打造中国首款整车智能体SUV。\n\n依托整车Agent能力，KKClaw将自然语言交互进一步延伸至整车控制，用户可以通过一句话调用HSD完成指定车位泊入和动态改道以应对突发路况。在此基础上，KKClaw将实现AIGC内容引擎根据用户兴趣和实际行程动态生成个性化内容；多个Agent分工协作，并行完成超充规划、咖啡寻址等复杂任务，让汽车从理解单一指令，进一步具备处理复杂需求的能力。\n\nKKClaw端侧模型标准配置达到35B，旗舰配置可扩展至125B，将实现大模型本地部署，使云端Token消耗降低约50%。同时，核心特性全场景在线，无网、弱网环境下核心指令可用率仍达到100%。从“能聊”到“全能”，KKClaw将成为能够理解需求、调用能力、主动执行的整车智能伙伴。\n\nHoloWorld开源模型框架，全面拥抱机器人创新生态\n\n如果说智能汽车是物理AI率先实现规模化应用的领域，那么机器人则代表着物理AI更加广阔的未来。当数字AI与物理AI加速融合，云端AI是否会取代端侧AI？余凯对此给出了明确判断：“在具身智能领域，终局是端侧模型。”与云端AI相比，端侧模型能够更好地满足机器人实时感知、即时决策与自主执行需求。真正融入物理世界的端侧AI，才是具身智能走向规模化应用的关键。\n\n面向机器人产业下一阶段，地平线推出面向具身智能的HoloWorld开源模型框架。五大模块按眼睛、小脑、大脑、协作四层组织，包括LoFT视觉基座模型、HoloMotion-2全身运控基座、HoloBrain-0.5通用操作模型、HWM-0具身世界基座模型以及HoloAgent-1具身通用Agent框架，覆盖机器人的空间感知、运动控制、通用操作、环境理解与自主协作等核心能力。\n\n地平线希望通过开放的模型框架、开发工具与开发者成长体系，降低机器人开发门槛，让更多企业与开发者从技术探索走向产品创新，共同推动机器人产业走向繁荣。\n\n物理AI的伟大征程已然开始，中国必将诞生世界级的企业和生态\n\n在物理AI的大幕徐徐拉开之际，中国正凭借独特的结构性优势走向世界舞台中央。中国拥有完整的硬件制造与供应链体系、丰富的真实场景与模型数据，以及充分的商业化渠道。从制造业世界工厂迈向全球研发中心的过程中，中国也构建了世界级的研发与工程化能力。余凯认为：“中国企业在物理AI领域的先天优势叠加共振，必将诞生世界级的企业和生态”。基于这一判断，地平线将继续围绕端侧计算、基座模型和开放生态持续投入，向物理AI领域的全球计算平台迈进。\n\n新征程，共远征。余凯在演讲最后表示，物理AI领域的伟大征程，才刚刚开始。地平线将延续“赋能智能汽车和机器人，让人类生活更美好、更安全”的使命，以领先技术底座和利他开放生态，携手全球合作伙伴与开发者，共同推动智能驾驶与机器人技术创新，开启物理AI赋能人类美好生活的全新篇章。\n\n来源： 芯师爷\n\n1\n\n标签：地平线物理AI星空芯片\n\n1\n\n从协议到芯片：iTAP\"一碰即达\"背后的产业底座\n\n中国汽车芯片联盟2026全体成员大会在沪成功举办",
       "articleContent": {
@@ -240,7 +999,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-21T23:00:13.518369+00:00"
+        "updatedAt": "2026-12-22T04:10:37.922370+00:00"
       },
       "axes": {
         "ACT": 5,
@@ -1313,7 +2072,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "en",
         "translationStatus": "complete",
-        "updatedAt": "2026-12-21T23:00:13.518369+00:00"
+        "updatedAt": "2026-12-22T04:10:37.922370+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -1331,7 +2090,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-21T22:02:54.895559+00:00",
+      "fetchedAt": "2026-12-22T04:03:15.928252+00:00",
       "id": "semi-81189f1fa9596fb0ba37d46d",
       "publishedAt": "2026-12-18T09:30:00+00:00",
       "reason": "Arm官方博客披露具体IP产品、客户芯片与终端采用及性能数据，属可核实的半导体产品进展；但性能数据为Arm内部测试，商业放量尚待观察。；存在待复核项",
@@ -1353,7 +2112,7 @@
       ],
       "title": "Arm CSS for Mobile 2 delivers advanced AI-powered mobile experiences across the ecosystem",
       "verification": {
-        "contentHash": "b1f658bd4ba454bb7594014b83e0461b0015a8ea7ce55e851b8cb78b83fca86e",
+        "contentHash": "c9b18572b9c2dd6fd6da23fbec286d3468ca9b680790625c3cd268c250370fad",
         "publisherDateVerified": true
       }
     },
@@ -1563,7 +2322,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-21T23:00:13.518369+00:00"
+        "updatedAt": "2026-12-22T04:10:37.922370+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -1969,7 +2728,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-21T23:00:13.518369+00:00"
+        "updatedAt": "2026-12-22T04:10:37.922370+00:00"
       },
       "axes": {
         "ACT": 5,
@@ -1991,7 +2750,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-21T22:04:37.418557+00:00",
+      "fetchedAt": "2026-12-22T04:05:22.441912+00:00",
       "id": "semi-d8c90dcf1d0d83a03366139b",
       "publishedAt": "2026-12-18T10:30:29+08:00",
       "reason": "IPO及募资投向、自研主控量产、中山测试基地均为具体半导体价值链事实，证据来自招股书与港交所公告；但文中2026年上半年营收120亿元、净利40亿元与2025年全年59亿元营收、8.8亿元净利存在明显矛盾，且供应商集中度升至82.6%，需复核。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
@@ -2013,7 +2772,7 @@
       ],
       "title": "303亿！刚刚，湖南中专生创办的存储芯片公司IPO了",
       "verification": {
-        "contentHash": "b7e0f6afbff1ab783505bcbd19469fd926c2bd20c509d19664f9d0cf7a16a818",
+        "contentHash": "d1f6ac9bbfb9a19300d785f8f019f8eae8dae96c16c885c8fab2389a254f6cd7",
         "publisherDateVerified": true
       }
     },
@@ -2170,7 +2929,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-21T23:00:13.518369+00:00"
+        "updatedAt": "2026-12-22T04:10:37.922370+00:00"
       },
       "axes": {
         "ACT": 6,
@@ -2303,7 +3062,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-21T23:00:13.518369+00:00"
+        "updatedAt": "2026-12-22T04:10:37.922370+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -2614,7 +3373,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-21T23:00:13.518369+00:00"
+        "updatedAt": "2026-12-22T04:10:37.922370+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -3209,7 +3968,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "en",
         "translationStatus": "complete",
-        "updatedAt": "2026-12-21T23:00:13.518369+00:00"
+        "updatedAt": "2026-12-22T04:10:37.922370+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -3227,7 +3986,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-21T22:02:43.310830+00:00",
+      "fetchedAt": "2026-12-22T04:03:06.027405+00:00",
       "id": "semi-d6ff9bd7167b45b58e7b443c",
       "publishedAt": "2026-12-17T05:00:12+00:00",
       "reason": "属公司主导的学术会议论文，披露具体器件、16-Hi HBM与LLM服务仿真结果，具产业参考价值；但结论基于仿真与校准模型，尚未经流片或商业验证，可行动性有限。；存在待复核项",
@@ -3249,7 +4008,7 @@
       ],
       "title": "Different AI services require different ‘optimal memory’ solutions: SK hynix unveils next-generation HBM STCO platform linking devices to AI systems at IEDM 2026 | SK hynix Newsroom",
       "verification": {
-        "contentHash": "834ac90255d0adba150603028e95638130e058fd6efe6ac53da6934a4846469c",
+        "contentHash": "2d8db0e89c321f518244bc10dca3d09075242b419adb45abcb8e0ac6bb01eaff",
         "publisherDateVerified": true
       }
     },
@@ -3424,7 +4183,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "en",
         "translationStatus": "complete",
-        "updatedAt": "2026-12-21T23:00:13.518369+00:00"
+        "updatedAt": "2026-12-22T04:10:37.922370+00:00"
       },
       "axes": {
         "ACT": 5,
@@ -3797,7 +4556,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "en",
         "translationStatus": "complete",
-        "updatedAt": "2026-12-21T23:00:13.518369+00:00"
+        "updatedAt": "2026-12-22T04:10:37.922370+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -3815,7 +4574,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-21T22:02:38.981938+00:00",
+      "fetchedAt": "2026-12-22T04:03:01.667696+00:00",
       "id": "semi-b72a55d102e262491ea01c42",
       "publishedAt": "2026-12-16T14:00:00+09:00",
       "reason": "明确披露三星与KDDI的AI原生Open RAN合作、XDU100基带产品及2027年商用时间表，属具体客户与产品事件；性能提升数据为公司预期，尚待商用验证。；存在待复核项",
@@ -3837,7 +4596,7 @@
       ],
       "title": "Samsung and KDDI Deepen Strategic Partnership To Advance AI-Driven Network Evolution",
       "verification": {
-        "contentHash": "d9e86bd80234704aeda1ba6800ba39373b765f78cc7d0722110229f1c7f08881",
+        "contentHash": "6edd388d41764704bb452c0619307c8ad743adbd57a1062341b00424f375ac3a",
         "publisherDateVerified": true
       }
     },
@@ -3958,7 +4717,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-21T23:00:13.518369+00:00"
+        "updatedAt": "2026-12-22T04:10:37.922370+00:00"
       },
       "axes": {
         "ACT": 5,
@@ -4139,7 +4898,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-21T23:00:13.518369+00:00"
+        "updatedAt": "2026-12-22T04:10:37.922370+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -4742,7 +5501,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "en",
         "translationStatus": "complete",
-        "updatedAt": "2026-12-21T23:00:13.518369+00:00"
+        "updatedAt": "2026-12-22T04:10:37.922370+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -4760,7 +5519,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-21T22:02:48.916904+00:00",
+      "fetchedAt": "2026-12-22T04:03:10.798455+00:00",
       "id": "semi-39304fb6b16e46980028b9e5",
       "publishedAt": "2026-12-15T05:00:05+00:00",
       "reason": "公司官方新闻稿披露具体工艺路线（晶圆键合POC/PUC、DTCO/STCO）与量化指标，属可核实的产业技术事实；但性能数据为公司自述、部分为会议论文阶段，尚待第三方验证。；存在待复核项",
@@ -4782,7 +5541,7 @@
       ],
       "title": "‘Memory performance is AI performance’: SK hynix presents vision for integrated AI memory platform in IEDM 2026 plenary keynote | SK hynix Newsroom",
       "verification": {
-        "contentHash": "4cd7bffb58a0968ce3001d9d6d5a1732768a93adc975560faf81b4130845326d",
+        "contentHash": "f88da1c88293fa9be4f18ff6ff07ea673ee29f30d9f4524dd0b6d69dc4e808aa",
         "publisherDateVerified": true
       }
     },
@@ -5015,7 +5774,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-21T23:00:13.518369+00:00"
+        "updatedAt": "2026-12-22T04:10:37.922370+00:00"
       },
       "axes": {
         "ACT": 5,
@@ -5037,7 +5796,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-21T22:04:38.864115+00:00",
+      "fetchedAt": "2026-12-22T04:05:26.878961+00:00",
       "id": "semi-80ce15a357f79d4b6817122d",
       "publishedAt": "2026-12-15T12:24:37+08:00",
       "reason": "海光官方公告披露DCU-4G规格与工程样品送样，属具体产品与工艺进展，价值链位置明确；但尚处工程样品阶段，量产与客户验证未完成，性能数据为公司口径。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
@@ -5059,7 +5818,7 @@
       ],
       "title": "刚刚，海光亮出GPU王牌，造国内最强超节点，能训十万亿参数大模型",
       "verification": {
-        "contentHash": "7995dd08b45e39b45d4283ab8f25b47dbc13eaae11986278d9c75daa6438e938",
+        "contentHash": "f49b9fec1ab1fa6c45c57a0962b039e75c6ee61d88f30aaab45406f44f6b6da1",
         "publisherDateVerified": true
       }
     },
@@ -61168,15 +61927,73 @@
       "collectionPriority": "P0",
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/index.html",
-      "continuation": [
-        "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/index.html"
-      ],
+      "continuation": [],
       "credibility": "A",
-      "discovered": 0,
+      "discovered": 32,
       "eligible": 0,
       "enabled": true,
       "errorReason": "publication_dates_conflict",
       "errors": [
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/gzdt/art/2026/art_9788e4678f784a7bbfb0b63b40069a39.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/gzdt/art/2026/art_09493708e98b46c29cabc48dc2b7cf3e.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/gzdt/art/2026/art_5c787fc3142844ae990fb5656f89e26d.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/zcwj/art/2026/art_e388b44e2fc54c0fbc233629e157fcda.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/zcwj/art/2026/art_4469a3fdf68e4feb931eefd616130fe8.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/zcwj/art/2026/art_9c46f068b82a474a9af2d659262208ad.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/bzgf/art/2026/art_6e51363694cf4dcfb5b65cf01b1ef619.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/bzgf/art/2026/art_d5c1209b889b45fa97d4562845b1e184.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/bzgf/art/2026/art_aa3d388740bf49508b42196d4b3cefdb.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/bzgf/art/2025/art_26639a3dd95442338a24eee9c25b1996.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/cydt/art/2025/art_59857dc471264d918eab22a8e2484ea5.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/cydt/art/2025/art_bbed4a4c51664a98be73d9a7793d710f.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/cydt/art/2025/art_cb133d3b4c6e43b8a78b74223648830d.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/cydt/art/2025/art_761ef6c2e07c4af5ba7154f7736a07f9.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/cydt/art/2025/art_048bc705dc7145cd89ce1d5f88ec0d81.html"
+        },
         {
           "reason": "publication_dates_conflict",
           "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/dxyy/art/2026/art_52822964ed8f4209bbf49618d7e232d7.html"
@@ -61194,10 +62011,10 @@
           "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/dxyy/art/2025/art_7033513e02744be09b01c9b7c7cad9e8.html"
         }
       ],
-      "fetched": 1,
+      "fetched": 13,
       "id": "source-06",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:00:13.301435+00:00",
+      "lastCheckedAt": "2026-12-22T04:00:13.522145+00:00",
       "lastPublishedAt": "2026-11-30T11:22:00+08:00",
       "lastSuccessAt": "2026-12-06T10:01:09.272179+00:00",
       "mode": "SIGNAL",
@@ -61211,7 +62028,7 @@
       "subsector": "监管和原始披露",
       "tier": "T1",
       "trialItems": 6,
-      "truncated": true,
+      "truncated": false,
       "verificationUrl": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/index.html"
     },
     {
@@ -61236,7 +62053,7 @@
       "fetched": 0,
       "id": "source-07",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:00:13.302211+00:00",
+      "lastCheckedAt": "2026-12-22T04:00:13.522501+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -61275,7 +62092,7 @@
       "fetched": 0,
       "id": "source-08",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:00:16.289990+00:00",
+      "lastCheckedAt": "2026-12-22T04:00:18.142538+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -61459,7 +62276,7 @@
       "fetched": 0,
       "id": "source-10",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:00:17.979071+00:00",
+      "lastCheckedAt": "2026-12-22T04:00:18.771005+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -61498,7 +62315,7 @@
       "fetched": 0,
       "id": "source-11",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:00:22.445861+00:00",
+      "lastCheckedAt": "2026-12-22T04:00:54.804390+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -61570,7 +62387,7 @@
       "fetched": 0,
       "id": "source-13",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:00:23.017943+00:00",
+      "lastCheckedAt": "2026-12-22T04:00:55.392468+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -61623,7 +62440,7 @@
       "fetched": 9,
       "id": "source-14",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:00:39.015821+00:00",
+      "lastCheckedAt": "2026-12-22T04:01:08.862468+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -61660,7 +62477,7 @@
       "fetched": 0,
       "id": "source-15",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:00:51.402301+00:00",
+      "lastCheckedAt": "2026-12-22T04:01:11.905355+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -61683,23 +62500,38 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.naura.com/news/news.html",
       "continuation": [
-        "https://www.naura.com/news/news.html"
+        "https://www.naura.com/content/details_31_2320.html",
+        "https://www.naura.com/content/details_50_2323.html",
+        "https://www.naura.com/content/details_50_2289.html",
+        "https://www.naura.com/content/details_50_2252.html",
+        "https://www.naura.com/content/details_50_2251.html",
+        "https://www.naura.com/content/details_51_2324.html",
+        "https://www.naura.com/content/details_51_2291.html",
+        "https://www.naura.com/content/details_51_2290.html"
       ],
       "credibility": "A",
-      "discovered": 0,
+      "discovered": 10,
       "eligible": 0,
       "enabled": true,
-      "errorReason": "connection_failed",
+      "errorReason": "publication_date_missing",
       "errors": [
         {
+          "reason": "publication_date_missing",
+          "url": "https://www.naura.com/content/details_31_2322.html"
+        },
+        {
           "reason": "connection_failed",
-          "url": "https://www.naura.com/news/news.html"
+          "url": "https://www.naura.com/content/details_31_2321.html"
+        },
+        {
+          "reason": "source_deadline_reached",
+          "url": "https://www.naura.com/content/details_31_2320.html"
         }
       ],
-      "fetched": 0,
+      "fetched": 1,
       "id": "source-16",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:00:55.125901+00:00",
+      "lastCheckedAt": "2026-12-22T04:01:16.001050+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -61738,7 +62570,7 @@
       "fetched": 0,
       "id": "source-17",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-21T22:01:00.171144+00:00",
+      "lastCheckedAt": "2026-12-22T04:01:16.519839+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -61776,7 +62608,7 @@
       "fetched": 0,
       "id": "source-18",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:01:06.369367+00:00",
+      "lastCheckedAt": "2026-12-22T04:01:21.086767+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -61815,7 +62647,7 @@
       "fetched": 0,
       "id": "source-19",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-21T22:01:11.320962+00:00",
+      "lastCheckedAt": "2026-12-22T04:01:26.110342+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -61853,7 +62685,7 @@
       "fetched": 0,
       "id": "source-20",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-21T22:01:15.408052+00:00",
+      "lastCheckedAt": "2026-12-22T04:01:29.193439+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -61891,7 +62723,7 @@
       "fetched": 0,
       "id": "source-21",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:01:18.210567+00:00",
+      "lastCheckedAt": "2026-12-22T04:01:33.443206+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -61930,7 +62762,7 @@
       "fetched": 0,
       "id": "source-22",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:01:18.906944+00:00",
+      "lastCheckedAt": "2026-12-22T04:01:34.241815+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -61971,7 +62803,7 @@
       "fetched": 0,
       "id": "source-23",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:01:18.985025+00:00",
+      "lastCheckedAt": "2026-12-22T04:01:34.318187+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62008,7 +62840,7 @@
       "fetched": 0,
       "id": "source-24",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:01:23.796570+00:00",
+      "lastCheckedAt": "2026-12-22T04:01:39.504111+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62047,7 +62879,7 @@
       "fetched": 0,
       "id": "source-25",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:01:24.118792+00:00",
+      "lastCheckedAt": "2026-12-22T04:01:39.836902+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62084,7 +62916,7 @@
       "fetched": 0,
       "id": "source-26",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:01:25.427570+00:00",
+      "lastCheckedAt": "2026-12-22T04:01:45.180096+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62138,20 +62970,10 @@
     {
       "collectionMethod": "direct",
       "collectionPriority": "P0",
-      "collectionStatus": "partial",
+      "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.trendforce.com/presscenter/news/Semiconductors",
       "continuation": [
-        "https://www.trendforce.com/presscenter/news/20261130-13330.html",
-        "https://www.trendforce.com/presscenter/news/20260428-13023.html",
-        "https://www.trendforce.com/presscenter/news/20260420-13017.html",
-        "https://www.trendforce.com/presscenter/news/20260415-13013.html",
-        "https://www.trendforce.com/presscenter/news/20260408-13003.html",
-        "https://www.trendforce.com/presscenter/news/20260407-13001.html",
-        "https://www.trendforce.com/presscenter/news/20260225-12934.html",
-        "https://www.trendforce.com/presscenter/news/20260213-12929.html",
-        "https://www.trendforce.com/presscenter/news/20260210-12919.html",
-        "https://www.trendforce.com/presscenter/news/20260209-12917.html",
-        "https://www.trendforce.com/presscenter/news/20260205-12914.html",
+        "https://www.trendforce.com/presscenter/news/Semiconductors",
         "https://www.trendforce.com/presscenter/news/Semiconductors?page=39",
         "https://www.trendforce.com/presscenter/news/Semiconductors?page=30",
         "https://www.trendforce.com/presscenter/news/Semiconductors?page=6",
@@ -62169,20 +62991,15 @@
         "https://www.trendforce.com/presscenter/news/Semiconductors?page=20"
       ],
       "credibility": "A",
-      "discovered": 50,
-      "eligible": 2,
+      "discovered": 0,
+      "eligible": 0,
       "enabled": true,
-      "errorReason": "request_budget_reached",
-      "errors": [
-        {
-          "reason": "request_budget_reached",
-          "url": "https://www.trendforce.com/presscenter/news/20261130-13330.html"
-        }
-      ],
-      "fetched": 39,
+      "errorReason": null,
+      "errors": [],
+      "fetched": 11,
       "id": "source-28",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:01:25.809460+00:00",
+      "lastCheckedAt": "2026-12-22T04:01:45.660861+00:00",
       "lastPublishedAt": "2026-12-18T14:24:44+08:00",
       "lastSuccessAt": "2026-12-21T22:01:34.961724+00:00",
       "mode": "SIGNAL",
@@ -62205,96 +63022,119 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.cinno.com.cn/industry",
       "continuation": [
-        "https://www.cinno.com.cn/industry",
-        "https://www.cinno.com.cn/industry?page=15",
-        "https://www.cinno.com.cn/industry?page=19",
-        "https://www.cinno.com.cn/industry?page=23",
-        "https://www.cinno.com.cn/industry?page=6",
-        "https://www.cinno.com.cn/industry?page=2",
-        "https://www.cinno.com.cn/industry?page=32",
-        "https://www.cinno.com.cn/industry?page=34",
-        "https://www.cinno.com.cn/industry?page=26",
-        "https://www.cinno.com.cn/industry?page=9",
         "https://www.cinno.com.cn/industry?page=13",
         "https://www.cinno.com.cn/industry?page=29",
         "https://www.cinno.com.cn/industry?page=37",
-        "https://www.cinno.com.cn/industry?page=4"
+        "https://www.cinno.com.cn/industry?page=4",
+        "https://www.cinno.com.cn/industry?page=16",
+        "https://www.cinno.com.cn/industry?page=20",
+        "https://www.cinno.com.cn/industry?page=24",
+        "https://www.cinno.com.cn/industry?page=7",
+        "https://www.cinno.com.cn/industry?page=3",
+        "https://www.cinno.com.cn/industry?page=33",
+        "https://www.cinno.com.cn/industry?page=35",
+        "https://www.cinno.com.cn/industry?page=27",
+        "https://www.cinno.com.cn/industry?page=10"
       ],
       "credibility": "B",
-      "discovered": 0,
+      "discovered": 22,
       "eligible": 0,
       "enabled": true,
       "errorReason": "article_body_incomplete",
       "errors": [
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210413"
+          "url": "https://www.cinno.com.cn/industry/news/2025_edition_epaper_industry_development_white_paper"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210317"
+          "url": "https://www.cinno.com.cn/industry/news/2025-2030_china_passenger_vehicle_market_ar-hud_standard_equipment_volume_cagr_to_reach_30_percent"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/210316"
+          "url": "https://www.cinno.com.cn/industry/news/1h_25_global_semiconductor_equipment_vendors_market_size_ranking_top10"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210312"
+          "url": "https://www.cinno.com.cn/industry/news/2024_china_mainland_large_size_panel_pmic_market_2_point_5b_yuan_3_year_growth_momentum_strong"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210309"
+          "url": "https://www.cinno.com.cn/industry/news/618_ar_market_restructured_three_price_tiers_lead_new_products_boost_consumption"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210306"
+          "url": "https://www.cinno.com.cn/industry/news/20211206"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210712"
+          "url": "https://www.cinno.com.cn/industry/news/20211202"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210709"
+          "url": "https://www.cinno.com.cn/industry/news/20211129"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210909"
+          "url": "https://www.cinno.com.cn/industry/news/20211126"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210628"
+          "url": "https://www.cinno.com.cn/industry/news/20211122"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/210918120235357"
+          "url": "https://www.cinno.com.cn/industry/news/211119124122429"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210623"
+          "url": "https://www.cinno.com.cn/industry/news/20210825"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210622"
+          "url": "https://www.cinno.com.cn/industry/news/210917145010282"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/2025_global_panel_makers_revenue_up_1_percent_yoy_operating_profit_improved_markedly"
+          "url": "https://www.cinno.com.cn/industry/news/210917145031206"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/2026_global_foldable_phone_panel_shipments_expected_to_reach_twenty_eight_million_pieces_up_fifty_on"
+          "url": "https://www.cinno.com.cn/industry/news/210917145054357"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/2026_china_passenger_car_front_cockpit_oled_penetration_expected_up_eighteen_percent_yoy"
+          "url": "https://www.cinno.com.cn/industry/news/20210901"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/210917145048342"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/20210820"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/20210819"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/20210817"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/2020-2025_china_smartphone_composite_back_cover_market_trend_analysis"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/2024globalpanel250228"
         }
       ],
       "fetched": 0,
       "id": "source-29",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-21T22:02:02.374638+00:00",
+      "lastCheckedAt": "2026-12-22T04:01:53.289772+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62332,7 +63172,7 @@
       "fetched": 0,
       "id": "source-30",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-21T22:02:31.593133+00:00",
+      "lastCheckedAt": "2026-12-22T04:02:56.498048+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62403,7 +63243,7 @@
       "fetched": 10,
       "id": "source-32",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:02:31.621538+00:00",
+      "lastCheckedAt": "2026-12-22T04:02:56.520369+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62442,7 +63282,7 @@
       "fetched": 0,
       "id": "source-33",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:02:35.171759+00:00",
+      "lastCheckedAt": "2026-12-22T04:02:56.533256+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62481,7 +63321,7 @@
       "fetched": 0,
       "id": "source-34",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:02:36.034992+00:00",
+      "lastCheckedAt": "2026-12-22T04:02:57.568759+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62506,10 +63346,18 @@
       "continuation": [],
       "credibility": "A",
       "discovered": 50,
-      "eligible": 4,
+      "eligible": 6,
       "enabled": true,
       "errorReason": "feed_article_date_conflict",
       "errors": [
+        {
+          "reason": "feed_article_date_conflict",
+          "url": "https://news.samsung.com/global/editorial-trust-the-foundation-of-a-true-ai-companion"
+        },
+        {
+          "reason": "feed_article_date_conflict",
+          "url": "https://news.samsung.com/global/samsung-unveils-new-soundbar-lineup-ahead-of-ces-2027-led-by-flagship-hw-q1000j"
+        },
         {
           "reason": "feed_article_date_conflict",
           "url": "https://news.samsung.com/global/samsung-unveils-the-first-look-2027-teaser"
@@ -62539,12 +63387,12 @@
           "url": "https://news.samsung.com/global/samsungs-approach-to-smart-tv-accessibility-earns-gaad-foundation-recognition"
         }
       ],
-      "fetched": 11,
+      "fetched": 15,
       "id": "source-35",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-21T22:02:36.120402+00:00",
-      "lastPublishedAt": "2026-12-17T21:00:00+09:00",
-      "lastSuccessAt": "2026-12-21T22:02:40.426869+00:00",
+      "lastCheckedAt": "2026-12-22T04:02:57.611821+00:00",
+      "lastPublishedAt": "2026-12-22T11:00:00+09:00",
+      "lastSuccessAt": "2026-12-22T04:03:02.787620+00:00",
       "mode": "SIGNAL",
       "name": "三星半导体",
       "publisher": "Samsung Semiconductor",
@@ -62555,7 +63403,7 @@
       "status": "partial",
       "subsector": "国际企业直接披露",
       "tier": "T1",
-      "trialItems": 18,
+      "trialItems": 20,
       "truncated": false
     },
     {
@@ -62565,8 +63413,8 @@
       "collectionUrl": "https://news.skhynix.com/en/feed/",
       "continuation": [],
       "credibility": "A",
-      "discovered": 20,
-      "eligible": 6,
+      "discovered": 10,
+      "eligible": 5,
       "enabled": true,
       "errorReason": "article_body_incomplete",
       "errors": [
@@ -62587,12 +63435,12 @@
           "url": "https://news.skhynix.com/en/keynote-speech-in-iedm-2026-03/"
         }
       ],
-      "fetched": 6,
+      "fetched": 5,
       "id": "source-36",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-21T22:02:41.012085+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:03.100644+00:00",
       "lastPublishedAt": "2026-12-17T05:00:12+00:00",
-      "lastSuccessAt": "2026-12-21T22:02:49.318580+00:00",
+      "lastSuccessAt": "2026-12-22T04:03:10.798455+00:00",
       "mode": "SIGNAL",
       "name": "SK 海力士",
       "publisher": "SK 海力士",
@@ -62626,7 +63474,7 @@
       "fetched": 0,
       "id": "source-37",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:02:49.319768+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:10.800723+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62665,7 +63513,7 @@
       "fetched": 0,
       "id": "source-38",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:02:49.882978+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:11.701422+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62704,7 +63552,7 @@
       "fetched": 0,
       "id": "source-39",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:02:50.125974+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:11.990630+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62743,7 +63591,7 @@
       "fetched": 0,
       "id": "source-40",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:02:50.234747+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:12.024432+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62780,7 +63628,7 @@
       "fetched": 0,
       "id": "source-41",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:02:50.284101+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:12.049023+00:00",
       "lastPublishedAt": "2026-11-25T18:00:00-05:00",
       "lastSuccessAt": "2026-12-02T22:02:39.924688+00:00",
       "mode": "SIGNAL",
@@ -62821,7 +63669,7 @@
       "fetched": 1,
       "id": "source-42",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:02:50.900465+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:12.678780+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62860,7 +63708,7 @@
       "fetched": 0,
       "id": "source-43",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:02:51.669677+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:13.451510+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62897,7 +63745,7 @@
       "fetched": 0,
       "id": "source-44",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-21T22:02:52.025542+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:13.812024+00:00",
       "lastPublishedAt": "2026-12-08T16:05:00-05:00",
       "lastSuccessAt": "2026-12-15T10:02:55.952492+00:00",
       "mode": "SIGNAL",
@@ -62928,9 +63776,9 @@
       "fetched": 3,
       "id": "source-45",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-21T22:02:52.389904+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:14.223998+00:00",
       "lastPublishedAt": "2026-12-21T14:22:33+00:00",
-      "lastSuccessAt": "2026-12-21T22:02:55.224443+00:00",
+      "lastSuccessAt": "2026-12-22T04:03:16.199651+00:00",
       "mode": "SIGNAL",
       "name": "Arm",
       "publisher": "Arm",
@@ -62964,7 +63812,7 @@
       "fetched": 0,
       "id": "source-46",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:02:55.226618+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:16.201760+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63001,7 +63849,7 @@
       "fetched": 0,
       "id": "source-47",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:02:56.020684+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:16.679334+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63038,7 +63886,7 @@
       "fetched": 0,
       "id": "source-48",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:02:58.090789+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:21.589984+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63111,7 +63959,7 @@
       "fetched": 1,
       "id": "source-49",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:03:02.099864+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:25.225332+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63148,7 +63996,7 @@
       "fetched": 0,
       "id": "source-50",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:03:06.461934+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:27.075101+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63497,7 +64345,7 @@
       "fetched": 0,
       "id": "source-54",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:03:08.309162+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:28.790229+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63571,7 +64419,7 @@
       "fetched": 0,
       "id": "source-56",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-21T22:03:11.889227+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:32.928674+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63593,35 +64441,20 @@
       "collectionStatus": "partial",
       "collectionUrl": "https://semiengineering.com/feed/",
       "continuation": [
-        "https://semiengineering.com/breaking-the-memory-wall-how-hbm-powers-ai-data-centers/",
-        "https://semiengineering.com/does-photonics-have-a-moores-law/",
-        "https://semiengineering.com/sentaurus-ii-ai-driven-multi-scale-multi-physics-tcad-from-silicon-to-systems/",
-        "https://semiengineering.com/advanced-packaging-conference-how-power-and-interconnects-are-driving-ai-system-performance/",
-        "https://semiengineering.com/high-na-euv-the-next-generation-of-ai-chipmaking-emerges/",
-        "https://semiengineering.com/leading-edge-processes-for-the-ai-era/",
-        "https://semiengineering.com/tcad-aware-spice-model-extraction-with-utmost-iv-from-manufacturing-to-surrogate-circuit-modeling/",
-        "https://semiengineering.com/unlocking-z-pitch-scaling-for-next-generation-3d-nand-flash/",
-        "https://semiengineering.com/blog-review-dec-16-3/",
-        "https://semiengineering.com/what-comes-after-axi-bridges/",
-        "https://semiengineering.com/chip-industry-technical-paper-roundup-dec-15/"
+        "https://semiengineering.com/feed/"
       ],
       "credibility": "B",
-      "discovered": 30,
-      "eligible": 17,
+      "discovered": 0,
+      "eligible": 11,
       "enabled": true,
-      "errorReason": "source_deadline_reached",
-      "errors": [
-        {
-          "reason": "source_deadline_reached",
-          "url": "https://semiengineering.com/breaking-the-memory-wall-how-hbm-powers-ai-data-centers/"
-        }
-      ],
-      "fetched": 17,
+      "errorReason": null,
+      "errors": [],
+      "fetched": 11,
       "id": "source-57",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-21T22:03:12.924913+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:33.083886+00:00",
       "lastPublishedAt": "2026-12-21T18:37:33+00:00",
-      "lastSuccessAt": "2026-12-21T22:04:13.911755+00:00",
+      "lastSuccessAt": "2026-12-22T04:04:06.978305+00:00",
       "mode": "SIGNAL",
       "name": "Semiconductor Engineering",
       "publisher": "Semiconductor Engineering",
@@ -63641,11 +64474,6 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.eetimes.com/feed/",
       "continuation": [
-        "https://www.eetimes.com/trust-makes-ai-acceleration-possible-in-semiconductor-engineering/",
-        "https://www.eetimes.com/biwin-to-show-ai-memory-and-high-density-storage-at-ces-2027/",
-        "https://www.eetimes.com/asi-powering-implantable-medical-devices-with-ultra-low-power-asics/",
-        "https://www.eetimes.com/consumer-memory-crunch-u-s-manufacturing-push-behind-apple-micron-deal/",
-        "https://www.eetimes.com/simplifying-sensor-selection-accelerating-design-and-enabling-smarter-applications/",
         "https://www.eetimes.com/building-smarter-more-secure-automation-networks-with-single-pair-ethernet-10base-t1s/",
         "https://www.eetimes.com/from-sensors-to-decisions-building-deterministic-edge-intelligence-with-dsp/",
         "https://www.eetimes.com/ibm-explains-how-quantum-will-make-billions-by-2030/",
@@ -63674,33 +64502,33 @@
       "errors": [
         {
           "reason": "article_fetch_timeouterror",
-          "url": "https://www.eetimes.com/the-hidden-cost-of-idle-qubits/"
+          "url": "https://www.eetimes.com/trust-makes-ai-acceleration-possible-in-semiconductor-engineering/"
         },
         {
           "reason": "article_fetch_timeouterror",
-          "url": "https://www.eetimes.com/ibm-ionq-make-the-case-for-enterprise-quantum-computing/"
+          "url": "https://www.eetimes.com/biwin-to-show-ai-memory-and-high-density-storage-at-ces-2027/"
         },
         {
           "reason": "article_fetch_timeouterror",
-          "url": "https://www.eetimes.com/stmicro-hopes-its-manufacturing-expertise-will-unlock-optical-connectivity-for-ai/"
+          "url": "https://www.eetimes.com/asi-powering-implantable-medical-devices-with-ultra-low-power-asics/"
         },
         {
           "reason": "article_fetch_timeouterror",
-          "url": "https://www.eetimes.com/nordic-plugs-into-edge-ai-silent-revolution/"
+          "url": "https://www.eetimes.com/consumer-memory-crunch-u-s-manufacturing-push-behind-apple-micron-deal/"
         },
         {
           "reason": "article_fetch_timeouterror",
-          "url": "https://www.eetimes.com/de-risk-electronics-design-with-material-characterization/"
+          "url": "https://www.eetimes.com/simplifying-sensor-selection-accelerating-design-and-enabling-smarter-applications/"
         },
         {
           "reason": "source_deadline_reached",
-          "url": "https://www.eetimes.com/trust-makes-ai-acceleration-possible-in-semiconductor-engineering/"
+          "url": "https://www.eetimes.com/building-smarter-more-secure-automation-networks-with-single-pair-ethernet-10base-t1s/"
         }
       ],
       "fetched": 0,
       "id": "source-58",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-21T22:03:26.975423+00:00",
+      "lastCheckedAt": "2026-12-22T04:03:49.711748+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63754,72 +64582,155 @@
     {
       "collectionMethod": "direct",
       "collectionPriority": "P1",
-      "collectionStatus": "temporary_error",
+      "collectionStatus": "partial",
       "collectionUrl": "https://www.eefocus.com/",
       "continuation": [
-        "https://www.eefocus.com/"
+        "https://www.eefocus.com/article/2138802.html",
+        "https://www.eefocus.com/article/2140238.html",
+        "https://www.eefocus.com/article/2139999.html",
+        "https://www.eefocus.com/article/2139633.html",
+        "https://www.eefocus.com/article/2140220.html",
+        "https://www.eefocus.com/article/2139660.html",
+        "https://www.eefocus.com/article/2138707.html",
+        "https://www.eefocus.com/article/2140066.html",
+        "https://www.eefocus.com/article/2139240.html",
+        "https://www.eefocus.com/article/2139381.html",
+        "https://www.eefocus.com/article/2140231.html",
+        "https://www.eefocus.com/article/2138539.html"
       ],
       "credibility": "B",
-      "discovered": 0,
-      "eligible": 0,
+      "discovered": 42,
+      "eligible": 1,
       "enabled": true,
       "errorReason": "host_not_allowed",
       "errors": [
         {
           "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2139088.html"
+          "url": "https://www.eefocus.com/article/2140226.html"
         },
         {
           "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2139633.html"
+          "url": "https://www.eefocus.com/article/2140045.html"
+        },
+        {
+          "reason": "listing_title_mismatch",
+          "url": "https://www.eefocus.com/article/2138018.html"
         },
         {
           "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2139056.html"
+          "url": "https://www.eefocus.com/article/2139519.html"
         },
         {
           "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2140066.html"
+          "url": "https://www.eefocus.com/article/2138923.html"
         },
         {
           "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2137982.html"
+          "url": "https://www.eefocus.com/article/2138353.html"
         },
         {
           "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2138707.html"
+          "url": "https://www.eefocus.com/article/2136698.html"
         },
         {
           "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2139240.html"
+          "url": "https://www.eefocus.com/article/2140461.html"
         },
         {
           "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2139381.html"
+          "url": "https://www.eefocus.com/article/2140505.html"
         },
         {
           "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2138751.html"
+          "url": "https://www.eefocus.com/article/2140535.html"
         },
         {
           "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2138685.html"
+          "url": "https://www.eefocus.com/article/2140540.html"
         },
         {
           "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2138539.html"
+          "url": "https://www.eefocus.com/article/2140569.html"
         },
         {
           "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2139627.html"
+          "url": "https://www.eefocus.com/article/2140575.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140583.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140618.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140622.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140484.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140486.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140488.html"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.eefocus.com/article/2140482.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140572.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140507.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140578.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140585.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140402.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140404.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2136531.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2135292.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140240.html"
+        },
+        {
+          "reason": "source_deadline_reached",
+          "url": "https://www.eefocus.com/article/2138802.html"
         }
       ],
-      "fetched": 0,
+      "fetched": 3,
       "id": "source-60",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:04:13.915000+00:00",
-      "lastPublishedAt": "2026-12-21T13:09:48+08:00",
-      "lastSuccessAt": "2026-12-21T14:03:16.822062+00:00",
+      "lastCheckedAt": "2026-12-22T04:04:06.980534+00:00",
+      "lastPublishedAt": "2026-12-22T10:21:39+08:00",
+      "lastSuccessAt": "2026-12-22T04:05:01.978138+00:00",
       "mode": "SIGNAL",
       "name": "与非网",
       "publisher": "与非网",
@@ -63830,7 +64741,7 @@
       "status": "partial",
       "subsector": "专业媒体和数据通道",
       "tier": "T2",
-      "trialItems": 23,
+      "trialItems": 24,
       "truncated": true,
       "verificationUrl": "https://www.eefocus.com/"
     },
@@ -64216,13 +65127,18 @@
       "discovered": 0,
       "eligible": 0,
       "enabled": true,
-      "errorReason": null,
-      "errors": [],
+      "errorReason": "connection_failed",
+      "errors": [
+        {
+          "reason": "connection_failed",
+          "url": "https://www.gsi24.com/addons/cms/channel/newarticle.html"
+        }
+      ],
       "fallbackUrl": "https://www.gsi24.com/addons/cms/channel/newarticle.html",
-      "fetched": 4,
+      "fetched": 0,
       "id": "wechat-xhs-12",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-21T22:04:27.730156+00:00",
+      "lastCheckedAt": "2026-12-22T04:04:50.516729+00:00",
       "lastPublishedAt": "2026-12-21T18:01:11+08:00",
       "lastSuccessAt": "2026-12-21T14:02:58.770107+00:00",
       "mode": "SIGNAL",
@@ -64322,9 +65238,9 @@
       "fetched": 7,
       "id": "wechat-xhs-15",
       "identityStatus": "pending",
-      "lastCheckedAt": "2026-12-21T22:04:31.746772+00:00",
+      "lastCheckedAt": "2026-12-22T04:05:02.832788+00:00",
       "lastPublishedAt": "2026-12-18T10:30:29+08:00",
-      "lastSuccessAt": "2026-12-21T22:04:38.864115+00:00",
+      "lastSuccessAt": "2026-12-22T04:05:26.878961+00:00",
       "mode": "SIGNAL",
       "name": "芯东西（测试）",
       "publisher": "芯东西",
@@ -66117,30 +67033,55 @@
       "collectionPriority": "P0",
       "collectionStatus": "temporary_error",
       "continuation": [
-        "https://www.evgroup.com/company/news/",
-        "https://www.evgroup.com/company/news/5",
+        "https://www.evgroup.com/company/news/detail/ev-group-completes-construction-of-new-manufacturing-v-building-at-corporate-headquarters-to-expand-production-capacity",
+        "https://www.evgroup.com/company/news/detail/silicon-austria-labs-and-ev-group-strengthen-collaboration-in-optical-technology-research",
         "https://www.evgroup.com/company/news/4",
         "https://www.evgroup.com/company/news/3",
         "https://www.evgroup.com/company/news/2",
         "https://www.evgroup.com/company/news/9",
         "https://www.evgroup.com/company/news/8",
-        "https://www.evgroup.com/company/news/7"
+        "https://www.evgroup.com/company/news/7",
+        "https://www.evgroup.com/company/news/6"
       ],
       "credibility": "A",
-      "discovered": 0,
+      "discovered": 18,
       "eligible": 0,
       "enabled": true,
-      "errorReason": "article_body_incomplete",
+      "errorReason": "publication_date_missing",
       "errors": [
         {
+          "reason": "publication_date_missing",
+          "url": "https://www.evgroup.com/company/news/detail/ntt-at-and-evg-demonstrate-the-feasibility-of-applying-high-refractive-index-resins-to-ar-optical-devices-using-the-smartnil-process"
+        },
+        {
           "reason": "article_body_incomplete",
-          "url": "https://www.evgroup.com/company/news/5"
+          "url": "https://www.evgroup.com/ja/company/news/5"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.evgroup.com/company/news/detail/kyocera-fineceramics-europe-gmbh-wins-supplier-excellence-award-from-ev-group-evg"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.evgroup.com/company/news/detail/ev-group-and-fraunhofer-izm-assid-expand-partnership-in-wafer-bonding-for-quantum-computing-applications"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.evgroup.com/company/news/detail/new-cooperative-project-music-competitive-solutions-for-microacoustic-devices"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.evgroup.com/company/news/detail/protec-mems-technology-orders-maskless-lithography-system-from-ev-group-for-advanced-memory-wafer-probe-card-manufacturing"
+        },
+        {
+          "reason": "request_budget_reached",
+          "url": "https://www.evgroup.com/company/news/detail/ev-group-completes-construction-of-new-manufacturing-v-building-at-corporate-headquarters-to-expand-production-capacity"
         }
       ],
-      "fetched": 2,
+      "fetched": 14,
       "id": "semi-official-6ac6e412933ca7",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:04:38.644824+00:00",
+      "lastCheckedAt": "2026-12-22T04:05:09.003414+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -66162,7 +67103,6 @@
       "collectionPriority": "P0",
       "collectionStatus": "temporary_error",
       "continuation": [
-        "https://www.suss.com/en/news?page=8",
         "https://www.suss.com/en/news?page=7",
         "https://www.suss.com/en/news?page=6",
         "https://www.suss.com/en/news?page=5",
@@ -66171,18 +67111,19 @@
         "https://www.suss.com/en/news?page=2",
         "https://www.suss.com/en/news?page=12",
         "https://www.suss.com/en/news?page=11",
-        "https://www.suss.com/en/news?page=10"
+        "https://www.suss.com/en/news?page=10",
+        "https://www.suss.com/en/news?page=9"
       ],
       "credibility": "A",
-      "discovered": 7,
+      "discovered": 6,
       "eligible": 0,
       "enabled": true,
       "errorReason": null,
       "errors": [],
-      "fetched": 7,
+      "fetched": 6,
       "id": "semi-official-01c8736564fa2d",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:04:42.871326+00:00",
+      "lastCheckedAt": "2026-12-22T04:05:29.982160+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -67292,7 +68233,7 @@
       "fetched": 0,
       "id": "semi-newsletter-a72af740e4e104",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-21T22:04:47.679939+00:00",
+      "lastCheckedAt": "2026-12-22T04:05:33.601988+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -68059,6 +69000,6 @@
       "verificationUrl": "https://lightmatter.co/"
     }
   ],
-  "updatedAt": "2026-12-21T23:00:13.518369+00:00",
+  "updatedAt": "2026-12-22T04:10:37.922370+00:00",
   "windowDays": 7
 }
