@@ -2,23 +2,23 @@
   "complete": false,
   "counts": {
     "archived": 20,
-    "assessed": 8,
+    "assessed": 19,
     "blocked": 22,
-    "cached": 55,
-    "collected": 63,
+    "cached": 46,
+    "collected": 65,
     "invalid": 0,
-    "pending": 10
+    "pending": 11
   },
   "coverageStart": "2026-10-21T16:05:00-04:00",
   "items": [
     {
-      "articleBody": "2026-12-23\n\n1 点赞\n\n138 浏览\n\n2026 年 5 月，三星电机签下约 1.5 万亿韩元（约合人民币 68 亿元）的硅电容长期供货合同，供货期贯穿 2027-2028 两年；ADI 掏出 15 亿美元收购硅电容与垂直供电厂商 Empower Semiconductor，交易已于 7 月完成交割；英伟达 Rubin 架构及下一代 AI 芯片，已把内嵌硅电容列为标配，单机搭载数量持续攀升。\n\n三件事同时指向同一个名字：硅电容。这个过去只活在射频模块和高可靠军工角落里的小众器件，为什么突然站在了风口中央？答案则是：AI 供电。\n\n01.AI 芯片的供电，走到了 MLCC 的物理极限？\n\n大模型推理与训练对算力的胃口没有止境，GPU、ASIC 的功耗一路飙升。但真正的工程矛盾不是“供不够电”，而是“来不及供”。\n\n一颗 GPU 在毫秒内从空闲拉到满载，电流抽载像一脚地板油，电压瞬间跌落，去耦电容要在这几百纳秒里“顶上去”。传统方案是用 MLCC（多层陶瓷电容）铺满 PCB 和封装基板，但这条路正在失效。MLCC巨头村田此前在技术博客中直言，Chiplet 与 HBM 把处理器和内存越堆越近，留给去耦元件的空间越来越少，板级去耦已经不够用，电容必须挪到离芯片更近的地方。因为越近，响应越快，电压越稳。\n\n近到什么程度？直接埋进封装内部，贴着 die 放。\n\n这就轮到硅电容出场了。硅电容用半导体制程在硅晶圆上做出三维深沟槽结构（DTC）。\n\n（芯师爷制图）\n\n由上表对比可以看出，在“超低电压、超大电流、超快瞬态”的 AI 芯片面前，MLCC 是够用的工业品，硅电容是刚需的芯片级方案。\n\n不过，硅电容并不会全面取代 MLCC。它的单位容值成本远高于 MLCC，DTC 深硅刻蚀成本高、大片面积良率敏感，这决定了它先用在“最痛”的 AI 封装和高速光模块，而非铺满每一块板子。MLCC 仍在推超薄、高容和封装内方案，硅电容不是唯一解。\n\n02.需求侧爆发，供给侧却卡着脖子\n\n市场有多大？QYResearch 的数据显示，2024 年全球硅电容市场约 10.7 亿美元，2031 年将达 18.2 亿美元，年复合增速约 8%。其中增量几乎全部集中在 AI 封装和高速光模块两个高价值场景，且供给严重不足。\n\n硅电容的制造高度依赖特色工艺晶圆产能，DTC 路线需要深硅刻蚀设备，VIC 路线需要 CMOS 工艺线，两条路线的瓶颈不同，但都挤在特色工艺产能里，全球适配产线集中在极少数厂商手里。力积电已经成为英特尔 EMIB 先进封装的独家硅电容供应商，其 12 英寸 IPD 平台现有产能被全部订空，正计划把月产能扩到 8000-10000 片。\n\n缺货，就是入场券。这也是为什么资本市场先于产业疯狂，今年 5 月 MLCC 板块平均涨幅近 40%。\n\n03.国际大厂的下一张牌：把电容做进封装\n\n巨头们已经不满足于“卖一颗电容”，而是要把电容做进封装结构本身。\n\n村田在 GTC 前后密集展示的 PICS-I 概念，探索把双面沟槽电容（电容密度超过 1.3μF/mm²，厚度 50—100μm）直接嵌入模制中介层或基板 RDL，与电源去耦电感组成垂直供电单元；今年 11 月，村田又拿出面向 HPC 的超低 ESL（UESL）硅电容器，主打“更靠近裸片、改善高频 PDN”，配套的 iPaS 方案则把电容直接内置进基板中电网。\n\n趋势已经很清楚：供电网络正在从“PCB 上的分立元件”变成“封装的一部分”，电容、电感与中介层、基板加速融合。谁掌握封装内的无源器件，谁就握住下一代 AI 芯片供应链的新咽喉。\n\n04.国产力量：从实验室到亿元订单\n\n国内也在快速跟进，而且第一次和海外站在同一条起跑线附近。\n\n凌存科技、苏纳光电、朗矽科技等已获头部客户订单或实现大规模量产交付，产品进入 AI 芯片与光模块供应链。其中凌存科技从存储工艺迁移能力，硅电容料号超过 200 款，HD 高容系列直接瞄准 SoC/GPU 的电源分配网络去耦，并已将硅电容嵌入硅中介层，对应 CoWoS-L/S 等先进封装场景。朗矽科技基于 DTC 工艺，已形成表贴硅电容、基板埋容两条量产产品线。同时在实验室一侧，湖北江城实验室研制出三维多层片上电容，电容密度突破每平方毫米 1000 纳法，综合性能跻身国际先进水平，已进入工艺流片与小批量试产阶段。\n\n但短板也同时存在，硅电容兼具半导体与被动元件双重门槛，直接影响芯片可靠性，客户验证周期漫长；更深一层的问题在代工资源，DTC 与 VIC 都挤在特色工艺产能里，国内在这场产能争夺中目前处于相对弱势。DTC 深硅刻蚀设备与特色工艺代工产能，是国内目前面临的挑战。\n\n05.一颗电容背后的产业重构\n\n硅电容的走红，本质上不是被动元件的胜利，而是 AI 把整个供电体系“芯片化”的一个缩影。当摩尔定律放缓，系统级的封装创新开始接管性能叙事，连电容也要用晶圆造、往 die 边放。\n\n硅电容不会取代 MLCC，但它正在取代“电容只能焊在板子上”这个前提。当供电网络变成封装的一部分，被动元件的竞争规则就被重写了。\n\n来源： 芯师爷\n\n1\n\n标签：MLCC硅电容AI芯片先进封装被动元件半导体供电网络\n\n1\n\n站在周期潮头，深圳存储企业今日敲钟！",
+      "articleBody": "2026-12-23\n\n1 点赞\n\n184 浏览\n\n2026 年 5 月，三星电机签下约 1.5 万亿韩元（约合人民币 68 亿元）的硅电容长期供货合同，供货期贯穿 2027-2028 两年；ADI 掏出 15 亿美元收购硅电容与垂直供电厂商 Empower Semiconductor，交易已于 7 月完成交割；英伟达 Rubin 架构及下一代 AI 芯片，已把内嵌硅电容列为标配，单机搭载数量持续攀升。\n\n三件事同时指向同一个名字：硅电容。这个过去只活在射频模块和高可靠军工角落里的小众器件，为什么突然站在了风口中央？答案则是：AI 供电。\n\n01.AI 芯片的供电，走到了 MLCC 的物理极限？\n\n大模型推理与训练对算力的胃口没有止境，GPU、ASIC 的功耗一路飙升。但真正的工程矛盾不是“供不够电”，而是“来不及供”。\n\n一颗 GPU 在毫秒内从空闲拉到满载，电流抽载像一脚地板油，电压瞬间跌落，去耦电容要在这几百纳秒里“顶上去”。传统方案是用 MLCC（多层陶瓷电容）铺满 PCB 和封装基板，但这条路正在失效。MLCC巨头村田此前在技术博客中直言，Chiplet 与 HBM 把处理器和内存越堆越近，留给去耦元件的空间越来越少，板级去耦已经不够用，电容必须挪到离芯片更近的地方。因为越近，响应越快，电压越稳。\n\n近到什么程度？直接埋进封装内部，贴着 die 放。\n\n这就轮到硅电容出场了。硅电容用半导体制程在硅晶圆上做出三维深沟槽结构（DTC）。\n\n（芯师爷制图）\n\n由上表对比可以看出，在“超低电压、超大电流、超快瞬态”的 AI 芯片面前，MLCC 是够用的工业品，硅电容是刚需的芯片级方案。\n\n不过，硅电容并不会全面取代 MLCC。它的单位容值成本远高于 MLCC，DTC 深硅刻蚀成本高、大片面积良率敏感，这决定了它先用在“最痛”的 AI 封装和高速光模块，而非铺满每一块板子。MLCC 仍在推超薄、高容和封装内方案，硅电容不是唯一解。\n\n02.需求侧爆发，供给侧却卡着脖子\n\n市场有多大？QYResearch 的数据显示，2024 年全球硅电容市场约 10.7 亿美元，2031 年将达 18.2 亿美元，年复合增速约 8%。其中增量几乎全部集中在 AI 封装和高速光模块两个高价值场景，且供给严重不足。\n\n硅电容的制造高度依赖特色工艺晶圆产能，DTC 路线需要深硅刻蚀设备，VIC 路线需要 CMOS 工艺线，两条路线的瓶颈不同，但都挤在特色工艺产能里，全球适配产线集中在极少数厂商手里。力积电已经成为英特尔 EMIB 先进封装的独家硅电容供应商，其 12 英寸 IPD 平台现有产能被全部订空，正计划把月产能扩到 8000-10000 片。\n\n缺货，就是入场券。这也是为什么资本市场先于产业疯狂，今年 5 月 MLCC 板块平均涨幅近 40%。\n\n03.国际大厂的下一张牌：把电容做进封装\n\n巨头们已经不满足于“卖一颗电容”，而是要把电容做进封装结构本身。\n\n村田在 GTC 前后密集展示的 PICS-I 概念，探索把双面沟槽电容（电容密度超过 1.3μF/mm²，厚度 50—100μm）直接嵌入模制中介层或基板 RDL，与电源去耦电感组成垂直供电单元；今年 11 月，村田又拿出面向 HPC 的超低 ESL（UESL）硅电容器，主打“更靠近裸片、改善高频 PDN”，配套的 iPaS 方案则把电容直接内置进基板中电网。\n\n趋势已经很清楚：供电网络正在从“PCB 上的分立元件”变成“封装的一部分”，电容、电感与中介层、基板加速融合。谁掌握封装内的无源器件，谁就握住下一代 AI 芯片供应链的新咽喉。\n\n04.国产力量：从实验室到亿元订单\n\n国内也在快速跟进，而且第一次和海外站在同一条起跑线附近。\n\n凌存科技、苏纳光电、朗矽科技等已获头部客户订单或实现大规模量产交付，产品进入 AI 芯片与光模块供应链。其中凌存科技从存储工艺迁移能力，硅电容料号超过 200 款，HD 高容系列直接瞄准 SoC/GPU 的电源分配网络去耦，并已将硅电容嵌入硅中介层，对应 CoWoS-L/S 等先进封装场景。朗矽科技基于 DTC 工艺，已形成表贴硅电容、基板埋容两条量产产品线。同时在实验室一侧，湖北江城实验室研制出三维多层片上电容，电容密度突破每平方毫米 1000 纳法，综合性能跻身国际先进水平，已进入工艺流片与小批量试产阶段。\n\n但短板也同时存在，硅电容兼具半导体与被动元件双重门槛，直接影响芯片可靠性，客户验证周期漫长；更深一层的问题在代工资源，DTC 与 VIC 都挤在特色工艺产能里，国内在这场产能争夺中目前处于相对弱势。DTC 深硅刻蚀设备与特色工艺代工产能，是国内目前面临的挑战。\n\n05.一颗电容背后的产业重构\n\n硅电容的走红，本质上不是被动元件的胜利，而是 AI 把整个供电体系“芯片化”的一个缩影。当摩尔定律放缓，系统级的封装创新开始接管性能叙事，连电容也要用晶圆造、往 die 边放。\n\n硅电容不会取代 MLCC，但它正在取代“电容只能焊在板子上”这个前提。当供电网络变成封装的一部分，被动元件的竞争规则就被重写了。\n\n来源： 芯师爷\n\n1\n\n标签：MLCC硅电容AI芯片先进封装被动元件半导体供电网络\n\n1\n\n站在周期潮头，深圳存储企业今日敲钟！",
       "articleContent": {
         "languages": {
           "original": {
             "blocks": [
               {
-                "text": "2026-12-23\n\n1 点赞\n\n138 浏览",
+                "text": "2026-12-23\n\n1 点赞\n\n184 浏览",
                 "type": "paragraph"
               },
               {
@@ -156,7 +156,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-23T14:08:05.200523+00:00"
+        "updatedAt": "2026-12-23T23:00:11.688141+00:00"
       },
       "axes": {
         "ACT": 5,
@@ -178,10 +178,10 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-23T10:04:28.919397+00:00",
+      "fetchedAt": "2026-12-23T22:03:59.508087+00:00",
       "id": "semi-8b79306f5dd6a86263b8eb01",
       "publishedAt": "2026-12-23T16:31:12+08:00",
-      "reason": "材料为芯师爷转载的产业分析，含三星电机合同、ADI收购、力积电独家供应与扩产等具体主体与产能事实，价值链位置明确；但多为媒体转述、未经一手核实，故证据强度中等。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
+      "reason": "材料聚焦硅电容在AI封装供电中的价值链位置，含供货合同、并购、独家供应与扩产等具体主体与产能事实，投资相关性高；但为单一媒体转载，关键数字与客户关系未获独立核实，故证据与可行动性中等。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
       "relatedSources": [],
       "relevance": "PASS",
       "score": 35,
@@ -194,13 +194,228 @@
       "sourceType": "wx",
       "sourceURL": "https://www.gsi24.com/a/3242.html",
       "status": "review",
-      "summary": "芯师爷文章称，三星电机签下硅电容长期供货合同，ADI收购Empower Semiconductor，英伟达Rubin架构将内嵌硅电容列为标配；力积电为英特尔EMIB独家硅电容供应商且产能订空，正计划扩产。国内凌存、朗矽等已获订单或量产，但特色工艺代工产能与深硅刻蚀设备仍是短板。",
+      "summary": "芯师爷文章称，三星电机签下约1.5万亿韩元硅电容长期供货合同，ADI以15亿美元收购Empower Semiconductor，英伟达Rubin架构将内嵌硅电容列为标配；力积电为英特尔EMIB独家硅电容供应商，12英寸IPD产能订空并计划扩产。上述多为媒体转述，尚待核实。",
       "tags": [
         "半导体相关性优先核对；仍须逐篇通过原有事实、证据、时效、去重与评分规则。"
       ],
       "title": "高端MLCC一料难求，硅电容该上场了？",
       "verification": {
-        "contentHash": "f6332cb0d0b785d01ce99575fc1be2e193ed645defba385d113e2f321e3d5333",
+        "contentHash": "f808d83bcda7d2a0ec31c376b864977ec89cc3465925d68bb9ab22642e19a02c",
+        "publisherDateVerified": true
+      }
+    },
+    {
+      "articleBody": "23 December 2026\n\nSemiconductors\n\nTrendForce\n\nGlobal AI server shipment growth for 2027 has been revised downward to 28-29% YoY, with growth expected to slow to around 8% in 2028\n\nKey risks to the market outlook include U.S. restrictions on remote access to computing resources, uncertainty surrounding data center policies, and shortages of critical server components\n\nTrendForce’s latest research on the AI server industry indicates that risks surrounding AI data center construction in the U.S. have increased since the midterm elections. The federal government has since expanded restrictions on chip transshipment and remote access to computing resources, and Congress recently passed the Export Controls Modernization Act of 2026, further tightening regulatory oversight. Persistent component supply imbalances across the AI supply chain have also heightened demand uncertainty.\n\nTaking these factors into account, TrendForce has lowered its forecast for global AI server shipment growth to 28–29% YoY in 2027 and to approximately 8% in 2028. Further escalation of supply- and demand-side risks could lead to additional downward revisions.\n\nTrendForce observes that tightening U.S. export controls on advanced chips have significantly increased uncertainty surrounding incremental AI supply chain orders for 2H27 and infrastructure deployment demand in 2028. These risks stem primarily from three factors.\n\nThe first is the expansion of U.S. export controls to cover remote access to computing resources. In November 2026, the U.S. Department of Commerce’s Bureau of Industry and Security (BIS) issued an interim final rule (IFR) on remote access, affecting the ability of data centers in four Southeast Asian countries and Brazil to lease computing capacity to Chinese customers.\n\nU.S. Secretary of Commerce Howard Lutnick also recently indicated that the administration is considering extending these restrictions to data centers within the U.S. to prevent Chinese companies from renting U.S.-based computing resources.\n\nOn the legislative front, Congress recently passed the Export Controls Modernization Act, which incorporates the AI OVERWATCH Act, the Chip Security Act, and the MATCH Act. The legislation is awaiting President Trump’s signature.\n\nThe House of Representatives also passed the Remote Access Security Act (RASA) in January 2026, explicitly extending the scope of export controls to remote and cloud-based access. Although RASA did not complete the legislative process as a standalone bill, its provisions were subsequently incorporated into the new BIS regulations and the Export Controls Modernization Act of 2026. These developments underscore Washington’s determination to close regulatory loopholes that allow Chinese companies to access restricted computing resources remotely.\n\nTrendForce notes that data centers both within and outside the U.S. could eventually be subject to these restrictions. Although computing capacity originally allocated to Chinese customers by North American CSPs and neocloud providers could be absorbed by U.S. AI companies or customers in other regions in the near term, the time required to reallocate this capacity could delay some infrastructure projects in 2H27 and reduce order visibility for neocloud providers.\n\nMajor CSPs such as Oracle could also face headwinds as restrictions limit their ability to serve Chinese customers. Some server manufacturers have reportedly begun preemptively suspending or postponing shipments in response to U.S. restrictions to mitigate regulatory risks.\n\nThe second risk stems from uncertainty surrounding U.S. AI data center policies, which could have a particularly significant impact on infrastructure deployment in 2028. Key data center markets such as Texas, Georgia, and Wisconsin saw changes in political leadership following the midterm elections, heightening policy uncertainty. Whether subsequent policy developments begin to weigh on market sentiment as early as 2H27 warrants close monitoring.\n\nThe third risk relates to persistent supply chain constraints. Beyond geopolitical and economic factors, critical server components, including HBM, CPUs, IC substrates, and high-end MLCCs, remain in short supply. Lengthy assembly cycles for next-generation rack-scale AI server systems could further exacerbate these constraints, potentially extending shipment delays into 2027.\n\nTrendForce points out that while the AI server market is expected to maintain its growth momentum in 2027 and 2028, a higher comparison base and increasingly stringent U.S. restrictions will moderate the pace of expansion. Should geopolitical risks intensify further, AI server shipment growth could fall below current projections.\n\nFor more information on TrendForce’s semiconductor reports and market data, please visit the Report Page, leave a Message, or Email (SR_MI@trendforce.com) the Sales Department.\n\nFor more on the latest technology industry news and trends, please visit News.\n\nAI Network Upgrades Drive Adoption of Chiplet-Based Networking ASICs, Fueling Demand for High-Speed Interconnects and Advanced Packaging, Says TrendForce",
+      "articleBodyZh": "2026年12月23日\n\n半导体\n\nTrendForce\n\n2027年全球AI服务器出货量增速已下调至同比28-29%，预计2028年增速将放缓至约8%\n\n市场前景的主要风险包括美国对计算资源远程访问的限制、数据中心政策的不确定性，以及关键服务器组件的短缺\n\nTrendForce对AI服务器行业的最新研究显示，自中期选举以来，美国AI数据中心建设相关风险有所上升。此后，联邦政府扩大了对芯片转运和计算资源远程访问的限制，国会近期还通过了《2026年出口管制现代化法案》，进一步收紧了监管。AI供应链中持续存在的组件供需失衡也加剧了需求的不确定性。\n\n综合考虑这些因素，TrendForce已将2027年全球AI服务器出货量增速预测下调至同比28–29%，并将2028年预测下调至约8%。供需两侧风险的进一步升级可能导致预测再次下调。\n\nTrendForce观察到，美国对先进芯片出口管制的收紧，显著增加了2027年下半年AI供应链增量订单以及2028年基础设施部署需求的不确定性。这些风险主要源于三个因素。\n\n第一是美国出口管制扩大至涵盖计算资源的远程访问。2026年11月，美国商务部工业与安全局（BIS）发布了关于远程访问的临时最终规则（IFR），影响了四个东南亚国家和巴西的数据中心向中国客户出租计算能力的能力。\n\n美国商务部长Howard Lutnick近期也表示，政府正考虑将这些限制扩展至美国境内的数据中心，以防止中国企业租用位于美国的计算资源。\n\n在立法方面，国会近期通过了《出口管制现代化法案》，该法案纳入了《AI OVERWATCH法案》、《芯片安全法案》和《MATCH法案》。该立法正等待特朗普总统签署。\n\n众议院还于2026年1月通过了《远程访问安全法案》（RASA），明确将出口管制范围扩展至远程和云端访问。尽管RASA作为独立法案未完成立法程序，但其条款随后被纳入新的BIS法规和《2026年出口管制现代化法案》。这些进展凸显了华盛顿堵住监管漏洞的决心，这些漏洞使中国企业能够远程访问受限计算资源。\n\nTrendForce指出，美国境内外的数据中心最终都可能受到这些限制的影响。尽管北美CSP和neocloud提供商原本分配给中国客户的计算能力短期内可能被美国AI公司或其他地区的客户吸收，但重新分配这些能力所需的时间可能推迟2027年下半年的部分基础设施项目，并降低neocloud提供商的订单可见度。\n\nOracle等主要CSP也可能面临阻力，因为限制措施削弱了其服务中国客户的能力。据报道，一些服务器制造商已开始抢先暂停或推迟出货，以应对美国限制措施、降低监管风险。\n\n第二项风险源于美国AI数据中心政策的不确定性，这可能对2028年的基础设施部署产生尤为显著的影响。得克萨斯州、佐治亚州和威斯康星州等关键数据中心市场在中期选举后出现政治领导层变动，加剧了政策不确定性。后续政策发展是否会最早在2027年下半年开始对市场情绪构成压力，值得密切关注。\n\n第三项风险与持续存在的供应链限制有关。除地缘政治和经济因素外，包括HBM、CPU、IC基板和高端MLCC在内的关键服务器组件仍然供应短缺。下一代机架级AI服务器系统的组装周期较长，可能进一步加剧这些限制，并可能使出货延迟延续至2027年。\n\nTrendForce指出，尽管AI服务器市场预计将在2027年和2028年保持增长势头，但更高的比较基数和日益严格的美国限制将放缓扩张步伐。如果地缘政治风险进一步加剧，AI服务器出货量增长可能低于当前预测。\n\n如需了解更多关于TrendForce半导体报告和市场数据的信息，请访问报告页面、留言，或通过电子邮件（SR_MI@trendforce.com）联系销售部门。\n\n如需了解更多最新科技行业新闻和趋势，请访问新闻页面。\n\nTrendForce称，AI网络升级推动基于Chiplet的网络ASIC的采用，进而拉动对高速互连和先进封装的需求",
+      "articleContent": {
+        "languages": {
+          "original": {
+            "blocks": [
+              {
+                "text": "23 December 2026\n\nSemiconductors\n\nTrendForce",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "Global AI server shipment growth for 2027 has been revised downward to 28-29% YoY, with growth expected to slow to around 8% in 2028",
+                  "Key risks to the market outlook include U.S. restrictions on remote access to computing resources, uncertainty surrounding data center policies, and shortages of critical server components"
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "text": "TrendForce’s latest research on the AI server industry indicates that risks surrounding AI data center construction in the U.S. have increased since the midterm elections. The federal government has since expanded restrictions on chip transshipment and remote access to computing resources, and Congress recently passed the Export Controls Modernization Act of 2026, further tightening regulatory oversight. Persistent component supply imbalances across the AI supply chain have also heightened demand uncertainty.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Taking these factors into account, TrendForce has lowered its forecast for global AI server shipment growth to 28–29% YoY in 2027 and to approximately 8% in 2028. Further escalation of supply- and demand-side risks could lead to additional downward revisions.",
+                "type": "paragraph"
+              },
+              {
+                "text": "TrendForce observes that tightening U.S. export controls on advanced chips have significantly increased uncertainty surrounding incremental AI supply chain orders for 2H27 and infrastructure deployment demand in 2028. These risks stem primarily from three factors.",
+                "type": "paragraph"
+              },
+              {
+                "text": "The first is the expansion of U.S. export controls to cover remote access to computing resources. In November 2026, the U.S. Department of Commerce’s Bureau of Industry and Security (BIS) issued an interim final rule (IFR) on remote access, affecting the ability of data centers in four Southeast Asian countries and Brazil to lease computing capacity to Chinese customers.",
+                "type": "paragraph"
+              },
+              {
+                "text": "U.S. Secretary of Commerce Howard Lutnick also recently indicated that the administration is considering extending these restrictions to data centers within the U.S. to prevent Chinese companies from renting U.S.-based computing resources.",
+                "type": "paragraph"
+              },
+              {
+                "text": "On the legislative front, Congress recently passed the Export Controls Modernization Act, which incorporates the AI OVERWATCH Act, the Chip Security Act, and the MATCH Act. The legislation is awaiting President Trump’s signature.",
+                "type": "paragraph"
+              },
+              {
+                "text": "The House of Representatives also passed the Remote Access Security Act (RASA) in January 2026, explicitly extending the scope of export controls to remote and cloud-based access. Although RASA did not complete the legislative process as a standalone bill, its provisions were subsequently incorporated into the new BIS regulations and the Export Controls Modernization Act of 2026. These developments underscore Washington’s determination to close regulatory loopholes that allow Chinese companies to access restricted computing resources remotely.",
+                "type": "paragraph"
+              },
+              {
+                "text": "TrendForce notes that data centers both within and outside the U.S. could eventually be subject to these restrictions. Although computing capacity originally allocated to Chinese customers by North American CSPs and neocloud providers could be absorbed by U.S. AI companies or customers in other regions in the near term, the time required to reallocate this capacity could delay some infrastructure projects in 2H27 and reduce order visibility for neocloud providers.",
+                "type": "paragraph"
+              },
+              {
+                "text": "Major CSPs such as Oracle could also face headwinds as restrictions limit their ability to serve Chinese customers. Some server manufacturers have reportedly begun preemptively suspending or postponing shipments in response to U.S. restrictions to mitigate regulatory risks.",
+                "type": "paragraph"
+              },
+              {
+                "text": "The second risk stems from uncertainty surrounding U.S. AI data center policies, which could have a particularly significant impact on infrastructure deployment in 2028. Key data center markets such as Texas, Georgia, and Wisconsin saw changes in political leadership following the midterm elections, heightening policy uncertainty. Whether subsequent policy developments begin to weigh on market sentiment as early as 2H27 warrants close monitoring.",
+                "type": "paragraph"
+              },
+              {
+                "text": "The third risk relates to persistent supply chain constraints. Beyond geopolitical and economic factors, critical server components, including HBM, CPUs, IC substrates, and high-end MLCCs, remain in short supply. Lengthy assembly cycles for next-generation rack-scale AI server systems could further exacerbate these constraints, potentially extending shipment delays into 2027.",
+                "type": "paragraph"
+              },
+              {
+                "text": "TrendForce points out that while the AI server market is expected to maintain its growth momentum in 2027 and 2028, a higher comparison base and increasingly stringent U.S. restrictions will moderate the pace of expansion. Should geopolitical risks intensify further, AI server shipment growth could fall below current projections.",
+                "type": "paragraph"
+              },
+              {
+                "alt": "",
+                "caption": "",
+                "height": 560,
+                "src": "semiconductor/media/3c0bd31b637d357b06681587ae54197f3da2338d71097d9d93be68ffe6e2d34b.jpg",
+                "type": "image",
+                "width": 1080
+              },
+              {
+                "text": "For more information on TrendForce’s semiconductor reports and market data, please visit the Report Page, leave a Message, or Email (SR_MI@trendforce.com) the Sales Department.\n\nFor more on the latest technology industry news and trends, please visit News.",
+                "type": "paragraph"
+              },
+              {
+                "text": "AI Network Upgrades Drive Adoption of Chiplet-Based Networking ASICs, Fueling Demand for High-Speed Interconnects and Advanced Packaging, Says TrendForce",
+                "type": "paragraph"
+              }
+            ],
+            "label": "English"
+          },
+          "zh": {
+            "blocks": [
+              {
+                "text": "2026年12月23日\n\n半导体\n\nTrendForce",
+                "type": "paragraph"
+              },
+              {
+                "items": [
+                  "2027年全球AI服务器出货量增速已下调至同比28-29%，预计2028年增速将放缓至约8%",
+                  "市场前景的主要风险包括美国对计算资源远程访问的限制、数据中心政策的不确定性，以及关键服务器组件的短缺"
+                ],
+                "ordered": false,
+                "type": "list"
+              },
+              {
+                "text": "TrendForce对AI服务器行业的最新研究显示，自中期选举以来，美国AI数据中心建设相关风险有所上升。此后，联邦政府扩大了对芯片转运和计算资源远程访问的限制，国会近期还通过了《2026年出口管制现代化法案》，进一步收紧了监管。AI供应链中持续存在的组件供需失衡也加剧了需求的不确定性。",
+                "type": "paragraph"
+              },
+              {
+                "text": "综合考虑这些因素，TrendForce已将2027年全球AI服务器出货量增速预测下调至同比28–29%，并将2028年预测下调至约8%。供需两侧风险的进一步升级可能导致预测再次下调。",
+                "type": "paragraph"
+              },
+              {
+                "text": "TrendForce观察到，美国对先进芯片出口管制的收紧，显著增加了2027年下半年AI供应链增量订单以及2028年基础设施部署需求的不确定性。这些风险主要源于三个因素。",
+                "type": "paragraph"
+              },
+              {
+                "text": "第一是美国出口管制扩大至涵盖计算资源的远程访问。2026年11月，美国商务部工业与安全局（BIS）发布了关于远程访问的临时最终规则（IFR），影响了四个东南亚国家和巴西的数据中心向中国客户出租计算能力的能力。",
+                "type": "paragraph"
+              },
+              {
+                "text": "美国商务部长Howard Lutnick近期也表示，政府正考虑将这些限制扩展至美国境内的数据中心，以防止中国企业租用位于美国的计算资源。",
+                "type": "paragraph"
+              },
+              {
+                "text": "在立法方面，国会近期通过了《出口管制现代化法案》，该法案纳入了《AI OVERWATCH法案》、《芯片安全法案》和《MATCH法案》。该立法正等待特朗普总统签署。",
+                "type": "paragraph"
+              },
+              {
+                "text": "众议院还于2026年1月通过了《远程访问安全法案》（RASA），明确将出口管制范围扩展至远程和云端访问。尽管RASA作为独立法案未完成立法程序，但其条款随后被纳入新的BIS法规和《2026年出口管制现代化法案》。这些进展凸显了华盛顿堵住监管漏洞的决心，这些漏洞使中国企业能够远程访问受限计算资源。",
+                "type": "paragraph"
+              },
+              {
+                "text": "TrendForce指出，美国境内外的数据中心最终都可能受到这些限制的影响。尽管北美CSP和neocloud提供商原本分配给中国客户的计算能力短期内可能被美国AI公司或其他地区的客户吸收，但重新分配这些能力所需的时间可能推迟2027年下半年的部分基础设施项目，并降低neocloud提供商的订单可见度。",
+                "type": "paragraph"
+              },
+              {
+                "text": "Oracle等主要CSP也可能面临阻力，因为限制措施削弱了其服务中国客户的能力。据报道，一些服务器制造商已开始抢先暂停或推迟出货，以应对美国限制措施、降低监管风险。",
+                "type": "paragraph"
+              },
+              {
+                "text": "第二项风险源于美国AI数据中心政策的不确定性，这可能对2028年的基础设施部署产生尤为显著的影响。得克萨斯州、佐治亚州和威斯康星州等关键数据中心市场在中期选举后出现政治领导层变动，加剧了政策不确定性。后续政策发展是否会最早在2027年下半年开始对市场情绪构成压力，值得密切关注。",
+                "type": "paragraph"
+              },
+              {
+                "text": "第三项风险与持续存在的供应链限制有关。除地缘政治和经济因素外，包括HBM、CPU、IC基板和高端MLCC在内的关键服务器组件仍然供应短缺。下一代机架级AI服务器系统的组装周期较长，可能进一步加剧这些限制，并可能使出货延迟延续至2027年。",
+                "type": "paragraph"
+              },
+              {
+                "text": "TrendForce指出，尽管AI服务器市场预计将在2027年和2028年保持增长势头，但更高的比较基数和日益严格的美国限制将放缓扩张步伐。如果地缘政治风险进一步加剧，AI服务器出货量增长可能低于当前预测。",
+                "type": "paragraph"
+              },
+              {
+                "alt": "",
+                "caption": "",
+                "height": 560,
+                "src": "semiconductor/media/3c0bd31b637d357b06681587ae54197f3da2338d71097d9d93be68ffe6e2d34b.jpg",
+                "type": "image",
+                "width": 1080
+              },
+              {
+                "text": "如需了解更多关于TrendForce半导体报告和市场数据的信息，请访问报告页面、留言，或通过电子邮件（SR_MI@trendforce.com）联系销售部门。\n\n如需了解更多最新科技行业新闻和趋势，请访问新闻页面。",
+                "type": "paragraph"
+              },
+              {
+                "text": "TrendForce称，AI网络升级推动基于Chiplet的网络ASIC的采用，进而拉动对高速互连和先进封装的需求",
+                "type": "paragraph"
+              }
+            ],
+            "label": "中文"
+          }
+        },
+        "schemaVersion": 1,
+        "sourceLanguage": "en",
+        "translationStatus": "complete",
+        "updatedAt": "2026-12-23T23:00:11.688141+00:00"
+      },
+      "axes": {
+        "ACT": 5,
+        "EVI": 2,
+        "IMP": 8,
+        "NOV": 6,
+        "REL": 8
+      },
+      "disclosureRole": "primary",
+      "eventType": "policy",
+      "evidence": [
+        {
+          "quote": "TrendForce has lowered its forecast for global AI server shipment growth to 28–2",
+          "sourceURL": "https://www.trendforce.com/presscenter/news/20261223-13370.html"
+        }
+      ],
+      "factKey": null,
+      "fetchedAt": "2026-12-23T22:01:25.108562+00:00",
+      "id": "semi-9c4f875c36d0db44562fe017",
+      "publishedAt": "2026-12-23T14:01:59+08:00",
+      "reason": "政策与供应链风险直接指向AI服务器出货与HBM/CPU/载板/MLCC需求，影响明确；但预测与厂商暂停出货均为TrendForce单方研究及“据报”，尚待核实。；存在待复核项",
+      "relatedSources": [],
+      "relevance": "RISK",
+      "score": 35,
+      "selected": false,
+      "sourceCredibility": "A",
+      "sourceId": "source-28",
+      "sourceMode": "SIGNAL",
+      "sourceName": "TrendForce",
+      "sourceTier": "T1.5",
+      "sourceType": "official",
+      "sourceURL": "https://www.trendforce.com/presscenter/news/20261223-13370.html",
+      "status": "review",
+      "summary": "TrendForce称，因美国扩大芯片转运与算力远程访问管制、数据中心政策不确定及HBM、CPU、IC载板、高端MLCC等关键部件短缺，将2027年全球AI服务器出货增速下调至28–29%，2028年约8%；部分服务器厂商据报已暂停或推迟出货。",
+      "tags": [
+        "存储、代工、封装研究；核对方法与口径"
+      ],
+      "title": "2027 AI Server Shipment Growth Forecast Cut to 28–29% Amid Tighter U.S. Export Controls and Component Supply Imbalances, Says TrendForce",
+      "verification": {
+        "contentHash": "af23b90a286d0a2ffe5ce2ce3cd58da85b1953e5785bb3305ffa4524a47205c4",
         "publisherDateVerified": true
       }
     },
@@ -919,7 +1134,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "en",
         "translationStatus": "complete",
-        "updatedAt": "2026-12-23T14:08:05.200523+00:00"
+        "updatedAt": "2026-12-23T23:00:11.688141+00:00"
       },
       "axes": {
         "ACT": 3,
@@ -937,7 +1152,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-23T14:00:24.066374+00:00",
+      "fetchedAt": "2026-12-23T22:02:02.778101+00:00",
       "id": "semi-a218852ba54300b079dbb604",
       "publishedAt": "2026-12-22T10:48:29+09:00",
       "reason": "三星官方博客披露具体产品、带宽/能效/尺寸指标及自校准、AC耦合、LLS等工艺细节，属可核验的产品技术事实；但数据为内部测试、无客户量产或价格信息，故证据与可行动性中等。；存在待复核项",
@@ -964,13 +1179,13 @@
       }
     },
     {
-      "articleBody": "2026-12-21\n\n1 点赞\n\n241 浏览\n\n12月18日，深圳市晶存科技股份有限公司（以下简称“晶存科技”）登陆港交所。截至当日收盘，涨幅超43%，报313港元/股，市值突破334.3亿港元。\n\n值得审视的，不是造富故事本身，而是一家不造晶圆的“中间商”，如何借AI存储超级周期，把自己推到了全球出货量第一的位置。\n\n从电子元器件倒卖到主控芯片自研\n\n1996年中专毕业后，文建伟在深圳做电子元器件贸易，2002年至2010年任炜志新电子执行董事，2010年创立智诺达电子。2016年12月，他与兄弟文建雄联手成立晶存科技，模式简单：向上游原厂买晶圆和颗粒，做成模组卖给下游。\n\n转机出现在2020年底。晶存科技以股权置换方式合并了妙存科技，后者拥有NAND Flash主控芯片研发能力。这次并购带来了两样东西：一是技术，晶存从此可以自研eMMC、UFS主控芯片，不再纯粹依赖原厂方案；二是人，全志科技前董事副总经理龚晖随之加入，出任执行董事兼副总经理。\n\n此后节奏加快。2021年，该公司工业及汽车电子存储产品批量出货；2023年LPDDR5/5X量产；2024年搭载自研UFS主控的存储器量产；2025年自研eMMC主控产品累计出货突破1亿颗。\n\n至此，晶存科技形成了一条清晰的链条：采购原厂晶圆与颗粒，自己设计主控芯片、开发固件、设计封装方案，封装外包，测试自有。深圳和中山两处测试工厂承担后者。用弗若斯特沙利文的话说，独立存储器厂商的优势在于“离应用更近、离客户更近、离场景更近”。\n\n技术底牌：主控自研与高速验证能力\n\n晶存的技术体系围绕一个核心逻辑展开：不造存储介质，但要把介质用好。\n\n主控芯片是存储系统的“大脑”。晶存科技已研发eMMC主控和UFS主控两类NAND Flash主控芯片，搭载自研主控的产品在2025年出货破亿颗。这意味着在NAND Flash产品线上，晶存对原厂参考方案的依赖在降低。\n\n更值得关注的是高速存储的验证能力。据其官方技术披露，晶存投入数千万建设实验室，引入爱德万ADVANTEST高速存储测试系统，支持最高9.6Gbps测试速率、±45ps时序精度，可覆盖LPDDR5/5X、DDR5等高速器件的功能评估。配套设备包括高频数字示波器、eMMC/UFS协议分析仪等，形成从信号完整性分析到协议一致性调试的闭环。\n\n产品节奏上，LPDDR5X已实现8533Mbps速率，近期目标9600Mbps，LPDDR6研发推进中。这些指标指向一个方向：AI手机、AI PC、智能座舱对存储带宽和功耗的要求正在陡峭上升，晶存试图卡住这个窗口。\n\n并购带来的不只是技术\n\n回看2020年那场合并，妙存科技注入的不仅是主控芯片能力。全志科技由此成为晶存主要外部股东之一，上市前持股3.45%。龚晖的加入，则把一家上市公司级别的运营管理经验带进了这家原本偏贸易基因的公司。\n\n文建伟的角色也在演变。从贸易商到董事长兼总经理，他负责战略规划和经营管理。但真正让晶存从“买颗粒做模组”升级为“自研主控+方案设计”的，是那次并购引入的技术团队和管理层。兄弟创业提供了初始动力，职业化团队的进入才完成了能力跃迁。\n\n时代红利的窗口有多宽\n\n晶存2026年上半年营收120亿元，同比增长483%；净利润40.32亿元，同比增长超34倍。毛利率从2023年的8.9%拉升至2026年上半年的42.1%。\n\n这个利润弹性，来自低价库存与高价售价的正向错配。公司在价格上行期以较低成本囤积晶圆与颗粒，当AI需求推高存储价格时，存货变成了利润放大器。但同一批存货，在周期逆转时就是减值炸弹。截至2026年6月30日，存货高达121.6亿元，占流动资产86%。经营活动现金流净额连续为负，2026年上半年净流出28.1亿元。\n\n晶存自己在招股书中提示，增长势头预计2026年下半年放缓。伯恩斯坦等机构的判断指向NAND价格可能在2026年第四季度见顶、DRAM拐点或在2027年底前后出现。\n\n换句话说，晶存上市的时间点，恰好踩在周期红利最丰厚的时刻。募资投向也印证了这一点：约三分之一投向AI应用的高性能DRAM产品，约三分之一投向主控芯片升级与新主控开发，约27%建设新测试基地。方向是对的，但周期不等人。\n\n写在最后\n\n晶存科技的故事，是一个关于“位置”的故事。它站在原厂与终端之间，靠主控自研和测试能力赚取方案溢价，靠规模出货摊薄成本。在存储缺货、AI需求爆发的年份，这个位置极其有利，上游拿得到货，下游卖得出价，库存还是利润来源。\n\n但位置的优势不等于壁垒的厚度。对上游的议价空间、产品结构、存货占流动资产的比例......这些也是晶存目前急需解决的挑战。\n\n文建伟从电子元器件贸易起步，用十年时间把晶存做到330亿市值。这无疑是一个关于执行力和时运的故事。但上市之后，晶存需要回答的问题不再是“能不能做大”，而是“周期退潮时，还剩下什么”。主控自研的深度、高速产品的迭代速度、供应商多元化的进度，将决定这家公司是周期赢家，还是周期本身的一部分。\n\n来源： 芯师爷\n\n1\n\n标签：晶存科技存储芯片港交所AI存储主控芯片半导体\n\n1\n\nCPO / NPO Asia 2027 · 亚洲光电封装创新周定档4月上海\n\n高端MLCC一料难求，硅电容该上场了？",
+      "articleBody": "2026-12-21\n\n1 点赞\n\n252 浏览\n\n12月18日，深圳市晶存科技股份有限公司（以下简称“晶存科技”）登陆港交所。截至当日收盘，涨幅超43%，报313港元/股，市值突破334.3亿港元。\n\n值得审视的，不是造富故事本身，而是一家不造晶圆的“中间商”，如何借AI存储超级周期，把自己推到了全球出货量第一的位置。\n\n从电子元器件倒卖到主控芯片自研\n\n1996年中专毕业后，文建伟在深圳做电子元器件贸易，2002年至2010年任炜志新电子执行董事，2010年创立智诺达电子。2016年12月，他与兄弟文建雄联手成立晶存科技，模式简单：向上游原厂买晶圆和颗粒，做成模组卖给下游。\n\n转机出现在2020年底。晶存科技以股权置换方式合并了妙存科技，后者拥有NAND Flash主控芯片研发能力。这次并购带来了两样东西：一是技术，晶存从此可以自研eMMC、UFS主控芯片，不再纯粹依赖原厂方案；二是人，全志科技前董事副总经理龚晖随之加入，出任执行董事兼副总经理。\n\n此后节奏加快。2021年，该公司工业及汽车电子存储产品批量出货；2023年LPDDR5/5X量产；2024年搭载自研UFS主控的存储器量产；2025年自研eMMC主控产品累计出货突破1亿颗。\n\n至此，晶存科技形成了一条清晰的链条：采购原厂晶圆与颗粒，自己设计主控芯片、开发固件、设计封装方案，封装外包，测试自有。深圳和中山两处测试工厂承担后者。用弗若斯特沙利文的话说，独立存储器厂商的优势在于“离应用更近、离客户更近、离场景更近”。\n\n技术底牌：主控自研与高速验证能力\n\n晶存的技术体系围绕一个核心逻辑展开：不造存储介质，但要把介质用好。\n\n主控芯片是存储系统的“大脑”。晶存科技已研发eMMC主控和UFS主控两类NAND Flash主控芯片，搭载自研主控的产品在2025年出货破亿颗。这意味着在NAND Flash产品线上，晶存对原厂参考方案的依赖在降低。\n\n更值得关注的是高速存储的验证能力。据其官方技术披露，晶存投入数千万建设实验室，引入爱德万ADVANTEST高速存储测试系统，支持最高9.6Gbps测试速率、±45ps时序精度，可覆盖LPDDR5/5X、DDR5等高速器件的功能评估。配套设备包括高频数字示波器、eMMC/UFS协议分析仪等，形成从信号完整性分析到协议一致性调试的闭环。\n\n产品节奏上，LPDDR5X已实现8533Mbps速率，近期目标9600Mbps，LPDDR6研发推进中。这些指标指向一个方向：AI手机、AI PC、智能座舱对存储带宽和功耗的要求正在陡峭上升，晶存试图卡住这个窗口。\n\n并购带来的不只是技术\n\n回看2020年那场合并，妙存科技注入的不仅是主控芯片能力。全志科技由此成为晶存主要外部股东之一，上市前持股3.45%。龚晖的加入，则把一家上市公司级别的运营管理经验带进了这家原本偏贸易基因的公司。\n\n文建伟的角色也在演变。从贸易商到董事长兼总经理，他负责战略规划和经营管理。但真正让晶存从“买颗粒做模组”升级为“自研主控+方案设计”的，是那次并购引入的技术团队和管理层。兄弟创业提供了初始动力，职业化团队的进入才完成了能力跃迁。\n\n时代红利的窗口有多宽\n\n晶存2026年上半年营收120亿元，同比增长483%；净利润40.32亿元，同比增长超34倍。毛利率从2023年的8.9%拉升至2026年上半年的42.1%。\n\n这个利润弹性，来自低价库存与高价售价的正向错配。公司在价格上行期以较低成本囤积晶圆与颗粒，当AI需求推高存储价格时，存货变成了利润放大器。但同一批存货，在周期逆转时就是减值炸弹。截至2026年6月30日，存货高达121.6亿元，占流动资产86%。经营活动现金流净额连续为负，2026年上半年净流出28.1亿元。\n\n晶存自己在招股书中提示，增长势头预计2026年下半年放缓。伯恩斯坦等机构的判断指向NAND价格可能在2026年第四季度见顶、DRAM拐点或在2027年底前后出现。\n\n换句话说，晶存上市的时间点，恰好踩在周期红利最丰厚的时刻。募资投向也印证了这一点：约三分之一投向AI应用的高性能DRAM产品，约三分之一投向主控芯片升级与新主控开发，约27%建设新测试基地。方向是对的，但周期不等人。\n\n写在最后\n\n晶存科技的故事，是一个关于“位置”的故事。它站在原厂与终端之间，靠主控自研和测试能力赚取方案溢价，靠规模出货摊薄成本。在存储缺货、AI需求爆发的年份，这个位置极其有利，上游拿得到货，下游卖得出价，库存还是利润来源。\n\n但位置的优势不等于壁垒的厚度。对上游的议价空间、产品结构、存货占流动资产的比例......这些也是晶存目前急需解决的挑战。\n\n文建伟从电子元器件贸易起步，用十年时间把晶存做到330亿市值。这无疑是一个关于执行力和时运的故事。但上市之后，晶存需要回答的问题不再是“能不能做大”，而是“周期退潮时，还剩下什么”。主控自研的深度、高速产品的迭代速度、供应商多元化的进度，将决定这家公司是周期赢家，还是周期本身的一部分。\n\n来源： 芯师爷\n\n1\n\n标签：晶存科技存储芯片港交所AI存储主控芯片半导体\n\n1\n\nCPO / NPO Asia 2027 · 亚洲光电封装创新周定档4月上海\n\n高端MLCC一料难求，硅电容该上场了？",
       "articleContent": {
         "languages": {
           "original": {
             "blocks": [
               {
-                "text": "2026-12-21\n\n1 点赞\n\n241 浏览",
+                "text": "2026-12-21\n\n1 点赞\n\n252 浏览",
                 "type": "paragraph"
               },
               {
@@ -1116,7 +1331,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-23T14:08:05.200523+00:00"
+        "updatedAt": "2026-12-23T23:00:11.688141+00:00"
       },
       "axes": {
         "ACT": 5,
@@ -1138,10 +1353,10 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-23T10:04:31.901669+00:00",
+      "fetchedAt": "2026-12-23T22:04:01.588360+00:00",
       "id": "semi-29d5535a8d837f3d16e53fd5",
       "publishedAt": "2026-12-21T18:33:53+08:00",
-      "reason": "材料披露具体半导体主体、主控自研与出货、募资投向及存货风险，属可评估的资本与产品事件；但为媒体转载，财务与出货数据未经独立核实，周期风险需复核。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
+      "reason": "材料披露存储模组厂商上市、自研主控出货及募资投向，属具体半导体主体与资本动作；但为媒体转载，财务与出货数据未经独立核实，周期风险需复核。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
       "relatedSources": [],
       "relevance": "PASS",
       "score": 35,
@@ -1154,24 +1369,24 @@
       "sourceType": "wx",
       "sourceURL": "https://www.gsi24.com/a/3241.html",
       "status": "review",
-      "summary": "晶存科技12月18日登陆港交所，首日涨幅超43%。公司称2025年自研eMMC主控产品累计出货突破1亿颗，2026年上半年营收120亿元、净利润40.32亿元；招股书提示增长预计2026年下半年放缓，存货占流动资产86%。",
+      "summary": "晶存科技12月18日登陆港交所，公司称2026年上半年营收120亿元、净利润40.32亿元，自研eMMC/UFS主控产品2025年出货破亿颗；招股书提示增长预计2026年下半年放缓，存货占流动资产86%。",
       "tags": [
         "半导体相关性优先核对；仍须逐篇通过原有事实、证据、时效、去重与评分规则。"
       ],
       "title": "站在周期潮头，深圳存储企业今日敲钟！",
       "verification": {
-        "contentHash": "7565071bea1ca3a80400475731c9af6eef12ed188f1cfdb9949ea45f0a2cce69",
+        "contentHash": "55c7d7e69c475deec7de139e19041c1681af468b206accaca3ac3ce67e33840f",
         "publisherDateVerified": true
       }
     },
     {
-      "articleBody": "2026-12-19\n\n1 点赞\n\n983 浏览\n\n12月18日，在高阶辅助驾驶加速走向主流市场、物理AI加快迈向规模化应用的关键阶段，以“新征程 共远征”为主题的2026地平线技术生态大会在深圳应势开幕。大会汇聚地平线生态与供应链伙伴，以及来自整车、具身智能等领域的产业决策者和行业专家，各方围绕智能汽车与智能机器人的技术演进、量产落地和生态协同展开深入探讨，共议物理AI从技术突破走向产业应用的新征程。地平线创始人兼CEO余凯博士发表开场主旨演讲，开启大会关于物理AI的深度讨论。\n\n大模型加速上车、机器人加快落地，正在将产业发展的焦点推向更高阶的计算效率与端侧智能。物理AI如何跨越技术验证，走向规模化、产业化应用，已成为全行业共同面对的时代命题。在主旨演讲中，余凯系统发布了面向智能汽车与具身智能的一系列技术进展与产业成果：星空6P和咖咖虾正式量产上车、面向L4级自动驾驶的超级计算平台征程7P、HSD下一代基座模型以及面向具身智能的HoloWorld开源模型框架。从智能驾驶的规模化普及，到面向物理AI计算底座的前瞻布局，余凯进一步阐明了地平线的发展方向：以产品技术筑牢根基，以开放协同拓宽征途，地平线将持续携手全球产业伙伴，把物理AI的技术蓝图，铺展为真实世界的规模化图景，共赴智能时代的新远征。\n\n星空6P量产启程，征程与HSD持续攀高，地平线生态已成为中国最大智驾生态\n\n演讲开篇，余凯直面当下汽车产业周期起伏、供应链震荡等多重现实变局，阐释了地平线从产品技术到生态模式的破局思路，他坦言：“企业的经营，永远不能避免黑天鹅和灰犀牛，但这不是我们停止前进的理由。地平线正以丰富的产品矩阵与灵活的商业模式，铸就高韧性的供应链能力。”\n\n星空芯片量产提速，高端市场持续突破。星空6P首发量产搭载于奇瑞风云T9L，后续还将陆续落地中国、德国豪华品牌旗舰车型、中国领先新能源品牌主流车型。星空6P单颗芯片即可满足舱驾一体、纯智驾、纯智舱三种用途，并可实现技术降本：舱驾一体方案中，DDR用量减少30%，单车成本节省约500美元；独立智驾方案中，DDR用量减少25%，单车成本节省约200美元，是车企兼顾舱驾融合体验与成本控制的新选择。\n\n征程芯片出货持续走高，构筑规模底座。地平线车规芯片累计出货量已突破1700万套，覆盖超40个汽车品牌、近500款车型，赋能超1000万车主。从一颗芯片出发，地平线持续与产业伙伴推动中国智驾规模化发展，逐步构建起覆盖智驾产业链的协作网络，发展成为中国智驾领域规模最大的开放生态。\n\nHSD商业落地迎来加速期，释放增长势能。过去一年，HSD持续推动高阶智驾规模化落地，携手大众、长城等合作伙伴，将城区辅助驾驶带入10万元级市场，商业化进程持续提速；HSD Together合作车型也同步开启交付。\n\n具身智能底座规模渐成，打开物理AI新价值曲线。在机器人领域，地瓜机器人芯片累计出货量突破1000万，成为机器人计算生态基座，覆盖下游100多个机器人品类。凭借超70%的客户覆盖率，地瓜旭日S系列已成为具身智能领域首选。此外，地瓜机器人还拥有25万全球开发者，覆盖42个国家与地区，为具身产业持续培育创新力量。\n\n从星空6P推动舱驾融合与技术降本，到征程家族支撑智驾规模化普及，再到HSD与地瓜机器人生态持续壮大，地平线用产品、生态、场景的全维布局沉淀出穿越周期的高韧性，构建多条增长曲线，更将技术能力从智能汽车拓展至更加广阔的物理世界。\n\n征程7P搭载两大原生IP及原生SoC架构，打造迈向L4自动驾驶的超级计算平台\n\n当下，智驾普惠打开了规模化空间，高阶自动驾驶也正加速演进。面向L4时代，行业需求早已不止于算力提升，视觉处理效率、系统带宽与实时响应能力都迎来了更高标准。在大会上，余凯带来迈向L4的超级计算平台征程7P，这是国内首款基于物理AI计算架构打造的智能驾驶芯片，采用原生SoC架构，融合第四代BPU黎曼与CV ISP两大原生IP，计划于2027年正式推向市场。\n\n第四代BPU黎曼率先搭载于征程7P芯片，是国内首个物理AI原生智能计算架构，定位为面向通用机器人的终极计算底座。黎曼架构带来强大的计算性能、灵活的通用算力以及丰富的精度支持，面向物理AI又快又准。它原生支持LLM、VLA、World Model等大模型架构，对比上一代产品，视觉Transformer性能实现5倍提升、面效比提升3倍、通用Vector算力提升3倍、Softmax性能提升10倍；支持2~32bit全精度覆盖，精度按需选择，开发效率提升5倍。\n\n同样首发搭载于征程7P上的地平线原生CV ISP，是国内首个“光子进，控制出”的端到端机器视觉系统，可与智驾算法联合训练，算法自动调参，节省人工环节。在处理效率方面，CV ISP视觉链路延时大幅下降，从主流方案的30毫秒降低至400微秒。在车辆以120公里/小时行驶时，由视觉处理延时带来的制动距离可从1米缩短至1厘米，几乎归零，留下更多安全决策窗口。在图像信息采集方面，CV ISP支持12路摄像头全在线并行处理，实现全链路12bit信号采集和传输，原始特征直达机器。相比传统方案，12bit能够保留更丰富的明暗层次，信息量提升16倍，提升车辆在逆光、暗光、夜间无路灯、雨雾以及小目标识别等复杂场景下的感知能力。\n\n两大原生IP深度协同，支持智能驾驶、舱驾融合、消费级机器人、具身智能等物理AI全场景应用，助力征程7P计算能力全面跃迁。征程7P还支持LPDDR6，带宽高达768GB/s，加上ISP等模块对带宽的节省，BPU可用带宽较上代提升4倍。超大带宽带来澎湃传输力与更低时延，能够释放大模型的性能极限。\n\n余凯将征程7P的核心优势概括为澎湃的传输力、强大的AI性能以及极致的多模态接入与处理能力。面向L4自动驾驶需求，征程7P核心模块全面原生，关键性能大幅跃迁，是“超级高、超级快、超级准”的计算平台。\n\n智驾技术仍需跃迁式演进，HSD Next Version将迈入“千公里级接管”时代\n\n智驾能力的增长曲线蕴藏着更大的想象空间。余凯研判：“智驾行业的Scaling Law才刚刚开始，当前技术进展远未触及智驾能力天花板，更庞大的算力与参数，将引爆更强悍的性能与进化。智驾技术不是线性爬坡，而是跃迁式演进。”\n\n余凯指出，当前行业城区智驾系统MPCI（平均关键接管里程）仍处于百公里级别，与L4自动驾驶要求还有显著差距。围绕这一判断，地平线HSD经过一年的快速迭代，通过持续提升模型规模与技术能力，逐步实现从全场景可用到复杂场景驾驭，完成功能Scaling这一阶段。接下来将通过端侧扩容、云端进化推动模型能力大幅度跃迁至能力Scaling阶段。从HSD V1.0到V2.1，再到即将推出的HSD Next Version，地平线持续推动MPCI快速提升，将引领智驾迈入“千公里接管”时代。\n\n当MPCI突破千公里级别，智驾也将迎来新的产业阶段。地平线以同源HSD基座模型驱动L2到L4协同演进，并启动全链路验证。在获批L4级自动驾驶道路测试资格后，地平线L4自动驾驶从封闭测试驶入真实开放道路，迈出规模化验证的关键一步。\n\n在产业狂飙中保持冷静，呼吁科学严谨的算力口径\n\n随着智驾加速普及、行业高速扩张、竞争空前加剧，市场中算力过度营销的现象愈演愈烈。针对行业中存在的等效算力放大现象，地平线认为等效算力缺乏统一标准、第三方无法检验。对此，余凯提出深刻思辨：“在狂飙中，我们仍需保持冷静。过度营销正在透支用户信任，而重建信任的第一步，是让算力回归真实。”\n\n循着这一方向指引，地平线联合中国汽车芯片标准检测认证联盟，倡导行业跳出TOPS纸面数字竞赛，采用科学严谨的算力宣传口径。地平线郑重承诺：未来采用8bit稠密算力作为统一算力口径。在余凯看来，任何时代、任何环境，做好产品和技术，是一家科技公司最根本的本分。相比追逐纸面参数与短期声量，持续创造价值的技术能力与健康繁荣的产业生态才是行稳致远的核心。\n\n咖咖虾开启整车智能体新范式，从“能聊天”进化为“能代劳”\n\n当大模型进入汽车，智能座舱的价值不再局限于语音交互与信息娱乐，而是能够理解需求、规划任务，然后主动执行。本次大会，余凯展示了国内首个整车智能体操作系统咖咖虾KKClaw，打通智驾与智舱，Agent控智驾、Agent原生交互、AIGC内容引擎和Agent分身四大核心持续提升，将汽车从交通工具升级为可执行任务的Agent载体。KKClaw即将在全新奇瑞风云T9L上量产首发，打造中国首款整车智能体SUV。\n\n依托整车Agent能力，KKClaw将自然语言交互进一步延伸至整车控制，用户可以通过一句话调用HSD完成指定车位泊入和动态改道以应对突发路况。在此基础上，KKClaw将实现AIGC内容引擎根据用户兴趣和实际行程动态生成个性化内容；多个Agent分工协作，并行完成超充规划、咖啡寻址等复杂任务，让汽车从理解单一指令，进一步具备处理复杂需求的能力。\n\nKKClaw端侧模型标准配置达到35B，旗舰配置可扩展至125B，将实现大模型本地部署，使云端Token消耗降低约50%。同时，核心特性全场景在线，无网、弱网环境下核心指令可用率仍达到100%。从“能聊”到“全能”，KKClaw将成为能够理解需求、调用能力、主动执行的整车智能伙伴。\n\nHoloWorld开源模型框架，全面拥抱机器人创新生态\n\n如果说智能汽车是物理AI率先实现规模化应用的领域，那么机器人则代表着物理AI更加广阔的未来。当数字AI与物理AI加速融合，云端AI是否会取代端侧AI？余凯对此给出了明确判断：“在具身智能领域，终局是端侧模型。”与云端AI相比，端侧模型能够更好地满足机器人实时感知、即时决策与自主执行需求。真正融入物理世界的端侧AI，才是具身智能走向规模化应用的关键。\n\n面向机器人产业下一阶段，地平线推出面向具身智能的HoloWorld开源模型框架。五大模块按眼睛、小脑、大脑、协作四层组织，包括LoFT视觉基座模型、HoloMotion-2全身运控基座、HoloBrain-0.5通用操作模型、HWM-0具身世界基座模型以及HoloAgent-1具身通用Agent框架，覆盖机器人的空间感知、运动控制、通用操作、环境理解与自主协作等核心能力。\n\n地平线希望通过开放的模型框架、开发工具与开发者成长体系，降低机器人开发门槛，让更多企业与开发者从技术探索走向产品创新，共同推动机器人产业走向繁荣。\n\n物理AI的伟大征程已然开始，中国必将诞生世界级的企业和生态\n\n在物理AI的大幕徐徐拉开之际，中国正凭借独特的结构性优势走向世界舞台中央。中国拥有完整的硬件制造与供应链体系、丰富的真实场景与模型数据，以及充分的商业化渠道。从制造业世界工厂迈向全球研发中心的过程中，中国也构建了世界级的研发与工程化能力。余凯认为：“中国企业在物理AI领域的先天优势叠加共振，必将诞生世界级的企业和生态”。基于这一判断，地平线将继续围绕端侧计算、基座模型和开放生态持续投入，向物理AI领域的全球计算平台迈进。\n\n新征程，共远征。余凯在演讲最后表示，物理AI领域的伟大征程，才刚刚开始。地平线将延续“赋能智能汽车和机器人，让人类生活更美好、更安全”的使命，以领先技术底座和利他开放生态，携手全球合作伙伴与开发者，共同推动智能驾驶与机器人技术创新，开启物理AI赋能人类美好生活的全新篇章。\n\n来源： 芯师爷\n\n1\n\n标签：地平线物理AI星空芯片\n\n1\n\n从协议到芯片：iTAP\"一碰即达\"背后的产业底座\n\n中国汽车芯片联盟2026全体成员大会在沪成功举办",
+      "articleBody": "2026-12-19\n\n1 点赞\n\n998 浏览\n\n12月18日，在高阶辅助驾驶加速走向主流市场、物理AI加快迈向规模化应用的关键阶段，以“新征程 共远征”为主题的2026地平线技术生态大会在深圳应势开幕。大会汇聚地平线生态与供应链伙伴，以及来自整车、具身智能等领域的产业决策者和行业专家，各方围绕智能汽车与智能机器人的技术演进、量产落地和生态协同展开深入探讨，共议物理AI从技术突破走向产业应用的新征程。地平线创始人兼CEO余凯博士发表开场主旨演讲，开启大会关于物理AI的深度讨论。\n\n大模型加速上车、机器人加快落地，正在将产业发展的焦点推向更高阶的计算效率与端侧智能。物理AI如何跨越技术验证，走向规模化、产业化应用，已成为全行业共同面对的时代命题。在主旨演讲中，余凯系统发布了面向智能汽车与具身智能的一系列技术进展与产业成果：星空6P和咖咖虾正式量产上车、面向L4级自动驾驶的超级计算平台征程7P、HSD下一代基座模型以及面向具身智能的HoloWorld开源模型框架。从智能驾驶的规模化普及，到面向物理AI计算底座的前瞻布局，余凯进一步阐明了地平线的发展方向：以产品技术筑牢根基，以开放协同拓宽征途，地平线将持续携手全球产业伙伴，把物理AI的技术蓝图，铺展为真实世界的规模化图景，共赴智能时代的新远征。\n\n星空6P量产启程，征程与HSD持续攀高，地平线生态已成为中国最大智驾生态\n\n演讲开篇，余凯直面当下汽车产业周期起伏、供应链震荡等多重现实变局，阐释了地平线从产品技术到生态模式的破局思路，他坦言：“企业的经营，永远不能避免黑天鹅和灰犀牛，但这不是我们停止前进的理由。地平线正以丰富的产品矩阵与灵活的商业模式，铸就高韧性的供应链能力。”\n\n星空芯片量产提速，高端市场持续突破。星空6P首发量产搭载于奇瑞风云T9L，后续还将陆续落地中国、德国豪华品牌旗舰车型、中国领先新能源品牌主流车型。星空6P单颗芯片即可满足舱驾一体、纯智驾、纯智舱三种用途，并可实现技术降本：舱驾一体方案中，DDR用量减少30%，单车成本节省约500美元；独立智驾方案中，DDR用量减少25%，单车成本节省约200美元，是车企兼顾舱驾融合体验与成本控制的新选择。\n\n征程芯片出货持续走高，构筑规模底座。地平线车规芯片累计出货量已突破1700万套，覆盖超40个汽车品牌、近500款车型，赋能超1000万车主。从一颗芯片出发，地平线持续与产业伙伴推动中国智驾规模化发展，逐步构建起覆盖智驾产业链的协作网络，发展成为中国智驾领域规模最大的开放生态。\n\nHSD商业落地迎来加速期，释放增长势能。过去一年，HSD持续推动高阶智驾规模化落地，携手大众、长城等合作伙伴，将城区辅助驾驶带入10万元级市场，商业化进程持续提速；HSD Together合作车型也同步开启交付。\n\n具身智能底座规模渐成，打开物理AI新价值曲线。在机器人领域，地瓜机器人芯片累计出货量突破1000万，成为机器人计算生态基座，覆盖下游100多个机器人品类。凭借超70%的客户覆盖率，地瓜旭日S系列已成为具身智能领域首选。此外，地瓜机器人还拥有25万全球开发者，覆盖42个国家与地区，为具身产业持续培育创新力量。\n\n从星空6P推动舱驾融合与技术降本，到征程家族支撑智驾规模化普及，再到HSD与地瓜机器人生态持续壮大，地平线用产品、生态、场景的全维布局沉淀出穿越周期的高韧性，构建多条增长曲线，更将技术能力从智能汽车拓展至更加广阔的物理世界。\n\n征程7P搭载两大原生IP及原生SoC架构，打造迈向L4自动驾驶的超级计算平台\n\n当下，智驾普惠打开了规模化空间，高阶自动驾驶也正加速演进。面向L4时代，行业需求早已不止于算力提升，视觉处理效率、系统带宽与实时响应能力都迎来了更高标准。在大会上，余凯带来迈向L4的超级计算平台征程7P，这是国内首款基于物理AI计算架构打造的智能驾驶芯片，采用原生SoC架构，融合第四代BPU黎曼与CV ISP两大原生IP，计划于2027年正式推向市场。\n\n第四代BPU黎曼率先搭载于征程7P芯片，是国内首个物理AI原生智能计算架构，定位为面向通用机器人的终极计算底座。黎曼架构带来强大的计算性能、灵活的通用算力以及丰富的精度支持，面向物理AI又快又准。它原生支持LLM、VLA、World Model等大模型架构，对比上一代产品，视觉Transformer性能实现5倍提升、面效比提升3倍、通用Vector算力提升3倍、Softmax性能提升10倍；支持2~32bit全精度覆盖，精度按需选择，开发效率提升5倍。\n\n同样首发搭载于征程7P上的地平线原生CV ISP，是国内首个“光子进，控制出”的端到端机器视觉系统，可与智驾算法联合训练，算法自动调参，节省人工环节。在处理效率方面，CV ISP视觉链路延时大幅下降，从主流方案的30毫秒降低至400微秒。在车辆以120公里/小时行驶时，由视觉处理延时带来的制动距离可从1米缩短至1厘米，几乎归零，留下更多安全决策窗口。在图像信息采集方面，CV ISP支持12路摄像头全在线并行处理，实现全链路12bit信号采集和传输，原始特征直达机器。相比传统方案，12bit能够保留更丰富的明暗层次，信息量提升16倍，提升车辆在逆光、暗光、夜间无路灯、雨雾以及小目标识别等复杂场景下的感知能力。\n\n两大原生IP深度协同，支持智能驾驶、舱驾融合、消费级机器人、具身智能等物理AI全场景应用，助力征程7P计算能力全面跃迁。征程7P还支持LPDDR6，带宽高达768GB/s，加上ISP等模块对带宽的节省，BPU可用带宽较上代提升4倍。超大带宽带来澎湃传输力与更低时延，能够释放大模型的性能极限。\n\n余凯将征程7P的核心优势概括为澎湃的传输力、强大的AI性能以及极致的多模态接入与处理能力。面向L4自动驾驶需求，征程7P核心模块全面原生，关键性能大幅跃迁，是“超级高、超级快、超级准”的计算平台。\n\n智驾技术仍需跃迁式演进，HSD Next Version将迈入“千公里级接管”时代\n\n智驾能力的增长曲线蕴藏着更大的想象空间。余凯研判：“智驾行业的Scaling Law才刚刚开始，当前技术进展远未触及智驾能力天花板，更庞大的算力与参数，将引爆更强悍的性能与进化。智驾技术不是线性爬坡，而是跃迁式演进。”\n\n余凯指出，当前行业城区智驾系统MPCI（平均关键接管里程）仍处于百公里级别，与L4自动驾驶要求还有显著差距。围绕这一判断，地平线HSD经过一年的快速迭代，通过持续提升模型规模与技术能力，逐步实现从全场景可用到复杂场景驾驭，完成功能Scaling这一阶段。接下来将通过端侧扩容、云端进化推动模型能力大幅度跃迁至能力Scaling阶段。从HSD V1.0到V2.1，再到即将推出的HSD Next Version，地平线持续推动MPCI快速提升，将引领智驾迈入“千公里接管”时代。\n\n当MPCI突破千公里级别，智驾也将迎来新的产业阶段。地平线以同源HSD基座模型驱动L2到L4协同演进，并启动全链路验证。在获批L4级自动驾驶道路测试资格后，地平线L4自动驾驶从封闭测试驶入真实开放道路，迈出规模化验证的关键一步。\n\n在产业狂飙中保持冷静，呼吁科学严谨的算力口径\n\n随着智驾加速普及、行业高速扩张、竞争空前加剧，市场中算力过度营销的现象愈演愈烈。针对行业中存在的等效算力放大现象，地平线认为等效算力缺乏统一标准、第三方无法检验。对此，余凯提出深刻思辨：“在狂飙中，我们仍需保持冷静。过度营销正在透支用户信任，而重建信任的第一步，是让算力回归真实。”\n\n循着这一方向指引，地平线联合中国汽车芯片标准检测认证联盟，倡导行业跳出TOPS纸面数字竞赛，采用科学严谨的算力宣传口径。地平线郑重承诺：未来采用8bit稠密算力作为统一算力口径。在余凯看来，任何时代、任何环境，做好产品和技术，是一家科技公司最根本的本分。相比追逐纸面参数与短期声量，持续创造价值的技术能力与健康繁荣的产业生态才是行稳致远的核心。\n\n咖咖虾开启整车智能体新范式，从“能聊天”进化为“能代劳”\n\n当大模型进入汽车，智能座舱的价值不再局限于语音交互与信息娱乐，而是能够理解需求、规划任务，然后主动执行。本次大会，余凯展示了国内首个整车智能体操作系统咖咖虾KKClaw，打通智驾与智舱，Agent控智驾、Agent原生交互、AIGC内容引擎和Agent分身四大核心持续提升，将汽车从交通工具升级为可执行任务的Agent载体。KKClaw即将在全新奇瑞风云T9L上量产首发，打造中国首款整车智能体SUV。\n\n依托整车Agent能力，KKClaw将自然语言交互进一步延伸至整车控制，用户可以通过一句话调用HSD完成指定车位泊入和动态改道以应对突发路况。在此基础上，KKClaw将实现AIGC内容引擎根据用户兴趣和实际行程动态生成个性化内容；多个Agent分工协作，并行完成超充规划、咖啡寻址等复杂任务，让汽车从理解单一指令，进一步具备处理复杂需求的能力。\n\nKKClaw端侧模型标准配置达到35B，旗舰配置可扩展至125B，将实现大模型本地部署，使云端Token消耗降低约50%。同时，核心特性全场景在线，无网、弱网环境下核心指令可用率仍达到100%。从“能聊”到“全能”，KKClaw将成为能够理解需求、调用能力、主动执行的整车智能伙伴。\n\nHoloWorld开源模型框架，全面拥抱机器人创新生态\n\n如果说智能汽车是物理AI率先实现规模化应用的领域，那么机器人则代表着物理AI更加广阔的未来。当数字AI与物理AI加速融合，云端AI是否会取代端侧AI？余凯对此给出了明确判断：“在具身智能领域，终局是端侧模型。”与云端AI相比，端侧模型能够更好地满足机器人实时感知、即时决策与自主执行需求。真正融入物理世界的端侧AI，才是具身智能走向规模化应用的关键。\n\n面向机器人产业下一阶段，地平线推出面向具身智能的HoloWorld开源模型框架。五大模块按眼睛、小脑、大脑、协作四层组织，包括LoFT视觉基座模型、HoloMotion-2全身运控基座、HoloBrain-0.5通用操作模型、HWM-0具身世界基座模型以及HoloAgent-1具身通用Agent框架，覆盖机器人的空间感知、运动控制、通用操作、环境理解与自主协作等核心能力。\n\n地平线希望通过开放的模型框架、开发工具与开发者成长体系，降低机器人开发门槛，让更多企业与开发者从技术探索走向产品创新，共同推动机器人产业走向繁荣。\n\n物理AI的伟大征程已然开始，中国必将诞生世界级的企业和生态\n\n在物理AI的大幕徐徐拉开之际，中国正凭借独特的结构性优势走向世界舞台中央。中国拥有完整的硬件制造与供应链体系、丰富的真实场景与模型数据，以及充分的商业化渠道。从制造业世界工厂迈向全球研发中心的过程中，中国也构建了世界级的研发与工程化能力。余凯认为：“中国企业在物理AI领域的先天优势叠加共振，必将诞生世界级的企业和生态”。基于这一判断，地平线将继续围绕端侧计算、基座模型和开放生态持续投入，向物理AI领域的全球计算平台迈进。\n\n新征程，共远征。余凯在演讲最后表示，物理AI领域的伟大征程，才刚刚开始。地平线将延续“赋能智能汽车和机器人，让人类生活更美好、更安全”的使命，以领先技术底座和利他开放生态，携手全球合作伙伴与开发者，共同推动智能驾驶与机器人技术创新，开启物理AI赋能人类美好生活的全新篇章。\n\n来源： 芯师爷\n\n1\n\n标签：地平线物理AI星空芯片\n\n1\n\n从协议到芯片：iTAP\"一碰即达\"背后的产业底座\n\n中国汽车芯片联盟2026全体成员大会在沪成功举办",
       "articleContent": {
         "languages": {
           "original": {
             "blocks": [
               {
-                "text": "2026-12-19\n\n1 点赞\n\n983 浏览",
+                "text": "2026-12-19\n\n1 点赞\n\n998 浏览",
                 "type": "paragraph"
               },
               {
@@ -1401,7 +1616,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-23T14:08:05.200523+00:00"
+        "updatedAt": "2026-12-23T23:00:11.688141+00:00"
       },
       "axes": {
         "ACT": 5,
@@ -1418,15 +1633,15 @@
           "sourceURL": "https://www.gsi24.com/a/3238.html"
         },
         {
-          "quote": "面向L4级自动驾驶的超级计算平台征程7P、HSD下",
+          "quote": "星空6P和咖咖虾正式量产上车、面向L4级自动驾驶的",
           "sourceURL": "https://www.gsi24.com/a/3238.html"
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-23T10:04:37.724103+00:00",
+      "fetchedAt": "2026-12-23T22:04:06.679321+00:00",
       "id": "semi-9725b21244940fea0532ada4",
       "publishedAt": "2026-12-21T10:51:57+08:00",
-      "reason": "材料为厂商技术大会发布，含具体芯片型号、量产客户与出货数据，属可评估产品事件；但数据均为公司自述、来源为转载媒体，征程7P尚待2027年落地，证据强度中等。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
+      "reason": "厂商大会披露量产车型、出货规模与2027年L4平台规划，属具体产品与产能事实；但来源为转载的厂商宣传，性能数据未经第三方验证，征程7P尚未量产。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
       "relatedSources": [],
       "relevance": "PASS",
       "score": 35,
@@ -1439,13 +1654,13 @@
       "sourceType": "wx",
       "sourceURL": "https://www.gsi24.com/a/3238.html",
       "status": "review",
-      "summary": "地平线在2026技术生态大会发布星空6P量产上车、征程7P（计划2027年推向市场）、HSD下一代基座模型及HoloWorld开源框架；公司称车规芯片累计出货突破1700万套，地瓜机器人芯片累计出货突破1000万。",
+      "summary": "地平线在2026技术生态大会称，星空6P首发量产搭载奇瑞风云T9L，车规芯片累计出货突破1700万套；发布计划2027年推向市场的L4平台征程7P、HSD下一代基座模型及HoloWorld开源框架，并承诺采用8bit稠密算力口径。",
       "tags": [
         "半导体相关性优先核对；仍须逐篇通过原有事实、证据、时效、去重与评分规则。"
       ],
       "title": "地平线公布最新技术进展 携手产业伙伴共赴物理AI新征程",
       "verification": {
-        "contentHash": "c60aef3930279d5c8f4e2083184f8d62c5ad4e19574c788da8df75efaff8a27b",
+        "contentHash": "3e3105a3962d53df81af0f72c6a1805a6b302feb95d393ea4d7fda0afea0fc50",
         "publisherDateVerified": true
       }
     },
@@ -2474,7 +2689,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "en",
         "translationStatus": "complete",
-        "updatedAt": "2026-12-23T14:08:05.200523+00:00"
+        "updatedAt": "2026-12-23T23:00:11.688141+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -2492,7 +2707,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-23T14:00:30.127324+00:00",
+      "fetchedAt": "2026-12-23T22:02:12.613535+00:00",
       "id": "semi-81189f1fa9596fb0ba37d46d",
       "publishedAt": "2026-12-18T09:30:00+00:00",
       "reason": "Arm官方博客披露具体IP产品、客户芯片与终端采用及性能数据，属可核实的半导体产品进展；但性能数据为Arm内部测试，商业放量尚待观察。；存在待复核项",
@@ -2514,12 +2729,12 @@
       ],
       "title": "Arm CSS for Mobile 2 delivers advanced AI-powered mobile experiences across the ecosystem",
       "verification": {
-        "contentHash": "b8f1ef0dea905dbc2dd495471f89b94540f364f0308b6a884c0cd9ee2e3352dc",
+        "contentHash": "4b262546c1bb1162641d6b415b250db3a720b4702509dabb693fca4c48e282ee",
         "publisherDateVerified": true
       }
     },
     {
-      "articleBody": "从协议到芯片：iTAP\"一碰即达\"背后的产业底座\n\n2026-12-18\n\n0 点赞\n\n2928 浏览\n\n2026 年 12 月 16 日，由智慧终端微电子协会（ITMA）主办的 ITMA SUMMIT 2026 在深圳宝安前海 JW 万豪酒店举行。本届峰会以\"一碰即达，智领未来\"（EMPOWERING THE FUTURE WITH iTAP）为主题，围绕标准协同、芯片与终端落地、应用创新及生态发展展开，NFC Forum、广东省终端快充行业协会、华为、紫光青藤、华大电子、意法半导体、支付宝、雄帝科技、华翼微电子、法国 KEOLABS 等产业链代表悉数登台。\n\n如果说前两届行业讨论的是 iTAP\"能不能用\"，本届峰会上，从标准组织到芯片原厂，从终端厂商到场景方，谈的几乎都是同一件事——如何规模化。\n\n本届峰会议程分为\"共筑全球标准、芯端一体协同、多场景规模落地\"三大篇章。三篇议程依次推进，从标准制定、芯片与终端协同，到支付、交通、消费电子等具体场景，产业链各环节的代表依次登场。\n\n第一篇：共筑全球标准——从\"各自定义\"到\"共同定义\"\n\n标准篇章的演讲嘉宾分别来自国际标准组织、国内产业联盟与跨产业协会，三者的视角各不相同。\n\nITMA 理事长周生明在开场致辞中提出，产业基础设施的定义权\"从来不是来自于单一技术的领先，更来自标准被广泛采信、场景被规模化验证、生态被多方共建的综合能力\"。他同时介绍了联盟未来聚焦的三个方向：完善标准体系、深化场景规范化验证、扩大国际协同深度。\n\nNFC Forum执行董事Mike McCamon 介绍了全球 NFC 市场情况。他披露，2024 年中国售出的手机中 60% 已支持 NFC，全球生产的 NFC 手机里 41% 来自中国。他引用 NFC Forum 的立场表示：\"没有一个地区、一家公司能定义 NFC 的未来，它由整个社群共同定义。\"他还介绍了该组织于 2025 年 10 月发布的 NFC 15 基础技术规范，这套包含 25 项规范的体系目前已被全球数十亿台设备采用。对于行业竞争，他提醒：\"如果技术或标准碎片化，将损害各方利益。\"\n\n广东省终端快充行业协会秘书长赖俊亨介绍了快充与近场交互的融合实践。他介绍，由中国信通院联合华为、OPPO、vivo、荣耀发起的 UFCS 融合快充协议，已实现跨品牌 40W 均衡快充，华为更开放了 100W 同步快充能力。他把快充与 NFC 的结合落到三个场景：碰一下读取新国标充电宝的电压、电量等信息；碰一下启动机场、公交站等共享插座；机场安检时碰一下识别充电宝白名单。\"为什么需要充电宝？因为公共充电的应用设备不足。\"\n\n峰会现场，NFC Forum 与 ITMA、广东省终端快充行业协会与 ITMA 分别签署谅解备忘录，中国主导的近场交互技术体系与国际标准平台、国内快充生态之间，建立起常态化协作机制。\n\n第二篇：芯端一体协同——一颗芯片如何串起整条链路\n\n这一篇章集中了华为、紫光青藤、华大电子、意法半导体等四家来自终端、国产芯片、安全芯片与全球半导体厂商。\n\n华为终端BG CTO李小龙从体验端切入。他指出，NFC走过20年，\"太好用\"反而带来新问题：钱包里卡越来越多，刷POS弹出交通卡的情况时有发生；手表受电池与地理围栏限制，自动选卡更难；关机时传统NFC只能指定一张默认卡。iTAP让受理设备\"自报家门\"、直接告诉手机调用哪张卡，把依赖地理围栏的选卡变为确定性匹配；支持多卡同时激活，公交刷卡时间从1.2秒压缩到0.4秒；载波唤醒与主从模式切换让手机在息屏下仍能响应。他现场宣布，华为已有近1亿台手机支持iTAP。\n\n紫光青藤CEO黄金煌引用数据称，2026年国内NFC产业规模预计达1318.5亿元，同比增长17.34%。在他看来，智能终端时代NFC应用有三个特点：钱包里常有三张以上的卡；设备状态不确定，可能处于亮屏、低功耗甚至关机，而交互在200毫秒以内用户才感觉不到延迟；智慧服务需求增加，如景区入园一碰核验票券。他介绍，iTAP让受理端直接输出\"我是谁\"，比电子围栏更高效；载波唤醒与多模式切换让设备在休眠或关机状态下快速建连；向下兼容架构让存量设备通过软件适配平滑演进。作为首批通过iTAP列名的芯片企业，紫光青藤已形成覆盖终端侧与受理侧的软硬一体方案：THN31S、THN31P面向手机与穿戴，THN213面向POS、闸机、门锁，THN31A车规芯片服务数字车钥匙。他提出四点倡议：共筑开放兼容标准、强化端到端协同、兼顾安全与技术创新、立足本土面向全球。\n\n华大电子副总裁陈波涛表示，2025年是iTAP标准年，2026年是规模化年。他列出规模化面临的三个问题：改造费用由谁承担、生态能否接入、芯片制造是否可靠，并把芯片侧问题拆成五类：手机与机具的兼容性、息屏关机刷卡、克隆卡风险、多标准降本、量产一致性，对应路径包括高频接收、载波唤醒、第三方安全认证、大容量存储与多平台适配，以及20余年国产成熟工艺平台的积累。他提到，手机供应链对芯片质量的要求\"一点都不比汽车差\"。\n\n意法半导体安全与连接事业部经理孙超从全球厂商视角介绍了系统工程的复杂性。一次\"碰\"涉及设备端天线与射频、跨场景协议兼容、终端侧指纹感应与多卡激活，以及基于硬件的设备身份认证，芯片供应商的布局需同时覆盖设备端与移动端。ST聚焦安全MCU、NFC与非易失性存储三大核心技术，在支付领域是EMVCo核心成员，在门禁领域深度参与CSA标准制定，在数字车钥匙领域以车规级MCU、NFC、UWB与安全芯片构成交钥匙方案。他还透露，支付宝\"碰一下\"设备中集成了一颗NFC Reader用于唤醒手机；面向后量子加密，ST已可提供集成PQC的软件库及硬件加速产品。他介绍，ST正践行\"在中国，为中国\"策略，在国内设立五个技术创新中心，并在重庆合资建设碳化硅晶圆厂。\n\n四家企业的演讲分别覆盖终端体验、国产芯片、安全芯片与全球化系统工程四个环节，共同构成近场交互从终端到芯片的完整链条。峰会同期举行iTAP颁奖礼，紫光青藤、华大电子、华翼微电子、华为、中国银联、BCTC、支付宝、雄帝科技、狄耐克、福建新大陆、SRTC、KEOLABS等企业和机构获奖。\n\n第三篇：多场景规模落地\n\n场景篇章的四家演讲嘉宾，分别来自支付、城市交通、消费电子与测试工具厂商，应用场景各不相同。\n\n支付宝碰一下资深产品经理高正介绍了\"碰一下\"的发展。他澄清，\"碰一下\"并非通常意义上的NFC支付：传统NFC支付是手机模拟卡片、读卡器读取银行卡信息，而\"碰一下\"中手机扮演读卡器，与终端完成握手与身份交互，支付链路仍在云端。他将体验概括为\"不用问、不用找、不打断\"，落地中的主要挑战是天线位置、NFC开关、收银台网络与上千个商家SaaS的兼容性，解法包括设备端主动发射激励信号、双标签双天线设计、与华为共研Fast Pair与iTAP等机制。他给出的数据是：上线近三年覆盖超400个城市、用户达4亿，商户会员拉新从45至60秒压缩到3秒。\n\n雄帝科技智慧交通事业部经理程亮介绍了iTAP在城市交通的应用。他把痛点归结为多介质共存与碎片化的冲突，认为需解决靠近那一刻的三个问题：选哪张卡、对方是什么设备、提供什么服务。iTAP把交互分为发现、智能选择、服务交易三步，核心差异在智能选择，并遵循三条原则：手机与实体卡同时在场时手机优先；多张实体卡同时在场时随机时间槽应答、随机数小者胜出；目标卡不存在时回退兼容传统模式。闸机端只需升级驱动，存量卡零改动即可继续工作。据介绍，雄帝科技成立于1995年，方案已落地300余个城市，累计发行安全证件超20亿件。\n\n华翼微电子副总裁刘志永介绍了面向消费电子的方案。充电宝新国标GB 47372—2026将于2027年4月强制实施。针对新国标的数据可见、异常可追溯、全生命周期不可篡改三项要求，他介绍了基于NFC无源标签的方案：断电状态下仍可读取数据，加密存储保证信息不可改写。展示的方案包括新国标移动电源iTAP交互方案、HY-M6安全加密硬盘盒与NFC智能无源锁，其中移动电源方案无需改动主控与模具，接出三根线即可升级，智融、英集芯、宝威等主控厂商已完成适配。\n\n法国KEOLABS公司CEO Christophe RABAUD介绍了从研发到量产的测试合规路径。他以过闸场景为例：用户过闸只需两秒，背后却是芯片、读卡器、手机厂商三个月的研发、微调、认证与量产控制。\n\n写在最后\n\n在会场门口展厅，本届峰会将iTAP技术使用的九大体验场景把支付、出行、门禁、车钥匙铺成一条可以亲手\"碰\"一遍的动线，供观众亲测。\n\n一年前的峰会上，演讲者们和行业观察者畅想的是\"一碰即享\"；今天，它已落地为一套套可测试、可认证、可规模化复制的标准产品。从\"可用\"到\"好用\"，iTAP 的下一程，正从深圳这场峰会开始。\n\n来源： 芯师爷\n\n0\n\n标签：ITMAiTAP智慧终端微电子协会\n\n0\n\n卖存储的，成了买存储的股东\n\n地平线公布最新技术进展 携手产业伙伴共赴物理AI新征程",
+      "articleBody": "从协议到芯片：iTAP\"一碰即达\"背后的产业底座\n\n2026-12-18\n\n0 点赞\n\n2952 浏览\n\n2026 年 12 月 16 日，由智慧终端微电子协会（ITMA）主办的 ITMA SUMMIT 2026 在深圳宝安前海 JW 万豪酒店举行。本届峰会以\"一碰即达，智领未来\"（EMPOWERING THE FUTURE WITH iTAP）为主题，围绕标准协同、芯片与终端落地、应用创新及生态发展展开，NFC Forum、广东省终端快充行业协会、华为、紫光青藤、华大电子、意法半导体、支付宝、雄帝科技、华翼微电子、法国 KEOLABS 等产业链代表悉数登台。\n\n如果说前两届行业讨论的是 iTAP\"能不能用\"，本届峰会上，从标准组织到芯片原厂，从终端厂商到场景方，谈的几乎都是同一件事——如何规模化。\n\n本届峰会议程分为\"共筑全球标准、芯端一体协同、多场景规模落地\"三大篇章。三篇议程依次推进，从标准制定、芯片与终端协同，到支付、交通、消费电子等具体场景，产业链各环节的代表依次登场。\n\n第一篇：共筑全球标准——从\"各自定义\"到\"共同定义\"\n\n标准篇章的演讲嘉宾分别来自国际标准组织、国内产业联盟与跨产业协会，三者的视角各不相同。\n\nITMA 理事长周生明在开场致辞中提出，产业基础设施的定义权\"从来不是来自于单一技术的领先，更来自标准被广泛采信、场景被规模化验证、生态被多方共建的综合能力\"。他同时介绍了联盟未来聚焦的三个方向：完善标准体系、深化场景规范化验证、扩大国际协同深度。\n\nNFC Forum执行董事Mike McCamon 介绍了全球 NFC 市场情况。他披露，2024 年中国售出的手机中 60% 已支持 NFC，全球生产的 NFC 手机里 41% 来自中国。他引用 NFC Forum 的立场表示：\"没有一个地区、一家公司能定义 NFC 的未来，它由整个社群共同定义。\"他还介绍了该组织于 2025 年 10 月发布的 NFC 15 基础技术规范，这套包含 25 项规范的体系目前已被全球数十亿台设备采用。对于行业竞争，他提醒：\"如果技术或标准碎片化，将损害各方利益。\"\n\n广东省终端快充行业协会秘书长赖俊亨介绍了快充与近场交互的融合实践。他介绍，由中国信通院联合华为、OPPO、vivo、荣耀发起的 UFCS 融合快充协议，已实现跨品牌 40W 均衡快充，华为更开放了 100W 同步快充能力。他把快充与 NFC 的结合落到三个场景：碰一下读取新国标充电宝的电压、电量等信息；碰一下启动机场、公交站等共享插座；机场安检时碰一下识别充电宝白名单。\"为什么需要充电宝？因为公共充电的应用设备不足。\"\n\n峰会现场，NFC Forum 与 ITMA、广东省终端快充行业协会与 ITMA 分别签署谅解备忘录，中国主导的近场交互技术体系与国际标准平台、国内快充生态之间，建立起常态化协作机制。\n\n第二篇：芯端一体协同——一颗芯片如何串起整条链路\n\n这一篇章集中了华为、紫光青藤、华大电子、意法半导体等四家来自终端、国产芯片、安全芯片与全球半导体厂商。\n\n华为终端BG CTO李小龙从体验端切入。他指出，NFC走过20年，\"太好用\"反而带来新问题：钱包里卡越来越多，刷POS弹出交通卡的情况时有发生；手表受电池与地理围栏限制，自动选卡更难；关机时传统NFC只能指定一张默认卡。iTAP让受理设备\"自报家门\"、直接告诉手机调用哪张卡，把依赖地理围栏的选卡变为确定性匹配；支持多卡同时激活，公交刷卡时间从1.2秒压缩到0.4秒；载波唤醒与主从模式切换让手机在息屏下仍能响应。他现场宣布，华为已有近1亿台手机支持iTAP。\n\n紫光青藤CEO黄金煌引用数据称，2026年国内NFC产业规模预计达1318.5亿元，同比增长17.34%。在他看来，智能终端时代NFC应用有三个特点：钱包里常有三张以上的卡；设备状态不确定，可能处于亮屏、低功耗甚至关机，而交互在200毫秒以内用户才感觉不到延迟；智慧服务需求增加，如景区入园一碰核验票券。他介绍，iTAP让受理端直接输出\"我是谁\"，比电子围栏更高效；载波唤醒与多模式切换让设备在休眠或关机状态下快速建连；向下兼容架构让存量设备通过软件适配平滑演进。作为首批通过iTAP列名的芯片企业，紫光青藤已形成覆盖终端侧与受理侧的软硬一体方案：THN31S、THN31P面向手机与穿戴，THN213面向POS、闸机、门锁，THN31A车规芯片服务数字车钥匙。他提出四点倡议：共筑开放兼容标准、强化端到端协同、兼顾安全与技术创新、立足本土面向全球。\n\n华大电子副总裁陈波涛表示，2025年是iTAP标准年，2026年是规模化年。他列出规模化面临的三个问题：改造费用由谁承担、生态能否接入、芯片制造是否可靠，并把芯片侧问题拆成五类：手机与机具的兼容性、息屏关机刷卡、克隆卡风险、多标准降本、量产一致性，对应路径包括高频接收、载波唤醒、第三方安全认证、大容量存储与多平台适配，以及20余年国产成熟工艺平台的积累。他提到，手机供应链对芯片质量的要求\"一点都不比汽车差\"。\n\n意法半导体安全与连接事业部经理孙超从全球厂商视角介绍了系统工程的复杂性。一次\"碰\"涉及设备端天线与射频、跨场景协议兼容、终端侧指纹感应与多卡激活，以及基于硬件的设备身份认证，芯片供应商的布局需同时覆盖设备端与移动端。ST聚焦安全MCU、NFC与非易失性存储三大核心技术，在支付领域是EMVCo核心成员，在门禁领域深度参与CSA标准制定，在数字车钥匙领域以车规级MCU、NFC、UWB与安全芯片构成交钥匙方案。他还透露，支付宝\"碰一下\"设备中集成了一颗NFC Reader用于唤醒手机；面向后量子加密，ST已可提供集成PQC的软件库及硬件加速产品。他介绍，ST正践行\"在中国，为中国\"策略，在国内设立五个技术创新中心，并在重庆合资建设碳化硅晶圆厂。\n\n四家企业的演讲分别覆盖终端体验、国产芯片、安全芯片与全球化系统工程四个环节，共同构成近场交互从终端到芯片的完整链条。峰会同期举行iTAP颁奖礼，紫光青藤、华大电子、华翼微电子、华为、中国银联、BCTC、支付宝、雄帝科技、狄耐克、福建新大陆、SRTC、KEOLABS等企业和机构获奖。\n\n第三篇：多场景规模落地\n\n场景篇章的四家演讲嘉宾，分别来自支付、城市交通、消费电子与测试工具厂商，应用场景各不相同。\n\n支付宝碰一下资深产品经理高正介绍了\"碰一下\"的发展。他澄清，\"碰一下\"并非通常意义上的NFC支付：传统NFC支付是手机模拟卡片、读卡器读取银行卡信息，而\"碰一下\"中手机扮演读卡器，与终端完成握手与身份交互，支付链路仍在云端。他将体验概括为\"不用问、不用找、不打断\"，落地中的主要挑战是天线位置、NFC开关、收银台网络与上千个商家SaaS的兼容性，解法包括设备端主动发射激励信号、双标签双天线设计、与华为共研Fast Pair与iTAP等机制。他给出的数据是：上线近三年覆盖超400个城市、用户达4亿，商户会员拉新从45至60秒压缩到3秒。\n\n雄帝科技智慧交通事业部经理程亮介绍了iTAP在城市交通的应用。他把痛点归结为多介质共存与碎片化的冲突，认为需解决靠近那一刻的三个问题：选哪张卡、对方是什么设备、提供什么服务。iTAP把交互分为发现、智能选择、服务交易三步，核心差异在智能选择，并遵循三条原则：手机与实体卡同时在场时手机优先；多张实体卡同时在场时随机时间槽应答、随机数小者胜出；目标卡不存在时回退兼容传统模式。闸机端只需升级驱动，存量卡零改动即可继续工作。据介绍，雄帝科技成立于1995年，方案已落地300余个城市，累计发行安全证件超20亿件。\n\n华翼微电子副总裁刘志永介绍了面向消费电子的方案。充电宝新国标GB 47372—2026将于2027年4月强制实施。针对新国标的数据可见、异常可追溯、全生命周期不可篡改三项要求，他介绍了基于NFC无源标签的方案：断电状态下仍可读取数据，加密存储保证信息不可改写。展示的方案包括新国标移动电源iTAP交互方案、HY-M6安全加密硬盘盒与NFC智能无源锁，其中移动电源方案无需改动主控与模具，接出三根线即可升级，智融、英集芯、宝威等主控厂商已完成适配。\n\n法国KEOLABS公司CEO Christophe RABAUD介绍了从研发到量产的测试合规路径。他以过闸场景为例：用户过闸只需两秒，背后却是芯片、读卡器、手机厂商三个月的研发、微调、认证与量产控制。\n\n写在最后\n\n在会场门口展厅，本届峰会将iTAP技术使用的九大体验场景把支付、出行、门禁、车钥匙铺成一条可以亲手\"碰\"一遍的动线，供观众亲测。\n\n一年前的峰会上，演讲者们和行业观察者畅想的是\"一碰即享\"；今天，它已落地为一套套可测试、可认证、可规模化复制的标准产品。从\"可用\"到\"好用\"，iTAP 的下一程，正从深圳这场峰会开始。\n\n来源： 芯师爷\n\n0\n\n标签：ITMAiTAP智慧终端微电子协会\n\n0\n\n卖存储的，成了买存储的股东\n\n地平线公布最新技术进展 携手产业伙伴共赴物理AI新征程",
       "articleContent": {
         "languages": {
           "original": {
@@ -2530,7 +2745,7 @@
                 "type": "heading"
               },
               {
-                "text": "2026-12-18\n\n0 点赞\n\n2928 浏览",
+                "text": "2026-12-18\n\n0 点赞\n\n2952 浏览",
                 "type": "paragraph"
               },
               {
@@ -2728,7 +2943,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-23T14:08:05.200523+00:00"
+        "updatedAt": "2026-12-23T23:00:11.688141+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -2745,15 +2960,15 @@
           "sourceURL": "https://www.gsi24.com/a/3237.html"
         },
         {
-          "quote": "作为首批通过iTAP列名的芯片企业，紫光青藤已形成覆盖终端侧与受理侧的软硬一体方案",
+          "quote": "iTAP让受理设备\"自报家门\"、直接告诉手机调用哪张卡，把依赖地理围栏的选卡变为确定性匹配",
           "sourceURL": "https://www.gsi24.com/a/3237.html"
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-23T10:04:40.517763+00:00",
+      "fetchedAt": "2026-12-23T22:04:08.092963+00:00",
       "id": "semi-ae41e1c072fb9175a412faa6",
       "publishedAt": "2026-12-18T13:43:44+08:00",
-      "reason": "材料为峰会报道，含iTAP芯片型号、华为支持量、新国标时间等具体事实，与NFC芯片价值链相关；但属单一媒体转载、企业自述数据待核实，规模化仍处早期。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
+      "reason": "材料含具体芯片型号、终端支持量与标准协作动作，具备产业相关性；但属会议转载报道，数据多为企业自述，缺乏第三方验证，故证据与可行动性评分中等。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
       "relatedSources": [],
       "relevance": "PASS",
       "score": 35,
@@ -2766,13 +2981,13 @@
       "sourceType": "wx",
       "sourceURL": "https://www.gsi24.com/a/3237.html",
       "status": "review",
-      "summary": "ITMA SUMMIT 2026在深圳举行，NFC Forum与ITMA签署谅解备忘录。华为称已有近1亿台手机支持iTAP；紫光青藤、华大电子等展示iTAP芯片与方案，华翼微电子介绍面向充电宝新国标的NFC无源标签方案。",
+      "summary": "ITMA峰会披露iTAP近场交互进展：华为称已有近1亿台手机支持iTAP；紫光青藤、华大电子等推出面向手机、POS、车规的芯片方案；NFC Forum与ITMA签署谅解备忘录。内容为会议报道，数据多由企业自述，尚待核实。",
       "tags": [
         "半导体相关性优先核对；仍须逐篇通过原有事实、证据、时效、去重与评分规则。"
       ],
       "title": "从协议到芯片：iTAP",
       "verification": {
-        "contentHash": "b371bf2ce79a1350ebdfa1e6a49b631059d2b9dfb3e8ebbb496273327a955691",
+        "contentHash": "f2e6b5ee65b94500243737e9c1d4e346e22a4be4fc7cfe0f95c1058b01f02c6f",
         "publisherDateVerified": true
       }
     },
@@ -3130,7 +3345,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-23T14:08:05.200523+00:00"
+        "updatedAt": "2026-12-23T23:00:11.688141+00:00"
       },
       "axes": {
         "ACT": 5,
@@ -3152,7 +3367,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-23T14:02:49.887337+00:00",
+      "fetchedAt": "2026-12-23T22:04:12.575126+00:00",
       "id": "semi-d8c90dcf1d0d83a03366139b",
       "publishedAt": "2026-12-18T10:30:29+08:00",
       "reason": "IPO及募资投向、自研主控量产、中山测试基地均为具体半导体价值链事实，证据来自招股书与港交所公告；但文中2026年上半年营收120亿元、净利40亿元与2025年全年59亿元营收、8.8亿元净利存在明显矛盾，且供应商集中度升至82.6%，需复核。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
@@ -3174,18 +3389,18 @@
       ],
       "title": "303亿！刚刚，湖南中专生创办的存储芯片公司IPO了",
       "verification": {
-        "contentHash": "5408b648e53910ded426a9f558dad2e86e761466f2e5f86d5c38fe8ce2b0af1f",
+        "contentHash": "e096247618b77ec7aa8ddaa240a25a854c57a91c06fdc478478287a869ca0df2",
         "publisherDateVerified": true
       }
     },
     {
-      "articleBody": "2026-12-17\n\n1 点赞\n\n391 浏览\n\n产业投资有一条不成文的惯例：下游整机厂参股上游芯片厂。手机厂商投存储原厂，服务器厂商投处理器公司，逻辑大同小异——锁定供货、绑定产能，把关键零部件攥在自己手里。钱的流向基本是单向的，从下游流向上游。这几乎成了过去二十年里，产业链上下游结盟的标准写法。\n\n但这一次，方向反了。\n\n据中兴通讯12月16日晚间宣布，公司与长鑫存储技术（香港）有限公司签订认购协议，拟向后者发行约1.48亿股新H股，认购价格为每股17.87港元，募集资金总额约26.44亿港元（约合3.4亿美元）。交易完成后，长鑫存储将持有中兴通讯约3%的股份。\n\n卖DRAM颗粒的，成了买DRAM颗粒企业的股东。一边是国内DRAM的主要原厂，一边是通信与服务器整机的头部厂商，两者以这样的方式在股权层面站到一起，在此前的产业案例里并不多见。\n\n这个身份倒置，是整笔交易里最值得琢磨的地方。当存储从一种标准化零部件，变成稀缺的战略资源，买卖双方的关系也就到了需要重新书写的时候。过去，下游用订单投票；现在，上游用股权入场。角色一换，产业链里那套默认的权力次序，也就跟着松动了。\n\n账面上来说，这笔26亿港元对中兴通讯而言，这笔钱不算小，但也谈不上改变公司的运行轨迹。26亿港元，对照其前三季度169.42亿元的研发费用，大致是一个半月的投入量级——足以显示诚意，却不足以动摇研发节奏。换句话说，这不是一笔会伤筋动骨的钱，中兴不会因为它在战略上失血。\n\n真正值得注意的是另一组数字。据公开财报数据，中兴通讯前三季度营收1168.38亿元，同比增长16.23%；归母净利润40.60亿元，净利率约3.5%。收入在涨，利润却没能同步跟上，\"增收不增利\"是摆在眼前的一道现实题。规模在扩张，盈利的弹性却没有跟上规模，这几乎是每一家硬件整机厂在成本上行周期里都会遇到的难题。\n\n而存储涨价，正是压在利润表上的直接变量之一。据行业公开数据，服务器整机成本中DRAM的占比，2023年约在50%上下；到2026年年中，这一比例已升至60%至90%区间，平均约75%。再看颗粒价格：16Gb DRAM合约价在一年时间里，从4.8美元涨到了37.5美元。上游颗粒的价格曲线一旦陡峭上行，下游整机厂最先感受到的，是毛利被一点一点吃掉。一台服务器卖出去，收入是确定的，成本却因为几颗内存条而变得难以掌控。\n\n所以，买了货，还反过来给了货主股权。中兴这笔钱，冲着的不只是财务回报。它真正想换的，是存储在成本和供给上的一份确定性。\n\n01.为什么是股权，而不是一纸长约\n\n令人疑惑的是：想要供货确定性，签一份长期供货协议（LTA）不就够了，为何要动用股权，把关系做到股东层面？\n\n答案藏在上一轮存储超级周期的运行逻辑里。产能紧张的阶段，长约往往并不牢靠：原厂会把有限的产能优先分给战略大客户，纸面协议上的 \"保证供应\"，排位常常在产能的实际排序之后。真正决定谁能先拿到货的，是产线上那张看不见的排序表。\n\n但这张表不是长鑫画的。据 TrendForce 测算，三大原厂的 HBM 晶圆投入占其 DRAM 晶圆总投入的比重，已从 2025 年末的约 18% 升至 2026 年的约 22%—23%，2027 年末预计接近 30%；而生产 1bit HBM 所消耗的晶圆面积，约为 DDR5 的 3 倍虎嗅网。同样一片晶圆，拿去做 HBM 能承载的 bit 数远低于常规 DRAM。所以产能向 HBM 倾斜是结构性的，不会因为一轮价格回调就整体逆转 —— 变的只是节奏，2028 年新增产能集中落地后，倾斜的速度会放缓。\n\n对长鑫，这套逻辑是反向成立的。它的产能几乎全部压在通用 DRAM 上，HBM 至今没有进入它的收入结构：招股书未将 HBM 列为主要产品，市场流传的量产消息也未获公司确认。巨头腾出的那块空地，正是它份额从 4% 冲到 10% 的来源。所以长鑫的稀缺不来自 \"把产能挪去更赚钱的产品\"，而来自产能总量、良率、客户验证排期。这三件事，并不能靠签约解决。\n\n于是这笔交易的真实内容是：中兴用 3% 的股权，换爬坡期的优先权；长鑫用 26 亿港元，换一个愿意陪它熬完验证的锚定客户。双方锁定的都不是货架上的位置，而是时间。从这个角度考虑，这笔投资也并不令人意外。\n\n02.长鑫买的不是分红，是被验证\n\n站到长鑫这一侧，逻辑同样清楚。\n\n作为国内DRAM的主要玩家，长鑫近几个季度的份额提升有目共睹。据公开报道，其全球市场份额在五个季度里从约4%提升到了约10%。但份额是一回事，产品结构是另一回事。当前长鑫的出货仍以常规DRAM为主，在HBM等更高价值的产品方向上，与全球领先厂商之间仍处在追赶阶段。份额的获得，很大程度上抓住了国际大厂产能转向HBM所留下的窗口——当巨头把产能挪向利润更高的AI内存，常规DRAM这块市场就空出了一片地带。但窗口期终究是窗口期，份额能不能守住，要看服务器RDIMM这类高价值料号，能否被头部整机厂规模化采用。换句话说，能不能从\"填补空白\"，走到\"进入核心供应链\"。\n\n对国产存储而言，头部客户的验证是一道绕不开的门槛。服务器内存不是谁都能进的——一致性、可靠性、长期供货能力，都要经过漫长的验证周期，动辄以季度甚至年为单位。料号一旦进入头部整机厂的BOM，就意味着稳定的采购和长期的迭代机会；进不去，就只能在边缘市场里打转。成为整机厂的股东，当然不能替代验证本身，但它能为验证打开一扇更顺畅的门，让技术对话更早发生，让料号导入少一些阻力。\n\n入股中兴，也不是孤立动作。据公开信息，长鑫系近期在资本层面动作密集：长鑫芯聚的注册资本从63.8亿元增至78.8亿元，新设长鑫芯越（注册资本9亿元）；12月2日，又以9亿元增资翱捷创芯，取得约20%股权与一席董事提名权。把这些点连成线，一条\"向下游要场景\"的思路相当清晰——增资、入股、拿董事席位，每一步都指向更靠近应用端的位置。入股中兴，正是这条线索指向整机端的一块关键拼图。\n\n至于26亿港元这个数字，放在长鑫的体量坐标里，更像是一张\"门票\"，而不是一笔\"重注\"。它换来的，是一个最难拿到、也最值钱的验证场景。对于一家正在向高价值产品攀升的存储原厂来说，能进头部客户的服务器，比多拿几个点的财务分红要紧得多。\n\n说到底，这笔投资买的不是\"被分红\"，而是\"被验证\"。\n\n当然，这笔投资也有一定的不确定性，当前交易尚待交割，\"股东+客户\"的双重身份如何穿越下一轮周期，还要交给时间检验。\n\n*本文信息源自企业公告，观点为个人观点，不构成任何投资建议。封面图片由AI生成，如有任何疑问，敬请读者与我们联系news@gsi24.com\n\n来源： 芯师爷\n\n1\n\n标签：存储产业\n\n1\n\n灿芯半导体推出高速PSRAM接口控制器IP, 助力多场景实现高带宽、低功耗存储方案\n\n从协议到芯片：iTAP\"一碰即达\"背后的产业底座",
+      "articleBody": "2026-12-17\n\n1 点赞\n\n403 浏览\n\n产业投资有一条不成文的惯例：下游整机厂参股上游芯片厂。手机厂商投存储原厂，服务器厂商投处理器公司，逻辑大同小异——锁定供货、绑定产能，把关键零部件攥在自己手里。钱的流向基本是单向的，从下游流向上游。这几乎成了过去二十年里，产业链上下游结盟的标准写法。\n\n但这一次，方向反了。\n\n据中兴通讯12月16日晚间宣布，公司与长鑫存储技术（香港）有限公司签订认购协议，拟向后者发行约1.48亿股新H股，认购价格为每股17.87港元，募集资金总额约26.44亿港元（约合3.4亿美元）。交易完成后，长鑫存储将持有中兴通讯约3%的股份。\n\n卖DRAM颗粒的，成了买DRAM颗粒企业的股东。一边是国内DRAM的主要原厂，一边是通信与服务器整机的头部厂商，两者以这样的方式在股权层面站到一起，在此前的产业案例里并不多见。\n\n这个身份倒置，是整笔交易里最值得琢磨的地方。当存储从一种标准化零部件，变成稀缺的战略资源，买卖双方的关系也就到了需要重新书写的时候。过去，下游用订单投票；现在，上游用股权入场。角色一换，产业链里那套默认的权力次序，也就跟着松动了。\n\n账面上来说，这笔26亿港元对中兴通讯而言，这笔钱不算小，但也谈不上改变公司的运行轨迹。26亿港元，对照其前三季度169.42亿元的研发费用，大致是一个半月的投入量级——足以显示诚意，却不足以动摇研发节奏。换句话说，这不是一笔会伤筋动骨的钱，中兴不会因为它在战略上失血。\n\n真正值得注意的是另一组数字。据公开财报数据，中兴通讯前三季度营收1168.38亿元，同比增长16.23%；归母净利润40.60亿元，净利率约3.5%。收入在涨，利润却没能同步跟上，\"增收不增利\"是摆在眼前的一道现实题。规模在扩张，盈利的弹性却没有跟上规模，这几乎是每一家硬件整机厂在成本上行周期里都会遇到的难题。\n\n而存储涨价，正是压在利润表上的直接变量之一。据行业公开数据，服务器整机成本中DRAM的占比，2023年约在50%上下；到2026年年中，这一比例已升至60%至90%区间，平均约75%。再看颗粒价格：16Gb DRAM合约价在一年时间里，从4.8美元涨到了37.5美元。上游颗粒的价格曲线一旦陡峭上行，下游整机厂最先感受到的，是毛利被一点一点吃掉。一台服务器卖出去，收入是确定的，成本却因为几颗内存条而变得难以掌控。\n\n所以，买了货，还反过来给了货主股权。中兴这笔钱，冲着的不只是财务回报。它真正想换的，是存储在成本和供给上的一份确定性。\n\n01.为什么是股权，而不是一纸长约\n\n令人疑惑的是：想要供货确定性，签一份长期供货协议（LTA）不就够了，为何要动用股权，把关系做到股东层面？\n\n答案藏在上一轮存储超级周期的运行逻辑里。产能紧张的阶段，长约往往并不牢靠：原厂会把有限的产能优先分给战略大客户，纸面协议上的 \"保证供应\"，排位常常在产能的实际排序之后。真正决定谁能先拿到货的，是产线上那张看不见的排序表。\n\n但这张表不是长鑫画的。据 TrendForce 测算，三大原厂的 HBM 晶圆投入占其 DRAM 晶圆总投入的比重，已从 2025 年末的约 18% 升至 2026 年的约 22%—23%，2027 年末预计接近 30%；而生产 1bit HBM 所消耗的晶圆面积，约为 DDR5 的 3 倍虎嗅网。同样一片晶圆，拿去做 HBM 能承载的 bit 数远低于常规 DRAM。所以产能向 HBM 倾斜是结构性的，不会因为一轮价格回调就整体逆转 —— 变的只是节奏，2028 年新增产能集中落地后，倾斜的速度会放缓。\n\n对长鑫，这套逻辑是反向成立的。它的产能几乎全部压在通用 DRAM 上，HBM 至今没有进入它的收入结构：招股书未将 HBM 列为主要产品，市场流传的量产消息也未获公司确认。巨头腾出的那块空地，正是它份额从 4% 冲到 10% 的来源。所以长鑫的稀缺不来自 \"把产能挪去更赚钱的产品\"，而来自产能总量、良率、客户验证排期。这三件事，并不能靠签约解决。\n\n于是这笔交易的真实内容是：中兴用 3% 的股权，换爬坡期的优先权；长鑫用 26 亿港元，换一个愿意陪它熬完验证的锚定客户。双方锁定的都不是货架上的位置，而是时间。从这个角度考虑，这笔投资也并不令人意外。\n\n02.长鑫买的不是分红，是被验证\n\n站到长鑫这一侧，逻辑同样清楚。\n\n作为国内DRAM的主要玩家，长鑫近几个季度的份额提升有目共睹。据公开报道，其全球市场份额在五个季度里从约4%提升到了约10%。但份额是一回事，产品结构是另一回事。当前长鑫的出货仍以常规DRAM为主，在HBM等更高价值的产品方向上，与全球领先厂商之间仍处在追赶阶段。份额的获得，很大程度上抓住了国际大厂产能转向HBM所留下的窗口——当巨头把产能挪向利润更高的AI内存，常规DRAM这块市场就空出了一片地带。但窗口期终究是窗口期，份额能不能守住，要看服务器RDIMM这类高价值料号，能否被头部整机厂规模化采用。换句话说，能不能从\"填补空白\"，走到\"进入核心供应链\"。\n\n对国产存储而言，头部客户的验证是一道绕不开的门槛。服务器内存不是谁都能进的——一致性、可靠性、长期供货能力，都要经过漫长的验证周期，动辄以季度甚至年为单位。料号一旦进入头部整机厂的BOM，就意味着稳定的采购和长期的迭代机会；进不去，就只能在边缘市场里打转。成为整机厂的股东，当然不能替代验证本身，但它能为验证打开一扇更顺畅的门，让技术对话更早发生，让料号导入少一些阻力。\n\n入股中兴，也不是孤立动作。据公开信息，长鑫系近期在资本层面动作密集：长鑫芯聚的注册资本从63.8亿元增至78.8亿元，新设长鑫芯越（注册资本9亿元）；12月2日，又以9亿元增资翱捷创芯，取得约20%股权与一席董事提名权。把这些点连成线，一条\"向下游要场景\"的思路相当清晰——增资、入股、拿董事席位，每一步都指向更靠近应用端的位置。入股中兴，正是这条线索指向整机端的一块关键拼图。\n\n至于26亿港元这个数字，放在长鑫的体量坐标里，更像是一张\"门票\"，而不是一笔\"重注\"。它换来的，是一个最难拿到、也最值钱的验证场景。对于一家正在向高价值产品攀升的存储原厂来说，能进头部客户的服务器，比多拿几个点的财务分红要紧得多。\n\n说到底，这笔投资买的不是\"被分红\"，而是\"被验证\"。\n\n当然，这笔投资也有一定的不确定性，当前交易尚待交割，\"股东+客户\"的双重身份如何穿越下一轮周期，还要交给时间检验。\n\n*本文信息源自企业公告，观点为个人观点，不构成任何投资建议。封面图片由AI生成，如有任何疑问，敬请读者与我们联系news@gsi24.com\n\n来源： 芯师爷\n\n1\n\n标签：存储产业\n\n1\n\n灿芯半导体推出高速PSRAM接口控制器IP, 助力多场景实现高带宽、低功耗存储方案\n\n从协议到芯片：iTAP\"一碰即达\"背后的产业底座",
       "articleContent": {
         "languages": {
           "original": {
             "blocks": [
               {
-                "text": "2026-12-17\n\n1 点赞\n\n391 浏览",
+                "text": "2026-12-17\n\n1 点赞\n\n403 浏览",
                 "type": "paragraph"
               },
               {
@@ -3331,7 +3546,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-23T14:08:05.200523+00:00"
+        "updatedAt": "2026-12-23T23:00:11.688141+00:00"
       },
       "axes": {
         "ACT": 6,
@@ -3353,10 +3568,10 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-23T10:04:43.256645+00:00",
+      "fetchedAt": "2026-12-23T22:04:10.128121+00:00",
       "id": "semi-f48e76dd897113176452e431",
       "publishedAt": "2026-12-17T18:20:10+08:00",
-      "reason": "公告披露的DRAM原厂入股整机厂属罕见反向股权绑定，直接关联存储供给与客户验证，事实具体可核；但交易尚待交割，战略效果为文章推断，且为转载评论。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
+      "reason": "上游DRAM原厂参股下游整机厂，属罕见反向股权绑定，有明确主体、金额与持股比例，投资相关性高；但交易尚待交割，战略效果未验证，且为转载评论。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
       "relatedSources": [],
       "relevance": "PASS",
       "score": 35,
@@ -3369,24 +3584,24 @@
       "sourceType": "wx",
       "sourceURL": "https://www.gsi24.com/a/3236.html",
       "status": "review",
-      "summary": "据中兴通讯12月16日晚间公告，公司拟向长鑫存储技术（香港）有限公司发行约1.48亿股新H股，认购价每股17.87港元，募资总额约26.44亿港元，交易完成后长鑫存储将持有中兴通讯约3%股份。文章称交易尚待交割，并认为此举意在换取存储供给与成本确定性。",
+      "summary": "据中兴通讯12月16日晚间公告，公司与长鑫存储技术（香港）有限公司签订认购协议，拟发行约1.48亿股新H股，认购价每股17.87港元，募资约26.44亿港元；交易完成后长鑫存储将持有中兴通讯约3%股份。文章称交易尚待交割。",
       "tags": [
         "半导体相关性优先核对；仍须逐篇通过原有事实、证据、时效、去重与评分规则。"
       ],
       "title": "卖存储的，成了买存储的股东",
       "verification": {
-        "contentHash": "61f0fb4c6b74fe97b72489023c19f4ba80ac40e862729f143404b8472948f2bd",
+        "contentHash": "9ed9b9a154395e6baaf023ace4f43d170383d3087563cf5dfffd395c836538f3",
         "publisherDateVerified": true
       }
     },
     {
-      "articleBody": "2026-12-17\n\n2 点赞\n\n394 浏览\n\n2026年12月17日，一站式定制芯片及IP供应商——灿芯半导体（上海）股份有限公司（灿芯股份，688691）宣布推出xSPI PSRAM控制器IP。该IP全面支持8位/16位Xccela、Hyperbus规范的PSRAM，亦可以兼容xSPI接口NOR Flash/ NAND Flash/EEPROM，为可穿戴设备、物联网、机器视觉设备、端侧AI、智能家居、智慧医疗及智慧工厂等应用场景的SoC芯片，提供高性能、低功耗、高性价比、低引脚数的内存接口解决方案。\n\n随着可穿戴设备、物联网及机器视觉设备等终端设备竞争的日益激烈，终端对功耗、体积的要求也越来越严苛。PSRAM兼具DRAM高密度、低成本与SRAM易用性的优势，成为无DDR架构SoC扩充缓存的优选方案。\n\n灿芯半导体此次发布的PSRAM接口IP，可支持X8/X16数据位宽，数据传输速率最高达到800Mbps，时钟频率最高达400MHz；支持带或不带DQS，以极少的逻辑门数量实现最大吞吐量，在无DQS条件下，通过反馈时钟对读数据进行最佳采样。\n\n目前，该IP已成功完成流片与硅验证，并交付客户使用。公司提供完整的可定制硬核PSRAM控制器IP，集合PHY，可配置、可综合、可编程的主机控制器与IO，并适配芯片布局布线与焊盘框架，可降低后端集成难度，帮助客户缩短设计周期、降低芯片开发风险；同时支持按客户需求定制，满足特定场景的个性化产品需求。\n\n可穿戴设备、物联网、机器视觉设备、端侧AI等应用，正迫切需要兼顾带宽、功耗、集成度与成本的外部存储解决方案。PSRAM 控制器IP的推出，补充了公司低成本高速串行存储接口的产品矩阵，客户仅需一套IP，即可同时覆盖PSRAM、NOR Flash、串行NAND等多种存储器件，降低SoC设计复杂度，为多应用场景实现高带宽、低功耗存储提供有力支撑。\n\n关于灿芯半导体\n\n灿芯半导体（上海）股份有限公司（灿芯股份，688691）是一家领先的一站式定制芯片及IP供应商，为客户提供从芯片规格制定、架构设计到芯片成品的一站式服务。\n\n依托自主研发的ASIC设计平台与完备的IP矩阵，公司构建自有品牌YouSiP（Silicon-Platform）平台方案及“YOU”系列IP体系。YouSiP面向智能语音、视觉图像处理、智能座舱、辅助驾驶、智慧城市等多元应用场景，提供高度成熟的芯片定制开发平台，助力客户高效完成从产品概念到芯片落地的全流程实现。YouIP涵盖DDR、SerDes、PCIe、MIPI、USB、PSRAM、eMMC、ONFI等高速接口IP，ADC、DAC、PLL等高性能模拟 IP，以及Wi-Fi、BLE、Zigbee等射频IP，在面积、功耗、性能等核心指标上达到业内领先水平。\n\n灿芯半导体以「IP + 平台」双轮驱动，持续赋能人工智能、边缘计算、数据中心、工业控制、通信、物联网、消费电子、智慧城市、汽车电子等关键领域。\n\n详细信息请参考灿芯半导体网站www.britesemi.com\n\n来源： 芯师爷\n\n2\n\n标签：灿芯半导体xSPIPSRAM控制器IPPSRAM\n\n2\n\n兆易创新重磅发布GD32 MCU开发平台，让AI感知物理世界，构建芯片‑工具‑生态‑安全一体化技术底座\n\n卖存储的，成了买存储的股东",
+      "articleBody": "2026-12-17\n\n2 点赞\n\n408 浏览\n\n2026年12月17日，一站式定制芯片及IP供应商——灿芯半导体（上海）股份有限公司（灿芯股份，688691）宣布推出xSPI PSRAM控制器IP。该IP全面支持8位/16位Xccela、Hyperbus规范的PSRAM，亦可以兼容xSPI接口NOR Flash/ NAND Flash/EEPROM，为可穿戴设备、物联网、机器视觉设备、端侧AI、智能家居、智慧医疗及智慧工厂等应用场景的SoC芯片，提供高性能、低功耗、高性价比、低引脚数的内存接口解决方案。\n\n随着可穿戴设备、物联网及机器视觉设备等终端设备竞争的日益激烈，终端对功耗、体积的要求也越来越严苛。PSRAM兼具DRAM高密度、低成本与SRAM易用性的优势，成为无DDR架构SoC扩充缓存的优选方案。\n\n灿芯半导体此次发布的PSRAM接口IP，可支持X8/X16数据位宽，数据传输速率最高达到800Mbps，时钟频率最高达400MHz；支持带或不带DQS，以极少的逻辑门数量实现最大吞吐量，在无DQS条件下，通过反馈时钟对读数据进行最佳采样。\n\n目前，该IP已成功完成流片与硅验证，并交付客户使用。公司提供完整的可定制硬核PSRAM控制器IP，集合PHY，可配置、可综合、可编程的主机控制器与IO，并适配芯片布局布线与焊盘框架，可降低后端集成难度，帮助客户缩短设计周期、降低芯片开发风险；同时支持按客户需求定制，满足特定场景的个性化产品需求。\n\n可穿戴设备、物联网、机器视觉设备、端侧AI等应用，正迫切需要兼顾带宽、功耗、集成度与成本的外部存储解决方案。PSRAM 控制器IP的推出，补充了公司低成本高速串行存储接口的产品矩阵，客户仅需一套IP，即可同时覆盖PSRAM、NOR Flash、串行NAND等多种存储器件，降低SoC设计复杂度，为多应用场景实现高带宽、低功耗存储提供有力支撑。\n\n关于灿芯半导体\n\n灿芯半导体（上海）股份有限公司（灿芯股份，688691）是一家领先的一站式定制芯片及IP供应商，为客户提供从芯片规格制定、架构设计到芯片成品的一站式服务。\n\n依托自主研发的ASIC设计平台与完备的IP矩阵，公司构建自有品牌YouSiP（Silicon-Platform）平台方案及“YOU”系列IP体系。YouSiP面向智能语音、视觉图像处理、智能座舱、辅助驾驶、智慧城市等多元应用场景，提供高度成熟的芯片定制开发平台，助力客户高效完成从产品概念到芯片落地的全流程实现。YouIP涵盖DDR、SerDes、PCIe、MIPI、USB、PSRAM、eMMC、ONFI等高速接口IP，ADC、DAC、PLL等高性能模拟 IP，以及Wi-Fi、BLE、Zigbee等射频IP，在面积、功耗、性能等核心指标上达到业内领先水平。\n\n灿芯半导体以「IP + 平台」双轮驱动，持续赋能人工智能、边缘计算、数据中心、工业控制、通信、物联网、消费电子、智慧城市、汽车电子等关键领域。\n\n详细信息请参考灿芯半导体网站www.britesemi.com\n\n来源： 芯师爷\n\n2\n\n标签：灿芯半导体xSPIPSRAM控制器IPPSRAM\n\n2\n\n兆易创新重磅发布GD32 MCU开发平台，让AI感知物理世界，构建芯片‑工具‑生态‑安全一体化技术底座\n\n卖存储的，成了买存储的股东",
       "articleContent": {
         "languages": {
           "original": {
             "blocks": [
               {
-                "text": "2026-12-17\n\n2 点赞\n\n394 浏览",
+                "text": "2026-12-17\n\n2 点赞\n\n408 浏览",
                 "type": "paragraph"
               },
               {
@@ -3468,14 +3683,14 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-23T14:08:05.200523+00:00"
+        "updatedAt": "2026-12-23T23:00:11.688141+00:00"
       },
       "axes": {
         "ACT": 4,
         "EVI": 2,
-        "IMP": 4,
+        "IMP": 5,
         "NOV": 3,
-        "REL": 5
+        "REL": 6
       },
       "disclosureRole": "community",
       "eventType": "product",
@@ -3485,15 +3700,15 @@
           "sourceURL": "https://www.gsi24.com/a/3235.html"
         },
         {
-          "quote": "灿芯半导体（上海）股份有限公司（灿芯股份，688691）宣",
+          "quote": "宣布推出xSPI PSRAM控制器IP。该IP全面支持8位",
           "sourceURL": "https://www.gsi24.com/a/3235.html"
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-23T10:04:50.629651+00:00",
+      "fetchedAt": "2026-12-23T22:04:12.027143+00:00",
       "id": "semi-2113e500eab4680d4f6c1e29",
       "publishedAt": "2026-12-17T17:20:13+08:00",
-      "reason": "公司发布具体存储接口IP产品，含速率、位宽等参数并称已硅验证交付，属可核实的半导体产品事实；但来源为转载的单一媒体，客户与量产规模未披露，影响限于细分接口IP。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
+      "reason": "公司发布具体存储接口IP产品，含速率、位宽等参数并称已硅验证交付，属可核实的半导体产品进展；但来源为转载的单一媒体，客户与量产规模未披露，影响限于细分接口IP市场。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
       "relatedSources": [],
       "relevance": "PASS",
       "score": 35,
@@ -3506,24 +3721,24 @@
       "sourceType": "wx",
       "sourceURL": "https://www.gsi24.com/a/3235.html",
       "status": "review",
-      "summary": "灿芯股份宣布推出xSPI PSRAM控制器IP，支持8/16位Xccela、Hyperbus规范PSRAM并兼容xSPI接口NOR/NAND Flash/EEPROM，速率最高800Mbps、时钟最高400MHz；公司称该IP已完成流片与硅验证并交付客户使用。",
+      "summary": "灿芯半导体（688691）宣布推出xSPI PSRAM控制器IP，支持8/16位Xccela、Hyperbus规范PSRAM并兼容NOR/NAND Flash、EEPROM，速率最高800Mbps、时钟最高400MHz。公司称该IP已完成流片与硅验证并交付客户使用，面向可穿戴、物联网、端侧AI等SoC。",
       "tags": [
         "半导体相关性优先核对；仍须逐篇通过原有事实、证据、时效、去重与评分规则。"
       ],
       "title": "灿芯半导体推出高速PSRAM接口控制器IP, 助力多场景实现高带宽、低功耗存储方案",
       "verification": {
-        "contentHash": "6e6fa30e5976e460146be630d61289b0456863c54eda01c7d5513f80f4cff318",
+        "contentHash": "35d7b010cc0d2bc702a693b36eb91ac03b38de5490fe6f7ccb63d3737a419c5d",
         "publisherDateVerified": true
       }
     },
     {
-      "articleBody": "2026-12-17\n\n2 点赞\n\n404 浏览\n\n中国深圳（2026年12月17日）—— 业界领先的半导体器件供应商兆易创新GigaDevice（股票代码：603986.SH；3986.HK）盛大召开GD32生态开发者峰会，并同步正式发布GD32 MCU开发平台。该平台以自研GD32 DevSuite为核心工具底座，立足嵌入式产业实际，打造贯通硬件芯片、全栈工具链、开发者生态、全生命周期安全体系的完整开发体系，推动物理AI智能能力从仿真代码真正落地到真实物理终端设备。\n\nGD32 DevSuite：面向物理AI的全栈工具底座\n\n作为整套平台的能力中枢，GD32 DevSuite是AI通往物理硬件的核心桥梁，深度整合 GD32 Embedded AI、GD32 Embedded AutoML两大端侧AI原生工具，搭配GD32 Nexus图形化配置器、GD32 Embedded UI界面工具、GD32 Embedded Builder独立IDE，辅以完整GD‑Link系列硬件调试烧录工具矩阵，将选型、配置、编码、AI 建模、模型部署、编译、烧录、调试、板级验证收拢至统一体系，从架构根源消解工具碎片化，搭建虚实一体的开发闭环。\n\n依托MCP开放协议，GD32 DevSuite兼容主流AI客户端，不受特定大模型与IDE限制。区别于仅生成代码的辅助工具，在开发者完成授权与确认的前提下，它可直接执行工程拉取、编译构建、固件烧录、复位擦除、源码级调试、寄存器读取、串口交互、仪器控制等全套板级操作，把编译报错、板上异常、硬件实测数据完整回传AI客户端，形成“需求生成‑硬件执行‑真实反馈‑迭代修正”闭环，破解AI仅能在虚拟环境编写代码的行业痛点。针对多域融合带来的跨模块耦合难题，平台将外设配置、AI工程、通信协议、安全配置纳入同一工作流，支持跨域联合调试，高效定位传统手段难以识别的隐性耦合问题。\n\n让AI真正“懂芯片”，是写对代码的前提。GD32 MCU知识库，收录数据手册、用户手册、勘误手册、应用笔记、固件库与例程、解决方案、FAQ及开发工具手册等官方资料。开发者在GD32 DevSuite中即可完成外设学习、问题排查、勘误确认，并按性能、存储、外设、封装等条件比对型号、评估方案，答复附出处，可追溯核查。AI在生成工程前先检索知识库，以手册中的寄存器定义、勘误约束和例程实现为依据，从源头减少臆造接口与配置错误，让前述板级闭环的每一轮迭代都建立在准确资料之上。\n\n面向端侧AI工程化两大核心场景，平台内置两套自研原生AI工具。GD32 Embedded AutoML聚焦时间序列类物理AI应用，搭配EdgeAI DevBoard多模态感知开发板，一站式完成传感数据采集、清洗标注、数据集构建、自动特征工程、架构搜索、超参调优、量化压缩与工程输出。开发者仅需设定MCU Flash、RAM资源约束，工具即可在硬件资源边界内自动搜寻最优模型，将原本多团队数周的开发任务压缩至嵌入式工程师单人即可快速完成，适配电机故障诊断、振动异常检测、负载识别等工业场景。GD32 Embedded AI专注第三方成熟模型快速落地，支持TFLite、Keras、ONNX主流模型格式导入，完成算子融合、量化压缩、内存规划，并针对Arm‑M、RISC‑V、MVE、MatrixAcc、NPU不同硬件后端做深度算子定制优化。工具同时提供图形界面与可被AI Agent调用的CLI命令行双模式，无缝接入自动化流水线；经优化后的推理库相较原生TFLite‑Micro显著降低内存占用、缩短部署周期，所有性能指标均依托实物板卡实测校准，算力、功耗、存储的权衡全部建立在真实硬件结果之上。\n\n在软件工具之外，完备的自研硬件工具生态进一步筑牢物理闭环的底座支撑。GD‑Link完整产品矩阵覆盖研发调试、小批量烧录、工业强干扰现场、无线调试等多元场景，从基础款、高速款、旗舰型号，到具备高压隔离能力、无线调试版本，充分适配电力工业、机器人运动节点等特殊工况。GD‑Adapter、GD‑ISP‑Bridge、GD32‑PowerTest补充总线调试、无调试口ISP烧录、微安级功耗测试能力，配合读保护、OTP、固件加密等安全机制，能力贯穿原型研发、产线烧录直至设备现场维护，为长生命周期产品提供稳定可靠的硬件工具支撑。\n\n多维能力协同，护航物理AI从原型走向量产\n\n物理AI的核心，是实现智能算法在现实世界中感知‑理解‑决策‑执行‑反馈的完整闭环。随着 AI算法、多模态传感、通信互联、运动控制、功能与信息双重安全体系深度耦合在同一硬件载体之上，嵌入式系统已经从传统硬件定义产品，转向软件定义、联网交互、具备自主响应能力的智能节点。\n\n产业落地过程中，开发者持续面对多重挑战：多域深度耦合带来系统复杂度指数级攀升，传统分模块调试难以定位跨域隐性问题，仿真与板端结果不一致；软件规模持续膨胀，开发链路碎片化，跨项目、跨芯片软件资产复用困难；机器人、车载、电源等场景下算力、时延、功耗、成本多项指标相互制衡，模型训练、部署、板级验证各环节割裂；工业、车载这类长周期高可靠场景，还需要持续维持功能安全、信息安全合规，而传统方案芯片、工具链、安全体系彼此独立，难以支撑一体化的全周期管控。\n\nGD32 DevSuite所构建的虚实协同开发闭环，正是为回应这些产业难题而生。它不再是零散工具的简单拼接，而是把AI原生能力嵌入开发全流程，让算法验证、系统调试、安全配置在统一环境下协同推进，大幅降低物理AI方案从概念走向样机的门槛。\n\n不止于工具底座，兆易创新以平台为轴心，从产品、生态、供应三大维度持续构筑全栈能力，为客户提供端到端的物理AI落地支撑。\n\n梯度完备的产品矩阵，夯实物理AI底层根基\n\n整套工具链能力的落地，依托GD32 MCU兼具广度与深度的硬件产品底座。GD32依托自研IP库构建核心研发能力，方案历经亿级芯片量产验证，成熟稳定，为端侧控制与AI推理业务提供可靠底层支撑。同时凭借差异化架构设计，提供SIP Flash方案，可支撑更大容量存储与更高性能表现。搭配统一SDK与标准化工程体系，让控制逻辑、GUI组件、端侧AI推理代码能够在不同型号间高效迁移复用，大幅降低跨型号移植工作量，减少重复开发成本，和平台工具链形成原生协同，从硬件底层缓解嵌入式项目普遍面临的软件碎片化难题。产品坚持高品质打磨，具备出色的可靠性、稳定性与一致性，能够适配工业等复杂严苛的物理AI应用场景；同时支持灵活客制化，可深度匹配客户差异化需求，定制适配方案。\n\n依托这套底层技术架构，GD32构建了覆盖多域智能节点的完整产品矩阵，沿着物理AI落地的主流行业方向完成系统性布局，在性能、功耗、安全、集成度上形成分层梯度，匹配不同市场的差异化诉求。\n\n面向工业自动化与机器人领域，布局高实时、高算力产品系列，支撑运动控制、多轴协同、复杂边缘运算与人机交互等高要求业务，承载物理AI感知与闭环控制能力；在数字能源赛道，打造算力与成本均衡的产品形态，适配光储、电源变换、功率调控等大批量智能化节点落地；针对工业长周期可靠应用，推出高稳定性存储与强抗干扰能力的产品，满足严苛工况下长期稳定运行要求；面向感知采集、分布式监测类应用，以低功耗产品线支撑电池供电、无人值守的边缘传感节点，打通物理世界信号的持续获取；在家电智能化方向，针对性优化驱动控制、交互响应能力，赋能终端产品功能升级；面向AIoT互联场景，打造无线旗舰产品，融合自研端侧NPU、双核高性能算力、双频多协议互联能力，实现连接、本地AI算力、存储协同一体，支撑语音、视觉、多模态交互类智能终端；面向汽车电子，GD32A车规系列进一步补齐高可靠安全版图，依托完善的功能安全与信息安全体系，满足车载场景严苛合规要求。\n\n整套产品体系形成协同互补，从低功耗感知、实时控制、边缘算力到车规级安全节点全覆盖，让开发者无论面向哪一类终端场景，都能够在GD32产品家族中找到适配载体，和统一的工具链底座形成软硬件协同，为规模化产品落地提供坚实硬件根基。\n\n开放共建生态，加速场景规模化落地\n\n硬件与工具之外，开放共生的产业生态，是推动物理AI走向规模化落地的关键基石。物理AI是典型的复杂系统工程，从底层内核、操作系统、图形界面到算法模型、行业控制逻辑，链条长、环节多，仅依靠单一厂商很难覆盖千行百业多样化的开发需求。兆易创新坚持开放共建的生态思路，围绕Arm、RISC-V双内核架构持续拓展适配版图，联合产业链上下游伙伴打通全链路开发能力。\n\nGD32生态建设贯穿嵌入式开发全栈链路，联合各领域生态伙伴共建标准化、互通化的软件底座。作为Linux基金会及Zephyr项目的银牌会员，兆易创新始终在深度参与开源生态的上游社区演进，同时和RT-Thread紧密协同，面向不同开发偏好、不同项目需求提供丰富的操作系统选择；在此基础上，联合LVGL、Qt for MCUs、SEGGER emWin等伙伴不断打磨图形交互能力，支撑工业HMI、家电设备显示、旋钮屏等各类人机智能交互场景，满足开源与主流商用的项目需求；同时携手Arm Keil、IAR、SEGGER等工具伙伴持续优化编译、调试体验，让开发者可以沿用熟悉的开发环境开展项目。不止于此，兆易创新将拥抱更广泛的开源社区、算法伙伴、方案服务商，持续拓展生态边界，持续丰富端侧智能的能力矩阵。\n\n本次全新发布的开发平台，依托MCP、CLI标准化开放接口设计，秉持开放不锁定的原则，不会强制绑定特定AI模型、专属IDE环境。平台面向方案服务商、AI技术厂商以及广大嵌入式开发者开放全套工具能力。生态伙伴可以基于平台沉淀电机控制、工业现场总线、设备预测性维护、车载感知等垂直场景的成熟方案包，进一步封装为可供AI直接调用的标准化能力组件，持续积累可复用的软件资产，降低行业方案的重复开发成本，助力各行各业高效、快速完成物理AI产品方案落地。\n\n稳定长效交付体系，保障商业化量产闭环\n\n面向工业、汽车、能源等长周期行业，稳定交付与持续供货能力是物理AI商业化落地的先决条件。依托成熟的量产体系、品质管控流程与长期供货策略，GD32能够为客户提供稳定、持续的芯片供给，配合平台统一开发规范，保障方案从原型验证、小批量试产到规模化量产、长期固件迭代全流程顺畅衔接，把工具、产品、生态层面的技术优势，转化为客户可落地、可量产的商业价值。\n\n兆易创新高级副总裁、MCU事业部总经理李宝魁表示：“物理AI时代，竞争早已不再是单一芯片参数比拼，也不是简单给IDE外挂AI对话窗口。用户同时面临多域融合带来的系统复杂度、软件与工具链路碎片化、多维指标相互约束、人才结构差异、超长周期安全合规等多重现实挑战。我们打造GD32 MCU开发平台，核心思路就是软硬原生协同：依托大规模量产的GD32硬件，把AI能力原生嵌入完整开发全流程，打通从想法、建模、编码一直到实物硬件验证的闭环，同时将功能安全、信息安全的要求，从芯片硬件延伸到开发工具环节。希望降低物理AI落地门槛，让更多创新，不只停留在仿真Demo，而是真正跑在我们自己的芯片之上。”\n\n面向未来，兆易创新GD32将持续打磨这套一体化开发平台，不断拓展MCP工具能力、沉淀垂直行业AI方案，持续提升软件资产复用效率与全生命周期安全运维能力，贯通数据、模型、工具、芯片直至物理终端的完整链路。期待携手客户、开发者与生态伙伴，一同拓宽物理AI的产业实践边界，赋能工业、数字能源、机器人、汽车电子、智能家居等嵌入式领域的智能化升级。\n\n关于GD32 MCU\n\n兆易创新GD32 MCU是中国高性能通用微控制器领域的领跑者，中国最大的ArmcMCU家族，中国第一个推出的Arm® Cortex®-M3、Cortex®-M4、Cortex®-M23、Cortex®-M33及Cortex®-M7内核通用MCU产品系列，并在全球首家推出RISC-V内核通用32位MCU产品系列，已经发展成为32位通用MCU市场的核心之选。以累计超过25亿颗的出货数量，超过2万家客户数量，89个系列800余款产品选择所提供的广阔应用覆盖率稳居中国本土首位。\n\n兆易创新GD32 MCU也是Arm®大学计划（University Program, AUP）中国首批合作伙伴、Arm® mbed™ IoT平台生态合作伙伴、RISC-V基金会战略会员、“兆易创新杯”中国研究生电子设计竞赛的冠名厂商。GD32以打造“MCU百货商店”规划发展蓝图，为用户提供更加全面的系统级产品和解决方案支撑，构建智能化开发平台和完善的产品应用生态。更多信息欢迎访问GD32MCU.com。\n\n关于兆易创新（GigaDevice）\n\n兆易创新科技集团股份有限公司（股票代码 603986.SH、3986.HK）是全球领先的Fabless芯片供应商，公司成立于2005年4月，集团总部设于中国北京，在全球多个国家和地区设有分支机构，营销网络遍布全球，提供优质便捷的本地化支持服务。兆易创新致力于构建以存储器、微控制器、传感器、模拟产品为核心驱动力的完整生态，为工业、汽车、计算、消费电子、物联网、移动应用以及通信领域的客户提供完善的产品技术和服务，已通过ISO26262:2018汽车功能安全最高等级ASIL D体系认证，并获得IEC 61508功能安全产品认证以及ISO 9001、ISO 14001、ISO 45001等体系认证和邓白氏认证。同时，公司与多家世界知名晶圆厂、封装测试厂建立战略合作伙伴关系，共同推进半导体领域的技术创新。欲了解更多信息，请访问：www.gigadevice.com.cn。\n\n*兆易、兆易创新、GigaDevice、GD32，及其标志均为兆易创新科技集团股份有限公司的商标或注册商标，其他名称或品牌均为其所有者所有。\n\n媒体联系：\n\n谢莉\n\n乔治\n\n兆易创新科技集团股份有限公司资深市场传播经理\n\nGeoMatrix Public Relations Ltd.\n\n86-10-8288 1196\n\n86-10-8595 1439\n\nli.xie@gigadevice.com\n\ngeorge.qiao@geomatrixpr.com\n\n来源： 芯师爷\n\n2\n\n标签：兆易创新GD32MCUAI\n\n2\n\n3360亿晶体管背后，AI芯片测试迎来哪些连接挑战？\n\n灿芯半导体推出高速PSRAM接口控制器IP, 助力多场景实现高带宽、低功耗存储方案",
+      "articleBody": "2026-12-17\n\n2 点赞\n\n417 浏览\n\n中国深圳（2026年12月17日）—— 业界领先的半导体器件供应商兆易创新GigaDevice（股票代码：603986.SH；3986.HK）盛大召开GD32生态开发者峰会，并同步正式发布GD32 MCU开发平台。该平台以自研GD32 DevSuite为核心工具底座，立足嵌入式产业实际，打造贯通硬件芯片、全栈工具链、开发者生态、全生命周期安全体系的完整开发体系，推动物理AI智能能力从仿真代码真正落地到真实物理终端设备。\n\nGD32 DevSuite：面向物理AI的全栈工具底座\n\n作为整套平台的能力中枢，GD32 DevSuite是AI通往物理硬件的核心桥梁，深度整合 GD32 Embedded AI、GD32 Embedded AutoML两大端侧AI原生工具，搭配GD32 Nexus图形化配置器、GD32 Embedded UI界面工具、GD32 Embedded Builder独立IDE，辅以完整GD‑Link系列硬件调试烧录工具矩阵，将选型、配置、编码、AI 建模、模型部署、编译、烧录、调试、板级验证收拢至统一体系，从架构根源消解工具碎片化，搭建虚实一体的开发闭环。\n\n依托MCP开放协议，GD32 DevSuite兼容主流AI客户端，不受特定大模型与IDE限制。区别于仅生成代码的辅助工具，在开发者完成授权与确认的前提下，它可直接执行工程拉取、编译构建、固件烧录、复位擦除、源码级调试、寄存器读取、串口交互、仪器控制等全套板级操作，把编译报错、板上异常、硬件实测数据完整回传AI客户端，形成“需求生成‑硬件执行‑真实反馈‑迭代修正”闭环，破解AI仅能在虚拟环境编写代码的行业痛点。针对多域融合带来的跨模块耦合难题，平台将外设配置、AI工程、通信协议、安全配置纳入同一工作流，支持跨域联合调试，高效定位传统手段难以识别的隐性耦合问题。\n\n让AI真正“懂芯片”，是写对代码的前提。GD32 MCU知识库，收录数据手册、用户手册、勘误手册、应用笔记、固件库与例程、解决方案、FAQ及开发工具手册等官方资料。开发者在GD32 DevSuite中即可完成外设学习、问题排查、勘误确认，并按性能、存储、外设、封装等条件比对型号、评估方案，答复附出处，可追溯核查。AI在生成工程前先检索知识库，以手册中的寄存器定义、勘误约束和例程实现为依据，从源头减少臆造接口与配置错误，让前述板级闭环的每一轮迭代都建立在准确资料之上。\n\n面向端侧AI工程化两大核心场景，平台内置两套自研原生AI工具。GD32 Embedded AutoML聚焦时间序列类物理AI应用，搭配EdgeAI DevBoard多模态感知开发板，一站式完成传感数据采集、清洗标注、数据集构建、自动特征工程、架构搜索、超参调优、量化压缩与工程输出。开发者仅需设定MCU Flash、RAM资源约束，工具即可在硬件资源边界内自动搜寻最优模型，将原本多团队数周的开发任务压缩至嵌入式工程师单人即可快速完成，适配电机故障诊断、振动异常检测、负载识别等工业场景。GD32 Embedded AI专注第三方成熟模型快速落地，支持TFLite、Keras、ONNX主流模型格式导入，完成算子融合、量化压缩、内存规划，并针对Arm‑M、RISC‑V、MVE、MatrixAcc、NPU不同硬件后端做深度算子定制优化。工具同时提供图形界面与可被AI Agent调用的CLI命令行双模式，无缝接入自动化流水线；经优化后的推理库相较原生TFLite‑Micro显著降低内存占用、缩短部署周期，所有性能指标均依托实物板卡实测校准，算力、功耗、存储的权衡全部建立在真实硬件结果之上。\n\n在软件工具之外，完备的自研硬件工具生态进一步筑牢物理闭环的底座支撑。GD‑Link完整产品矩阵覆盖研发调试、小批量烧录、工业强干扰现场、无线调试等多元场景，从基础款、高速款、旗舰型号，到具备高压隔离能力、无线调试版本，充分适配电力工业、机器人运动节点等特殊工况。GD‑Adapter、GD‑ISP‑Bridge、GD32‑PowerTest补充总线调试、无调试口ISP烧录、微安级功耗测试能力，配合读保护、OTP、固件加密等安全机制，能力贯穿原型研发、产线烧录直至设备现场维护，为长生命周期产品提供稳定可靠的硬件工具支撑。\n\n多维能力协同，护航物理AI从原型走向量产\n\n物理AI的核心，是实现智能算法在现实世界中感知‑理解‑决策‑执行‑反馈的完整闭环。随着 AI算法、多模态传感、通信互联、运动控制、功能与信息双重安全体系深度耦合在同一硬件载体之上，嵌入式系统已经从传统硬件定义产品，转向软件定义、联网交互、具备自主响应能力的智能节点。\n\n产业落地过程中，开发者持续面对多重挑战：多域深度耦合带来系统复杂度指数级攀升，传统分模块调试难以定位跨域隐性问题，仿真与板端结果不一致；软件规模持续膨胀，开发链路碎片化，跨项目、跨芯片软件资产复用困难；机器人、车载、电源等场景下算力、时延、功耗、成本多项指标相互制衡，模型训练、部署、板级验证各环节割裂；工业、车载这类长周期高可靠场景，还需要持续维持功能安全、信息安全合规，而传统方案芯片、工具链、安全体系彼此独立，难以支撑一体化的全周期管控。\n\nGD32 DevSuite所构建的虚实协同开发闭环，正是为回应这些产业难题而生。它不再是零散工具的简单拼接，而是把AI原生能力嵌入开发全流程，让算法验证、系统调试、安全配置在统一环境下协同推进，大幅降低物理AI方案从概念走向样机的门槛。\n\n不止于工具底座，兆易创新以平台为轴心，从产品、生态、供应三大维度持续构筑全栈能力，为客户提供端到端的物理AI落地支撑。\n\n梯度完备的产品矩阵，夯实物理AI底层根基\n\n整套工具链能力的落地，依托GD32 MCU兼具广度与深度的硬件产品底座。GD32依托自研IP库构建核心研发能力，方案历经亿级芯片量产验证，成熟稳定，为端侧控制与AI推理业务提供可靠底层支撑。同时凭借差异化架构设计，提供SIP Flash方案，可支撑更大容量存储与更高性能表现。搭配统一SDK与标准化工程体系，让控制逻辑、GUI组件、端侧AI推理代码能够在不同型号间高效迁移复用，大幅降低跨型号移植工作量，减少重复开发成本，和平台工具链形成原生协同，从硬件底层缓解嵌入式项目普遍面临的软件碎片化难题。产品坚持高品质打磨，具备出色的可靠性、稳定性与一致性，能够适配工业等复杂严苛的物理AI应用场景；同时支持灵活客制化，可深度匹配客户差异化需求，定制适配方案。\n\n依托这套底层技术架构，GD32构建了覆盖多域智能节点的完整产品矩阵，沿着物理AI落地的主流行业方向完成系统性布局，在性能、功耗、安全、集成度上形成分层梯度，匹配不同市场的差异化诉求。\n\n面向工业自动化与机器人领域，布局高实时、高算力产品系列，支撑运动控制、多轴协同、复杂边缘运算与人机交互等高要求业务，承载物理AI感知与闭环控制能力；在数字能源赛道，打造算力与成本均衡的产品形态，适配光储、电源变换、功率调控等大批量智能化节点落地；针对工业长周期可靠应用，推出高稳定性存储与强抗干扰能力的产品，满足严苛工况下长期稳定运行要求；面向感知采集、分布式监测类应用，以低功耗产品线支撑电池供电、无人值守的边缘传感节点，打通物理世界信号的持续获取；在家电智能化方向，针对性优化驱动控制、交互响应能力，赋能终端产品功能升级；面向AIoT互联场景，打造无线旗舰产品，融合自研端侧NPU、双核高性能算力、双频多协议互联能力，实现连接、本地AI算力、存储协同一体，支撑语音、视觉、多模态交互类智能终端；面向汽车电子，GD32A车规系列进一步补齐高可靠安全版图，依托完善的功能安全与信息安全体系，满足车载场景严苛合规要求。\n\n整套产品体系形成协同互补，从低功耗感知、实时控制、边缘算力到车规级安全节点全覆盖，让开发者无论面向哪一类终端场景，都能够在GD32产品家族中找到适配载体，和统一的工具链底座形成软硬件协同，为规模化产品落地提供坚实硬件根基。\n\n开放共建生态，加速场景规模化落地\n\n硬件与工具之外，开放共生的产业生态，是推动物理AI走向规模化落地的关键基石。物理AI是典型的复杂系统工程，从底层内核、操作系统、图形界面到算法模型、行业控制逻辑，链条长、环节多，仅依靠单一厂商很难覆盖千行百业多样化的开发需求。兆易创新坚持开放共建的生态思路，围绕Arm、RISC-V双内核架构持续拓展适配版图，联合产业链上下游伙伴打通全链路开发能力。\n\nGD32生态建设贯穿嵌入式开发全栈链路，联合各领域生态伙伴共建标准化、互通化的软件底座。作为Linux基金会及Zephyr项目的银牌会员，兆易创新始终在深度参与开源生态的上游社区演进，同时和RT-Thread紧密协同，面向不同开发偏好、不同项目需求提供丰富的操作系统选择；在此基础上，联合LVGL、Qt for MCUs、SEGGER emWin等伙伴不断打磨图形交互能力，支撑工业HMI、家电设备显示、旋钮屏等各类人机智能交互场景，满足开源与主流商用的项目需求；同时携手Arm Keil、IAR、SEGGER等工具伙伴持续优化编译、调试体验，让开发者可以沿用熟悉的开发环境开展项目。不止于此，兆易创新将拥抱更广泛的开源社区、算法伙伴、方案服务商，持续拓展生态边界，持续丰富端侧智能的能力矩阵。\n\n本次全新发布的开发平台，依托MCP、CLI标准化开放接口设计，秉持开放不锁定的原则，不会强制绑定特定AI模型、专属IDE环境。平台面向方案服务商、AI技术厂商以及广大嵌入式开发者开放全套工具能力。生态伙伴可以基于平台沉淀电机控制、工业现场总线、设备预测性维护、车载感知等垂直场景的成熟方案包，进一步封装为可供AI直接调用的标准化能力组件，持续积累可复用的软件资产，降低行业方案的重复开发成本，助力各行各业高效、快速完成物理AI产品方案落地。\n\n稳定长效交付体系，保障商业化量产闭环\n\n面向工业、汽车、能源等长周期行业，稳定交付与持续供货能力是物理AI商业化落地的先决条件。依托成熟的量产体系、品质管控流程与长期供货策略，GD32能够为客户提供稳定、持续的芯片供给，配合平台统一开发规范，保障方案从原型验证、小批量试产到规模化量产、长期固件迭代全流程顺畅衔接，把工具、产品、生态层面的技术优势，转化为客户可落地、可量产的商业价值。\n\n兆易创新高级副总裁、MCU事业部总经理李宝魁表示：“物理AI时代，竞争早已不再是单一芯片参数比拼，也不是简单给IDE外挂AI对话窗口。用户同时面临多域融合带来的系统复杂度、软件与工具链路碎片化、多维指标相互约束、人才结构差异、超长周期安全合规等多重现实挑战。我们打造GD32 MCU开发平台，核心思路就是软硬原生协同：依托大规模量产的GD32硬件，把AI能力原生嵌入完整开发全流程，打通从想法、建模、编码一直到实物硬件验证的闭环，同时将功能安全、信息安全的要求，从芯片硬件延伸到开发工具环节。希望降低物理AI落地门槛，让更多创新，不只停留在仿真Demo，而是真正跑在我们自己的芯片之上。”\n\n面向未来，兆易创新GD32将持续打磨这套一体化开发平台，不断拓展MCP工具能力、沉淀垂直行业AI方案，持续提升软件资产复用效率与全生命周期安全运维能力，贯通数据、模型、工具、芯片直至物理终端的完整链路。期待携手客户、开发者与生态伙伴，一同拓宽物理AI的产业实践边界，赋能工业、数字能源、机器人、汽车电子、智能家居等嵌入式领域的智能化升级。\n\n关于GD32 MCU\n\n兆易创新GD32 MCU是中国高性能通用微控制器领域的领跑者，中国最大的ArmcMCU家族，中国第一个推出的Arm® Cortex®-M3、Cortex®-M4、Cortex®-M23、Cortex®-M33及Cortex®-M7内核通用MCU产品系列，并在全球首家推出RISC-V内核通用32位MCU产品系列，已经发展成为32位通用MCU市场的核心之选。以累计超过25亿颗的出货数量，超过2万家客户数量，89个系列800余款产品选择所提供的广阔应用覆盖率稳居中国本土首位。\n\n兆易创新GD32 MCU也是Arm®大学计划（University Program, AUP）中国首批合作伙伴、Arm® mbed™ IoT平台生态合作伙伴、RISC-V基金会战略会员、“兆易创新杯”中国研究生电子设计竞赛的冠名厂商。GD32以打造“MCU百货商店”规划发展蓝图，为用户提供更加全面的系统级产品和解决方案支撑，构建智能化开发平台和完善的产品应用生态。更多信息欢迎访问GD32MCU.com。\n\n关于兆易创新（GigaDevice）\n\n兆易创新科技集团股份有限公司（股票代码 603986.SH、3986.HK）是全球领先的Fabless芯片供应商，公司成立于2005年4月，集团总部设于中国北京，在全球多个国家和地区设有分支机构，营销网络遍布全球，提供优质便捷的本地化支持服务。兆易创新致力于构建以存储器、微控制器、传感器、模拟产品为核心驱动力的完整生态，为工业、汽车、计算、消费电子、物联网、移动应用以及通信领域的客户提供完善的产品技术和服务，已通过ISO26262:2018汽车功能安全最高等级ASIL D体系认证，并获得IEC 61508功能安全产品认证以及ISO 9001、ISO 14001、ISO 45001等体系认证和邓白氏认证。同时，公司与多家世界知名晶圆厂、封装测试厂建立战略合作伙伴关系，共同推进半导体领域的技术创新。欲了解更多信息，请访问：www.gigadevice.com.cn。\n\n*兆易、兆易创新、GigaDevice、GD32，及其标志均为兆易创新科技集团股份有限公司的商标或注册商标，其他名称或品牌均为其所有者所有。\n\n媒体联系：\n\n谢莉\n\n乔治\n\n兆易创新科技集团股份有限公司资深市场传播经理\n\nGeoMatrix Public Relations Ltd.\n\n86-10-8288 1196\n\n86-10-8595 1439\n\nli.xie@gigadevice.com\n\ngeorge.qiao@geomatrixpr.com\n\n来源： 芯师爷\n\n2\n\n标签：兆易创新GD32MCUAI\n\n2\n\n3360亿晶体管背后，AI芯片测试迎来哪些连接挑战？\n\n灿芯半导体推出高速PSRAM接口控制器IP, 助力多场景实现高带宽、低功耗存储方案",
       "articleContent": {
         "languages": {
           "original": {
             "blocks": [
               {
-                "text": "2026-12-17\n\n2 点赞\n\n404 浏览",
+                "text": "2026-12-17\n\n2 点赞\n\n417 浏览",
                 "type": "paragraph"
               },
               {
@@ -3779,7 +3994,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-23T14:08:05.200523+00:00"
+        "updatedAt": "2026-12-23T23:00:11.688141+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -3792,19 +4007,15 @@
       "eventType": "product",
       "evidence": [
         {
-          "quote": "打造贯通硬件芯片、全栈工具链、开发者生态、全生命周期安全体系的完整开发体系",
-          "sourceURL": "https://www.gsi24.com/a/3234.html"
-        },
-        {
-          "quote": "并同步正式发布GD32 MCU开发平台。该平台以自研GD32 DevSuite为核心工",
+          "quote": "GD32 DevSuite是AI通往物理硬件的核心桥梁，深度整合 GD32 Embedded AI、GD32 Embedded AutoML两大端侧AI原生工具",
           "sourceURL": "https://www.gsi24.com/a/3234.html"
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-23T10:04:53.338766+00:00",
+      "fetchedAt": "2026-12-23T22:04:13.630090+00:00",
       "id": "semi-46ffb286581f963f5d021b63",
       "publishedAt": "2026-12-17T16:51:46+08:00",
-      "reason": "属厂商自发布的产品/工具链发布，有具体主体、产品与工艺定位，故PASS；但内容以宣传为主，性能仅称实测校准而无量化数据，且为媒体转载，证据强度与可行动性有限。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
+      "reason": "属厂商自发布产品新闻，明确MCU工具链与端侧AI软件平台，价值链位置清晰；但性能提升仅定性表述、无量化数据，且为转载稿，需后续第三方验证。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
       "relatedSources": [],
       "relevance": "PASS",
       "score": 35,
@@ -3817,13 +4028,13 @@
       "sourceType": "wx",
       "sourceURL": "https://www.gsi24.com/a/3234.html",
       "status": "review",
-      "summary": "兆易创新在GD32生态开发者峰会发布GD32 MCU开发平台，以自研GD32 DevSuite为核心，整合端侧AI工具、图形化配置器、IDE与GD-Link调试烧录工具，并称支持MCP协议对接主流AI客户端、执行板级操作。公司称平台面向工业、机器人、汽车电子等场景，但未披露量化性能或客户数据。",
+      "summary": "兆易创新在GD32生态开发者峰会发布GD32 MCU开发平台，以自研GD32 DevSuite为核心，整合端侧AI工具、图形化配置器、IDE与GD-Link调试烧录工具，并称经优化推理库相较原生TFLite-Micro降低内存占用、缩短部署周期。",
       "tags": [
         "半导体相关性优先核对；仍须逐篇通过原有事实、证据、时效、去重与评分规则。"
       ],
       "title": "兆易创新重磅发布GD32 MCU开发平台，让AI感知物理世界，构建芯片‑工具‑生态‑安全一体化技术底座",
       "verification": {
-        "contentHash": "7e216fa4f4173fe26c85a77a443888c0525dbbb3143e5566d34b458c5b8907ed",
+        "contentHash": "cf38ae978700cc2a3c9de2e3a20753a4f2155b3251f7241f973d49687224505a",
         "publisherDateVerified": true
       }
     },
@@ -4374,7 +4585,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "en",
         "translationStatus": "complete",
-        "updatedAt": "2026-12-23T14:08:05.200523+00:00"
+        "updatedAt": "2026-12-23T23:00:11.688141+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -4392,7 +4603,7 @@
         }
       ],
       "factKey": null,
-      "fetchedAt": "2026-12-23T14:00:27.378248+00:00",
+      "fetchedAt": "2026-12-23T22:02:06.734086+00:00",
       "id": "semi-d6ff9bd7167b45b58e7b443c",
       "publishedAt": "2026-12-17T05:00:12+00:00",
       "reason": "属公司主导的学术会议论文，披露具体器件、16-Hi HBM与LLM服务仿真结果，具产业参考价值；但结论基于仿真与校准模型，尚未经流片或商业验证，可行动性有限。；存在待复核项",
@@ -4414,7 +4625,7 @@
       ],
       "title": "Different AI services require different ‘optimal memory’ solutions: SK hynix unveils next-generation HBM STCO platform linking devices to AI systems at IEDM 2026 | SK hynix Newsroom",
       "verification": {
-        "contentHash": "af1833f413f7f8a7da0a23bbfe0ada3bd13dade71ac1270bca23c165dfa31031",
+        "contentHash": "c3ed5d1eba183cb9117db08fe69b448579ea9d19ac41fcc22639cfd36030cc03",
         "publisherDateVerified": true
       }
     },
@@ -62333,15 +62544,81 @@
       "collectionPriority": "P0",
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/index.html",
-      "continuation": [
-        "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/index.html"
-      ],
+      "continuation": [],
       "credibility": "A",
-      "discovered": 0,
+      "discovered": 32,
       "eligible": 0,
       "enabled": true,
       "errorReason": "publication_dates_conflict",
       "errors": [
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/gzdt/art/2026/art_9788e4678f784a7bbfb0b63b40069a39.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/gzdt/art/2026/art_09493708e98b46c29cabc48dc2b7cf3e.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/gzdt/art/2026/art_5c787fc3142844ae990fb5656f89e26d.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/zcwj/art/2026/art_e388b44e2fc54c0fbc233629e157fcda.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/zcwj/art/2026/art_4469a3fdf68e4feb931eefd616130fe8.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/zcwj/art/2026/art_9c46f068b82a474a9af2d659262208ad.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/bzgf/art/2026/art_6e51363694cf4dcfb5b65cf01b1ef619.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/bzgf/art/2026/art_d5c1209b889b45fa97d4562845b1e184.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/bzgf/art/2026/art_aa3d388740bf49508b42196d4b3cefdb.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/bzgf/art/2025/art_26639a3dd95442338a24eee9c25b1996.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/cydt/art/2025/art_59857dc471264d918eab22a8e2484ea5.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/cydt/art/2025/art_bbed4a4c51664a98be73d9a7793d710f.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/cydt/art/2025/art_cb133d3b4c6e43b8a78b74223648830d.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/cydt/art/2025/art_761ef6c2e07c4af5ba7154f7736a07f9.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/cydt/art/2025/art_048bc705dc7145cd89ce1d5f88ec0d81.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/dxyy/art/2026/art_52822964ed8f4209bbf49618d7e232d7.html"
+        },
+        {
+          "reason": "publication_dates_conflict",
+          "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/dxyy/art/2025/art_6d893bb1070d4496b59efa1d34859fd9.html"
+        },
         {
           "reason": "publication_dates_conflict",
           "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/dxyy/art/2025/art_e44072c8d32f40e9bfed0afc6fb14d41.html"
@@ -62351,10 +62628,10 @@
           "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/dxyy/art/2025/art_7033513e02744be09b01c9b7c7cad9e8.html"
         }
       ],
-      "fetched": 0,
+      "fetched": 13,
       "id": "source-06",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:00:04.717382+00:00",
+      "lastCheckedAt": "2026-12-23T22:00:03.334397+00:00",
       "lastPublishedAt": "2026-11-30T11:22:00+08:00",
       "lastSuccessAt": "2026-12-06T10:01:09.272179+00:00",
       "mode": "SIGNAL",
@@ -62368,7 +62645,7 @@
       "subsector": "监管和原始披露",
       "tier": "T1",
       "trialItems": 6,
-      "truncated": true,
+      "truncated": false,
       "verificationUrl": "https://www.miit.gov.cn/gyhxxhb/jgsj/dzxxsnew/index.html"
     },
     {
@@ -62393,7 +62670,7 @@
       "fetched": 0,
       "id": "source-07",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:00:04.718262+00:00",
+      "lastCheckedAt": "2026-12-23T22:00:03.334821+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62432,7 +62709,7 @@
       "fetched": 0,
       "id": "source-08",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T14:00:01.974138+00:00",
+      "lastCheckedAt": "2026-12-23T22:00:06.932518+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62616,7 +62893,7 @@
       "fetched": 0,
       "id": "source-10",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:00:08.484640+00:00",
+      "lastCheckedAt": "2026-12-23T22:00:07.793826+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62655,7 +62932,7 @@
       "fetched": 0,
       "id": "source-11",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:00:12.676497+00:00",
+      "lastCheckedAt": "2026-12-23T22:00:44.639978+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62727,7 +63004,7 @@
       "fetched": 0,
       "id": "source-13",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:00:13.288784+00:00",
+      "lastCheckedAt": "2026-12-23T22:00:45.237672+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62780,7 +63057,7 @@
       "fetched": 9,
       "id": "source-14",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:00:40.210041+00:00",
+      "lastCheckedAt": "2026-12-23T22:00:48.311079+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62817,7 +63094,7 @@
       "fetched": 0,
       "id": "source-15",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:00:43.445729+00:00",
+      "lastCheckedAt": "2026-12-23T22:00:56.304855+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62839,15 +63116,25 @@
       "collectionPriority": "P0",
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.naura.com/news/news.html",
-      "continuation": [
-        "https://www.naura.com/news/news.html"
-      ],
+      "continuation": [],
       "credibility": "A",
-      "discovered": 0,
+      "discovered": 10,
       "eligible": 0,
       "enabled": true,
       "errorReason": "publication_date_missing",
       "errors": [
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.naura.com/content/details_31_2322.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.naura.com/content/details_31_2321.html"
+        },
+        {
+          "reason": "publication_date_missing",
+          "url": "https://www.naura.com/content/details_31_2320.html"
+        },
         {
           "reason": "publication_date_missing",
           "url": "https://www.naura.com/content/details_50_2323.html"
@@ -62877,10 +63164,10 @@
           "url": "https://www.naura.com/content/details_51_2290.html"
         }
       ],
-      "fetched": 7,
+      "fetched": 9,
       "id": "source-16",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:00:49.748774+00:00",
+      "lastCheckedAt": "2026-12-23T22:00:59.961572+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62894,7 +63181,7 @@
       "subsector": "中国企业直接披露",
       "tier": "T1",
       "trialItems": 0,
-      "truncated": true,
+      "truncated": false,
       "verificationUrl": "https://www.naura.com/news/news.html"
     },
     {
@@ -62909,17 +63196,17 @@
       "discovered": 0,
       "eligible": 0,
       "enabled": true,
-      "errorReason": "connection_failed",
+      "errorReason": "listing_empty_or_dynamic",
       "errors": [
         {
-          "reason": "connection_failed",
+          "reason": "listing_empty_or_dynamic",
           "url": "https://www.acmrcsh.com.cn/"
         }
       ],
       "fetched": 0,
       "id": "source-17",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-23T10:00:52.516055+00:00",
+      "lastCheckedAt": "2026-12-23T22:01:00.022175+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62957,7 +63244,7 @@
       "fetched": 0,
       "id": "source-18",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:01:07.958410+00:00",
+      "lastCheckedAt": "2026-12-23T22:01:03.955157+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -62996,7 +63283,7 @@
       "fetched": 0,
       "id": "source-19",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-23T10:01:12.330926+00:00",
+      "lastCheckedAt": "2026-12-23T22:01:07.276067+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63034,7 +63321,7 @@
       "fetched": 0,
       "id": "source-20",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-23T10:01:18.641029+00:00",
+      "lastCheckedAt": "2026-12-23T22:01:08.909805+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63072,7 +63359,7 @@
       "fetched": 0,
       "id": "source-21",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:01:24.599698+00:00",
+      "lastCheckedAt": "2026-12-23T22:01:10.634264+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63111,7 +63398,7 @@
       "fetched": 0,
       "id": "source-22",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T14:00:01.974921+00:00",
+      "lastCheckedAt": "2026-12-23T22:01:11.133790+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63152,7 +63439,7 @@
       "fetched": 0,
       "id": "source-23",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T14:00:02.136147+00:00",
+      "lastCheckedAt": "2026-12-23T22:01:11.206668+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63189,7 +63476,7 @@
       "fetched": 0,
       "id": "source-24",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T14:00:03.968379+00:00",
+      "lastCheckedAt": "2026-12-23T22:01:11.231364+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63218,17 +63505,17 @@
       "discovered": 0,
       "eligible": 0,
       "enabled": true,
-      "errorReason": "connection_failed",
+      "errorReason": "listing_empty_or_dynamic",
       "errors": [
         {
-          "reason": "connection_failed",
+          "reason": "listing_empty_or_dynamic",
           "url": "https://web.csia.net.cn/xhgg"
         }
       ],
       "fetched": 0,
       "id": "source-25",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T14:00:04.312456+00:00",
+      "lastCheckedAt": "2026-12-23T22:01:11.567881+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63265,7 +63552,7 @@
       "fetched": 0,
       "id": "source-26",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T14:00:07.158862+00:00",
+      "lastCheckedAt": "2026-12-23T22:01:14.793522+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63319,39 +63606,55 @@
     {
       "collectionMethod": "direct",
       "collectionPriority": "P0",
-      "collectionStatus": "temporary_error",
+      "collectionStatus": "partial",
       "collectionUrl": "https://www.trendforce.com/presscenter/news/Semiconductors",
       "continuation": [
-        "https://www.trendforce.com/presscenter/news/Semiconductors",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=7",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=25",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=11",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=14",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=28",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=37",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=45",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=5",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=16",
+        "https://www.trendforce.com/presscenter/news/20240619-12194.html",
+        "https://www.trendforce.com/presscenter/news/20261019-13275.html",
+        "https://www.trendforce.com/presscenter/news/20261014-13269.html",
+        "https://www.trendforce.com/presscenter/news/20261013-13267.html",
+        "https://www.trendforce.com/presscenter/news/20261008-13260.html",
+        "https://www.trendforce.com/presscenter/news/20260930-13258.html",
+        "https://www.trendforce.com/presscenter/news/20260430-13028.html",
+        "https://www.trendforce.com/presscenter/news/20260428-13023.html",
+        "https://www.trendforce.com/presscenter/news/20260420-13017.html",
+        "https://www.trendforce.com/presscenter/news/20260415-13013.html",
+        "https://www.trendforce.com/presscenter/news/20260408-13003.html",
         "https://www.trendforce.com/presscenter/news/Semiconductors?page=23",
         "https://www.trendforce.com/presscenter/news/Semiconductors?page=55",
         "https://www.trendforce.com/presscenter/news/Semiconductors?page=18",
         "https://www.trendforce.com/presscenter/news/Semiconductors?page=21",
         "https://www.trendforce.com/presscenter/news/Semiconductors?page=3",
         "https://www.trendforce.com/presscenter/news/Semiconductors?page=41",
-        "https://www.trendforce.com/presscenter/news/Semiconductors?page=32"
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=32",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=2",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=8",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=26",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=12",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=15",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=29",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=38",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=46",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=6",
+        "https://www.trendforce.com/presscenter/news/Semiconductors?page=17"
       ],
       "credibility": "A",
-      "discovered": 0,
-      "eligible": 0,
+      "discovered": 50,
+      "eligible": 2,
       "enabled": true,
-      "errorReason": null,
-      "errors": [],
-      "fetched": 11,
+      "errorReason": "request_budget_reached",
+      "errors": [
+        {
+          "reason": "request_budget_reached",
+          "url": "https://www.trendforce.com/presscenter/news/20240619-12194.html"
+        }
+      ],
+      "fetched": 39,
       "id": "source-28",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:01:35.286871+00:00",
-      "lastPublishedAt": "2026-12-18T14:24:44+08:00",
-      "lastSuccessAt": "2026-12-23T04:02:29.054762+00:00",
+      "lastCheckedAt": "2026-12-23T22:01:15.172929+00:00",
+      "lastPublishedAt": "2026-12-23T14:01:59+08:00",
+      "lastSuccessAt": "2026-12-23T22:01:25.956094+00:00",
       "mode": "SIGNAL",
       "name": "TrendForce",
       "publisher": "TrendForce",
@@ -63362,7 +63665,7 @@
       "status": "partial",
       "subsector": "行业统计标准和研究",
       "tier": "T1.5",
-      "trialItems": 19,
+      "trialItems": 20,
       "truncated": true,
       "verificationUrl": "https://www.trendforce.com/presscenter/news/Semiconductors"
     },
@@ -63372,52 +63675,91 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.cinno.com.cn/industry",
       "continuation": [
-        "https://www.cinno.com.cn/industry",
-        "https://www.cinno.com.cn/industry?page=15",
-        "https://www.cinno.com.cn/industry?page=31",
-        "https://www.cinno.com.cn/industry?page=6",
-        "https://www.cinno.com.cn/industry?page=2",
-        "https://www.cinno.com.cn/industry?page=18",
-        "https://www.cinno.com.cn/industry?page=22",
-        "https://www.cinno.com.cn/industry?page=26",
-        "https://www.cinno.com.cn/industry?page=9",
-        "https://www.cinno.com.cn/industry?page=35",
         "https://www.cinno.com.cn/industry?page=37",
         "https://www.cinno.com.cn/industry?page=29",
         "https://www.cinno.com.cn/industry?page=12",
-        "https://www.cinno.com.cn/industry?page=4"
+        "https://www.cinno.com.cn/industry?page=4",
+        "https://www.cinno.com.cn/industry?page=16",
+        "https://www.cinno.com.cn/industry?page=32",
+        "https://www.cinno.com.cn/industry?page=7",
+        "https://www.cinno.com.cn/industry?page=3",
+        "https://www.cinno.com.cn/industry?page=19",
+        "https://www.cinno.com.cn/industry?page=23",
+        "https://www.cinno.com.cn/industry?page=27",
+        "https://www.cinno.com.cn/industry?page=10",
+        "https://www.cinno.com.cn/industry?page=36"
       ],
       "credibility": "B",
-      "discovered": 0,
+      "discovered": 15,
       "eligible": 0,
       "enabled": true,
       "errorReason": "article_body_incomplete",
       "errors": [
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/22globalepapermarket220517"
+          "url": "https://www.cinno.com.cn/industry/news/2025_edition_epaper_industry_development_white_paper"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/21chinapmicmarket220509"
+          "url": "https://www.cinno.com.cn/industry/news/2025-2030_china_passenger_vehicle_market_ar-hud_standard_equipment_volume_cagr_to_reach_30_percent"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/2025_global_panel_makers_revenue_up_1_percent_yoy_operating_profit_improved_markedly"
+          "url": "https://www.cinno.com.cn/industry/news/1h_25_global_semiconductor_equipment_vendors_market_size_ranking_top10"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/2026_global_foldable_phone_panel_shipments_expected_to_reach_twenty_eight_million_pieces_up_fifty_on"
+          "url": "https://www.cinno.com.cn/industry/news/2024_china_mainland_large_size_panel_pmic_market_2_point_5b_yuan_3_year_growth_momentum_strong"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/2026_china_passenger_car_front_cockpit_oled_penetration_expected_up_eighteen_percent_yoy"
+          "url": "https://www.cinno.com.cn/industry/news/618_ar_market_restructured_three_price_tiers_lead_new_products_boost_consumption"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/2020-2025_china_smartphone_composite_back_cover_market_trend_analysis"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/2024globalpanel250228"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/20210816"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/20210813"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/20210806"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/20210805"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/20210721"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/20210720"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/20210716"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.cinno.com.cn/industry/news/20210713"
         }
       ],
       "fetched": 0,
       "id": "source-29",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-23T14:00:07.560370+00:00",
+      "lastCheckedAt": "2026-12-23T22:01:16.279931+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63455,7 +63797,7 @@
       "fetched": 0,
       "id": "source-30",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-23T14:00:22.145023+00:00",
+      "lastCheckedAt": "2026-12-23T22:01:54.344743+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63526,7 +63868,7 @@
       "fetched": 10,
       "id": "source-32",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:02:29.045078+00:00",
+      "lastCheckedAt": "2026-12-23T22:01:54.407059+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63565,7 +63907,7 @@
       "fetched": 0,
       "id": "source-33",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:02:44.634122+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:00.104099+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63604,7 +63946,7 @@
       "fetched": 0,
       "id": "source-34",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:02:45.680602+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:00.895854+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63665,9 +64007,9 @@
       "fetched": 11,
       "id": "source-35",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-23T14:00:22.178089+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:00.937204+00:00",
       "lastPublishedAt": "2026-12-22T17:00:00+09:00",
-      "lastSuccessAt": "2026-12-23T14:00:25.458261+00:00",
+      "lastSuccessAt": "2026-12-23T22:02:04.325610+00:00",
       "mode": "SIGNAL",
       "name": "三星半导体",
       "publisher": "Samsung Semiconductor",
@@ -63696,9 +64038,9 @@
       "fetched": 2,
       "id": "source-36",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-23T14:00:25.765275+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:04.606183+00:00",
       "lastPublishedAt": "2026-12-17T05:00:12+00:00",
-      "lastSuccessAt": "2026-12-23T14:00:27.779870+00:00",
+      "lastSuccessAt": "2026-12-23T22:02:07.426288+00:00",
       "mode": "SIGNAL",
       "name": "SK 海力士",
       "publisher": "SK 海力士",
@@ -63732,7 +64074,7 @@
       "fetched": 0,
       "id": "source-37",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:02:48.620836+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:07.427070+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63771,7 +64113,7 @@
       "fetched": 0,
       "id": "source-38",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:02:49.105742+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:08.093029+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63810,7 +64152,7 @@
       "fetched": 0,
       "id": "source-39",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:02:49.394678+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:08.337489+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63849,7 +64191,7 @@
       "fetched": 0,
       "id": "source-40",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:02:49.503408+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:08.386639+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63886,7 +64228,7 @@
       "fetched": 0,
       "id": "source-41",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:02:49.537277+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:08.428035+00:00",
       "lastPublishedAt": "2026-11-25T18:00:00-05:00",
       "lastSuccessAt": "2026-12-02T22:02:39.924688+00:00",
       "mode": "SIGNAL",
@@ -63927,7 +64269,7 @@
       "fetched": 1,
       "id": "source-42",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:02:49.624012+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:09.119046+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -63966,7 +64308,7 @@
       "fetched": 0,
       "id": "source-43",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:02:50.155686+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:09.808248+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -64003,7 +64345,7 @@
       "fetched": 0,
       "id": "source-44",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-23T14:00:27.780716+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:10.145558+00:00",
       "lastPublishedAt": "2026-12-08T16:05:00-05:00",
       "lastSuccessAt": "2026-12-15T10:02:55.952492+00:00",
       "mode": "SIGNAL",
@@ -64034,9 +64376,9 @@
       "fetched": 3,
       "id": "source-45",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-23T14:00:28.124123+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:10.577828+00:00",
       "lastPublishedAt": "2026-12-21T14:22:33+00:00",
-      "lastSuccessAt": "2026-12-23T14:00:30.632644+00:00",
+      "lastSuccessAt": "2026-12-23T22:02:12.882496+00:00",
       "mode": "SIGNAL",
       "name": "Arm",
       "publisher": "Arm",
@@ -64070,7 +64412,7 @@
       "fetched": 0,
       "id": "source-46",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:02:50.888156+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:12.884974+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -64107,7 +64449,7 @@
       "fetched": 0,
       "id": "source-47",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:02:51.518194+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:13.475590+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -64144,7 +64486,7 @@
       "fetched": 0,
       "id": "source-48",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:02:51.529791+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:15.612301+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -64217,7 +64559,7 @@
       "fetched": 1,
       "id": "source-49",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:02:54.752500+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:19.021220+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -64254,7 +64596,7 @@
       "fetched": 0,
       "id": "source-50",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:03:01.965845+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:23.891827+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -64277,91 +64619,220 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.ime.ac.cn/kygz/kydt/",
       "continuation": [
-        "https://www.ime.ac.cn/kygz/kydt/"
+        "https://www.ime.ac.cn/kygz/kydt/202406/t20240611_7186745.html",
+        "https://www.ime.ac.cn/kygz/kydt/202405/t20240530_7176293.html",
+        "https://www.ime.ac.cn/kygz/kydt/202404/t20240426_7133192.html",
+        "https://www.ime.ac.cn/kygz/kydt/202403/t20240321_7047439.html",
+        "https://www.ime.ac.cn/kygz/kydt/202311/t20231114_6931510.html",
+        "https://www.ime.ac.cn/kygz/kydt/202308/t20230815_6859349.html",
+        "https://www.ime.ac.cn/kygz/kydt/202308/t20230818_6863494.html",
+        "https://www.ime.ac.cn/kygz/kydt/202307/t20230718_6811784.html",
+        "https://www.ime.ac.cn/kygz/kydt/202307/t20230718_6811782.html",
+        "https://www.ime.ac.cn/kygz/kydt/202307/t20230718_6811780.html",
+        "https://www.ime.ac.cn/kygz/kydt/202306/t20230621_6784316.html",
+        "https://www.ime.ac.cn/kygz/kydt/202306/t20230601_6765956.html",
+        "https://www.ime.ac.cn/kygz/kydt/202306/t20230601_6765955.html",
+        "https://www.ime.ac.cn/kygz/kydt/202204/t20220428_6439887.html",
+        "https://www.ime.ac.cn/kygz/kydt/202203/t20220311_6388226.html",
+        "https://www.ime.ac.cn/kygz/kydt/202203/t20220311_6388230.html",
+        "https://www.ime.ac.cn/kygz/kydt/202112/t20211217_6310361.html",
+        "https://www.ime.ac.cn/kygz/kydt/202112/t20211203_6287470.html"
       ],
       "credibility": "A",
-      "discovered": 0,
+      "discovered": 63,
       "eligible": 0,
       "enabled": true,
       "errorReason": "article_body_incomplete",
       "errors": [
         {
           "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202612/t20261221_8327243.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202612/t20261209_8323180.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202604/t20260421_8189467.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202603/t20260331_8179687.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202512/t20251218_8029894.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202512/t20251218_8029739.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202512/t20251215_8027438.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202512/t20251212_8025944.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202512/t20251203_8021210.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202509/t20250918_7969663.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202509/t20250911_7965649.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202509/t20250908_7963256.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202508/t20250827_7917876.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202508/t20250827_7917718.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202508/t20250818_7906183.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202507/t20250717_7891658.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202507/t20250717_7891665.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202506/t20250623_7873393.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202506/t20250619_7872089.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202506/t20250606_7798887.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202505/t20250528_7792377.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202505/t20250516_7655221.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202503/t20250326_7565482.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202503/t20250326_7565367.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202503/t20250305_7548233.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202502/t20250224_7532973.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202502/t20250214_7527355.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202501/t20250124_7523126.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202501/t20250124_7523124.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202501/t20250124_7523123.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202501/t20250113_7517066.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202412/t20241220_7507378.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202412/t20241206_7452245.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202412/t20241206_7452243.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202411/t20241115_7440088.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202409/t20240920_7367348.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202409/t20240920_7367330.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202408/t20240829_7326862.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202408/t20240820_7301443.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202407/t20240726_7236246.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202407/t20240715_7219371.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202407/t20240705_7213288.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202407/t20240705_7213258.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202407/t20240705_7213221.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202406/t20240620_7193044.html"
+        },
+        {
+          "reason": "request_budget_reached",
           "url": "https://www.ime.ac.cn/kygz/kydt/202406/t20240611_7186745.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202405/t20240530_7176293.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202404/t20240426_7133192.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202403/t20240321_7047439.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202311/t20231114_6931510.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202308/t20230815_6859349.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202308/t20230818_6863494.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202307/t20230718_6811784.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202307/t20230718_6811782.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202307/t20230718_6811780.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202306/t20230621_6784316.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202306/t20230601_6765956.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202306/t20230601_6765955.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202204/t20220428_6439887.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202203/t20220311_6388226.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202203/t20220311_6388230.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202112/t20211217_6310361.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202112/t20211203_6287470.html"
         }
       ],
       "fetched": 0,
       "id": "source-51",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-22T22:02:43.838346+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:25.592884+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -64435,7 +64906,7 @@
       "fetched": 0,
       "id": "source-53",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-22T22:02:54.055176+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:43.793587+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -64474,7 +64945,7 @@
       "fetched": 0,
       "id": "source-54",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T14:00:30.635027+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:44.661254+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -64548,7 +65019,7 @@
       "fetched": 0,
       "id": "source-56",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-23T14:00:35.240157+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:48.352184+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -64570,20 +65041,40 @@
       "collectionStatus": "partial",
       "collectionUrl": "https://semiengineering.com/feed/",
       "continuation": [
-        "https://semiengineering.com/feed/"
+        "https://semiengineering.com/beol-compatible-3d-integration-of-perovskite-optoelectronics-eth-zurich-empa-emory/",
+        "https://semiengineering.com/agentic-ai-for-root-cause-analysis-in-semiconductor-manufacturing-google-micron/",
+        "https://semiengineering.com/automating-formal-verification-of-out-of-order-processor-cores-using-llms-mit/",
+        "https://semiengineering.com/low-crosstalk-wavelength-division-multiplexers-using-co-optimized-inverse-design-stanford/",
+        "https://semiengineering.com/cell-aware-test-generation-framework-for-detecting-cell-embedded-hw-trojans-george-mason-uf/",
+        "https://semiengineering.com/yield-aware-i-o-placement-optimization-for-hybrid-bonded-chiplets-ucla-imec/",
+        "https://semiengineering.com/chip-industry-week-in-review-168/",
+        "https://semiengineering.com/high-na-euv-up-in-stitches/",
+        "https://semiengineering.com/the-digital-genealogy-of-a-semiconductor-from-wafer-xy-to-substrate-panel-xy/",
+        "https://semiengineering.com/breaking-the-memory-wall-how-hbm-powers-ai-data-centers/",
+        "https://semiengineering.com/does-photonics-have-a-moores-law/",
+        "https://semiengineering.com/sentaurus-ii-ai-driven-multi-scale-multi-physics-tcad-from-silicon-to-systems/",
+        "https://semiengineering.com/advanced-packaging-conference-how-power-and-interconnects-are-driving-ai-system-performance/",
+        "https://semiengineering.com/high-na-euv-the-next-generation-of-ai-chipmaking-emerges/",
+        "https://semiengineering.com/leading-edge-processes-for-the-ai-era/",
+        "https://semiengineering.com/tcad-aware-spice-model-extraction-with-utmost-iv-from-manufacturing-to-surrogate-circuit-modeling/"
       ],
       "credibility": "B",
-      "discovered": 0,
-      "eligible": 15,
+      "discovered": 40,
+      "eligible": 19,
       "enabled": true,
-      "errorReason": null,
-      "errors": [],
-      "fetched": 15,
+      "errorReason": "source_deadline_reached",
+      "errors": [
+        {
+          "reason": "source_deadline_reached",
+          "url": "https://semiengineering.com/beol-compatible-3d-integration-of-perovskite-optoelectronics-eth-zurich-empa-emory/"
+        }
+      ],
+      "fetched": 19,
       "id": "source-57",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-23T14:00:35.434955+00:00",
-      "lastPublishedAt": "2026-12-23T08:01:51+00:00",
-      "lastSuccessAt": "2026-12-23T14:01:20.604770+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:48.526078+00:00",
+      "lastPublishedAt": "2026-12-23T16:04:32+00:00",
+      "lastSuccessAt": "2026-12-23T22:03:50.590985+00:00",
       "mode": "SIGNAL",
       "name": "Semiconductor Engineering",
       "publisher": "Semiconductor Engineering",
@@ -64594,7 +65085,7 @@
       "status": "partial",
       "subsector": "专业媒体和数据通道",
       "tier": "T2",
-      "trialItems": 244,
+      "trialItems": 245,
       "truncated": true
     },
     {
@@ -64603,11 +65094,6 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.eetimes.com/feed/",
       "continuation": [
-        "https://www.eetimes.com/charging-infrastructure-the-key-to-the-next-phase-of-industrial-electrification/",
-        "https://www.eetimes.com/agentic-ai-in-silicon-and-systems-engineering-multiple-paths-one-ground-truth/",
-        "https://www.eetimes.com/renesass-next-software-act-buying-a-plm-and-digital-thread-firm/",
-        "https://www.eetimes.com/the-post-quantum-era-arrived-early-is-your-silicon-ready/",
-        "https://www.eetimes.com/spain-creates-one-semiconductor-company-every-month/",
         "https://www.eetimes.com/the-hidden-cost-of-idle-qubits/",
         "https://www.eetimes.com/ibm-ionq-make-the-case-for-enterprise-quantum-computing/",
         "https://www.eetimes.com/stmicro-hopes-its-manufacturing-expertise-will-unlock-optical-connectivity-for-ai/",
@@ -64635,33 +65121,33 @@
       "errors": [
         {
           "reason": "article_fetch_timeouterror",
-          "url": "https://www.eetimes.com/pcim-asia-new-delhi-ai-data-centers-spur-changes-in-rack-level-and-gpu-power-delivery/"
+          "url": "https://www.eetimes.com/charging-infrastructure-the-key-to-the-next-phase-of-industrial-electrification/"
         },
         {
           "reason": "article_fetch_timeouterror",
-          "url": "https://www.eetimes.com/u-s-canada-semiconductor-corridor-adds-members-as-cross-border-push-meets-tariff-headwinds/"
+          "url": "https://www.eetimes.com/agentic-ai-in-silicon-and-systems-engineering-multiple-paths-one-ground-truth/"
         },
         {
           "reason": "article_fetch_timeouterror",
-          "url": "https://www.eetimes.com/u-s-manufacturing-poised-for-growth-in-2027-despite-cost-pressures/"
+          "url": "https://www.eetimes.com/renesass-next-software-act-buying-a-plm-and-digital-thread-firm/"
         },
         {
           "reason": "article_fetch_timeouterror",
-          "url": "https://www.eetimes.com/link-the-supply-chain-for-shared-resilience/"
+          "url": "https://www.eetimes.com/the-post-quantum-era-arrived-early-is-your-silicon-ready/"
         },
         {
           "reason": "article_fetch_timeouterror",
-          "url": "https://www.eetimes.com/smarter-chip-for-a-clearer-view-ahead/"
+          "url": "https://www.eetimes.com/spain-creates-one-semiconductor-company-every-month/"
         },
         {
           "reason": "source_deadline_reached",
-          "url": "https://www.eetimes.com/charging-infrastructure-the-key-to-the-next-phase-of-industrial-electrification/"
+          "url": "https://www.eetimes.com/the-hidden-cost-of-idle-qubits/"
         }
       ],
       "fetched": 0,
       "id": "source-58",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-23T14:01:20.605849+00:00",
+      "lastCheckedAt": "2026-12-23T22:02:53.796043+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -64718,146 +65204,67 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.eefocus.com/",
       "continuation": [
-        "https://www.eefocus.com/article/2141504.html",
-        "https://www.eefocus.com/article/2140240.html",
-        "https://www.eefocus.com/article/2140265.html",
-        "https://www.eefocus.com/article/2140824.html",
-        "https://www.eefocus.com/article/2140520.html",
-        "https://www.eefocus.com/article/2141074.html",
-        "https://www.eefocus.com/article/2141475.html",
-        "https://www.eefocus.com/article/2140731.html",
-        "https://www.eefocus.com/article/2141426.html",
-        "https://www.eefocus.com/article/2141396.html",
-        "https://www.eefocus.com/article/2140850.html",
-        "https://www.eefocus.com/article/2140463.html"
+        "https://www.eefocus.com/"
       ],
       "credibility": "B",
-      "discovered": 40,
+      "discovered": 0,
       "eligible": 0,
       "enabled": true,
       "errorReason": "host_not_allowed",
       "errors": [
         {
           "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141638.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2140226.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2140045.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141812.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141528.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141228.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141015.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2139519.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141363.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141365.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141379.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141416.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141428.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141430.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141432.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141438.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141440.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141444.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141446.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141451.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141458.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141460.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141481.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141492.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141530.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141532.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2141652.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2135292.html"
-        },
-        {
-          "reason": "source_deadline_reached",
           "url": "https://www.eefocus.com/article/2141504.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140240.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140265.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140824.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140520.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2141074.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2141475.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140731.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2141426.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2141396.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140850.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2140463.html"
         }
       ],
       "fetched": 0,
       "id": "source-60",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T14:01:40.834785+00:00",
+      "lastCheckedAt": "2026-12-23T22:03:50.592767+00:00",
       "lastPublishedAt": "2026-12-22T10:21:39+08:00",
       "lastSuccessAt": "2026-12-22T04:05:01.978138+00:00",
       "mode": "SIGNAL",
@@ -65247,40 +65654,33 @@
     {
       "collectionMethod": "associated",
       "collectionPriority": "P1",
-      "collectionStatus": "temporary_error",
+      "collectionStatus": "healthy",
       "collectionUrl": "https://www.gsi24.com/addons/cms/channel/newarticle.html",
-      "continuation": [
-        "https://www.gsi24.com/addons/cms/channel/newarticle.html"
-      ],
+      "continuation": [],
       "credibility": "B",
-      "discovered": 0,
-      "eligible": 0,
+      "discovered": 20,
+      "eligible": 9,
       "enabled": true,
-      "errorReason": "article_fetch_timeouterror",
-      "errors": [
-        {
-          "reason": "article_fetch_timeouterror",
-          "url": "https://www.gsi24.com/a/2124.html"
-        }
-      ],
+      "errorReason": null,
+      "errors": [],
       "fallbackUrl": "https://www.gsi24.com/addons/cms/channel/newarticle.html",
-      "fetched": 1,
+      "fetched": 20,
       "id": "wechat-xhs-12",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-23T14:02:21.268772+00:00",
+      "lastCheckedAt": "2026-12-23T22:03:54.525104+00:00",
       "lastPublishedAt": "2026-12-23T16:31:12+08:00",
-      "lastSuccessAt": "2026-12-23T10:04:53.338766+00:00",
+      "lastSuccessAt": "2026-12-23T22:04:13.630090+00:00",
       "mode": "SIGNAL",
       "name": "今日芯闻（测试）",
       "publisher": "芯师爷",
       "publisherId": "pub-6a9b8cb5bd933e",
       "region": "国内",
       "sourceType": "wx",
-      "status": "partial",
+      "status": "complete",
       "subsector": "产业媒体",
       "tier": "T2",
       "trialItems": 61,
-      "truncated": true,
+      "truncated": false,
       "verificationUrl": "https://www.gsi24.com/addons/cms/about/about.html?id=7"
     },
     {
@@ -65367,9 +65767,9 @@
       "fetched": 7,
       "id": "wechat-xhs-15",
       "identityStatus": "pending",
-      "lastCheckedAt": "2026-12-23T14:02:41.850036+00:00",
+      "lastCheckedAt": "2026-12-23T22:04:08.698126+00:00",
       "lastPublishedAt": "2026-12-18T10:30:29+08:00",
-      "lastSuccessAt": "2026-12-23T14:02:49.887337+00:00",
+      "lastSuccessAt": "2026-12-23T22:04:12.575126+00:00",
       "mode": "SIGNAL",
       "name": "芯东西（测试）",
       "publisher": "芯东西",
@@ -67162,8 +67562,7 @@
       "collectionPriority": "P0",
       "collectionStatus": "temporary_error",
       "continuation": [
-        "https://www.evgroup.com/company/news/detail/ev-group-forms-subsidiary-in-singapore-to-strengthen-local-customer-support",
-        "https://www.evgroup.com/company/news/detail/ev-group-hybrid-bonding-maskless-lithography-and-layer-transfer-solutions-for-heterogeneous-integration-to-be-highlighted-at-ectc-2025",
+        "https://www.evgroup.com/company/news/",
         "https://www.evgroup.com/company/news/2",
         "https://www.evgroup.com/company/news/9",
         "https://www.evgroup.com/company/news/8",
@@ -67173,36 +67572,20 @@
         "https://www.evgroup.com/company/news/4"
       ],
       "credibility": "A",
-      "discovered": 18,
+      "discovered": 0,
       "eligible": 0,
       "enabled": true,
-      "errorReason": "publication_date_missing",
+      "errorReason": "article_body_incomplete",
       "errors": [
         {
-          "reason": "publication_date_missing",
-          "url": "https://www.evgroup.com/company/news/detail/ntt-at-and-evg-demonstrate-the-feasibility-of-applying-high-refractive-index-resins-to-ar-optical-devices-using-the-smartnil-process"
-        },
-        {
           "reason": "article_body_incomplete",
-          "url": "https://www.evgroup.com/ja/company/news/3"
-        },
-        {
-          "reason": "publication_date_missing",
-          "url": "https://www.evgroup.com/company/news/detail/mehr-platz-fuer-die-evg-minis-ev-group-verdreifacht-kapazitaeten-des-betriebskindergartens"
-        },
-        {
-          "reason": "publication_date_missing",
-          "url": "https://www.evgroup.com/company/news/detail/tekscend-photomask-japan-launches-its-new-nanoimprint-lithography-line-nil-capabilities"
-        },
-        {
-          "reason": "request_budget_reached",
-          "url": "https://www.evgroup.com/company/news/detail/ev-group-forms-subsidiary-in-singapore-to-strengthen-local-customer-support"
+          "url": "https://www.evgroup.com/company/news/2"
         }
       ],
-      "fetched": 14,
+      "fetched": 2,
       "id": "semi-official-6ac6e412933ca7",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:05:01.759661+00:00",
+      "lastCheckedAt": "2026-12-23T22:04:22.829939+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -67224,7 +67607,6 @@
       "collectionPriority": "P0",
       "collectionStatus": "temporary_error",
       "continuation": [
-        "https://www.suss.com/en/news?page=3",
         "https://www.suss.com/en/news?page=2",
         "https://www.suss.com/en/news?page=12",
         "https://www.suss.com/en/news?page=11",
@@ -67233,18 +67615,19 @@
         "https://www.suss.com/en/news?page=8",
         "https://www.suss.com/en/news?page=7",
         "https://www.suss.com/en/news?page=6",
-        "https://www.suss.com/en/news?page=5"
+        "https://www.suss.com/en/news?page=5",
+        "https://www.suss.com/en/news?page=4"
       ],
       "credibility": "A",
-      "discovered": 6,
+      "discovered": 9,
       "eligible": 0,
       "enabled": true,
       "errorReason": null,
       "errors": [],
-      "fetched": 6,
+      "fetched": 9,
       "id": "semi-official-01c8736564fa2d",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T10:05:22.587517+00:00",
+      "lastCheckedAt": "2026-12-23T22:04:26.806937+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -68354,7 +68737,7 @@
       "fetched": 0,
       "id": "semi-newsletter-a72af740e4e104",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-23T14:02:44.361970+00:00",
+      "lastCheckedAt": "2026-12-23T22:04:32.339511+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -69121,6 +69504,6 @@
       "verificationUrl": "https://lightmatter.co/"
     }
   ],
-  "updatedAt": "2026-12-23T14:08:05.200523+00:00",
+  "updatedAt": "2026-12-23T23:00:11.688141+00:00",
   "windowDays": 7
 }
