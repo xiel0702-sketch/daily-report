@@ -138868,6 +138868,23 @@ window.FINANCING_COMPANY_PROFILES = {
   },
   "通业科技": {
     "description": "通业科技是一家轨道交通用电力设备生产制造商，致力于机车车辆、城轨、地铁上的电力、电子和网络控制类产品的研发与生产。通过不断自主创新，形成了电源、网络控制两大类产品类别，产品涉及电源系统、控制监控系统TCMS、控制设备、测试设备、传感器、电连接器等,运用于电力机车、内燃机车和地铁等车辆上。",
+    "valuation": {
+      "amountCny": 2859364380,
+      "text": "约 28.59 亿元人民币",
+      "asOf": "",
+      "basis": "烯牛数据估值字段参考；未提供估值日期及投前/投后口径，不代表本次融资估值"
+    },
+    "website": "http://www.sz-tongye.com.cn",
+    "firmName": "深圳通业科技股份有限公司",
+    "foundedAt": "2000-12-29",
+    "fetchedAt": "2026-12-27T07:31:02+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
     "products": [],
     "competitors": [
       {
@@ -138922,39 +138939,15 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": {
-      "amountCny": 2859364380,
-      "text": "约 28.59 亿元人民币",
-      "asOf": "",
-      "basis": "烯牛数据估值字段参考；未提供估值日期及投前/投后口径，不代表本次融资估值"
-    },
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-27T07:31:02+08:00",
     "fundingDate": "2026-12-24",
     "fundingEventId": 1070396,
-    "website": "http://www.sz-tongye.com.cn",
-    "firmName": "深圳通业科技股份有限公司",
-    "foundedAt": "2000-12-29",
-    "fetchedAt": "2026-12-27T07:31:02+08:00",
-    "sources": [
-      {
-        "name": "烯牛数据 · 公司资料与融资事件",
-        "url": "https://vip.xiniudata.com"
-      }
-    ],
-    "status": "available",
-    "marketFetchedAt": "2026-12-27T07:31:02+08:00"
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
   },
   "鹏博辉电子": {
     "description": "鹏博辉电子是有一家柔性线路板生产商，产品广泛应用于手机、笔记本电脑、平板电脑、智能穿戴、TWS耳机、游戏机、VR、智能音箱以及医疗设备。",
-    "products": [],
-    "competitors": [],
-    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-24",
-    "fundingEventId": 1070398,
     "website": "http://www.pbhfpc.com",
     "firmName": "深圳市鹏博辉电子有限公司",
     "foundedAt": "2010-07-28",
@@ -138966,10 +138959,29 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-27T07:31:02+08:00"
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-27T07:31:02+08:00",
+    "fundingDate": "2026-12-24",
+    "fundingEventId": 1070398,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
   },
   "鹏博辉": {
     "description": "鹏博辉是一家柔性线路板生产销售商，聚焦HDI 、MPI/LCP高频、Rigid-Flex等高端FPC及FPCA组件制造。",
+    "valuation": null,
+    "website": "",
+    "firmName": "九江市鹏博辉电子有限公司",
+    "foundedAt": "2018-12-06",
+    "fetchedAt": "2026-12-27T07:31:02+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
     "products": [],
     "competitors": [
       {
@@ -139024,14 +139036,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-27T07:31:02+08:00",
     "fundingDate": "2026-12-24",
     "fundingEventId": 1070399,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "晶润半导体": {
+    "description": "晶润半导体是一家半导体高纯石英制品研发生产商，聚焦半导体高纯石英制品领域，专注高端半导体高纯及超高纯石英制品研发生产，致力于提供精密石英解决方案；公司主要产品或服务包括高纯石英相关部件、电子专用材料，主要应用于半导体行业。",
+    "valuation": null,
     "website": "",
-    "firmName": "九江市鹏博辉电子有限公司",
-    "foundedAt": "2018-12-06",
+    "firmName": "沈阳晶润半导体材料有限公司",
+    "foundedAt": "2021-07-22",
     "fetchedAt": "2026-12-27T07:31:02+08:00",
     "sources": [
       {
@@ -139040,10 +139056,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-27T07:31:02+08:00"
-  },
-  "晶润半导体": {
-    "description": "晶润半导体是一家半导体高纯石英制品研发生产商，聚焦半导体高纯石英制品领域，专注高端半导体高纯及超高纯石英制品研发生产，致力于提供精密石英解决方案；公司主要产品或服务包括高纯石英相关部件、电子专用材料，主要应用于半导体行业。",
     "products": [
       {
         "name": "高纯石英相关部件",
@@ -139109,34 +139121,15 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-27T07:31:02+08:00",
     "fundingDate": "2026-12-24",
     "fundingEventId": 1070395,
-    "website": "",
-    "firmName": "沈阳晶润半导体材料有限公司",
-    "foundedAt": "2021-07-22",
-    "fetchedAt": "2026-12-27T07:31:02+08:00",
-    "sources": [
-      {
-        "name": "烯牛数据 · 公司资料与融资事件",
-        "url": "https://vip.xiniudata.com"
-      }
-    ],
-    "status": "available",
-    "marketFetchedAt": "2026-12-27T07:31:02+08:00"
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
   },
   "TMAP Mobility": {
     "description": "TMAP Mobility是一家韩国导航平台，是韩国月活最高的导航应用，已延伸至车载软件TMAP Auto和驾驶安全保险。",
-    "products": [],
-    "competitors": [],
-    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-24",
-    "fundingEventId": 1070402,
     "website": "",
     "firmName": "TMAP Mobility",
     "foundedAt": "",
@@ -139148,18 +139141,18 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-27T07:31:02+08:00"
-  },
-  "Andrada Mining": {
-    "description": "Andrada Mining是一家锡锂钨铜钽采矿勘探服务商，主要在纳米比亚从事锡锂钨铜钽采矿勘探，资产包括Uis锡锂钽矿、正与SQM合作推进的Lithium Ridge锂锡钽项目及与BWCAM合作的Brandberg West钨锡铜项目。",
     "products": [],
     "competitors": [],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-27T07:31:02+08:00",
     "fundingDate": "2026-12-24",
-    "fundingEventId": 1070397,
+    "fundingEventId": 1070402,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "Andrada Mining": {
+    "description": "Andrada Mining是一家锡锂钨铜钽采矿勘探服务商，主要在纳米比亚从事锡锂钨铜钽采矿勘探，资产包括Uis锡锂钽矿、正与SQM合作推进的Lithium Ridge锂锡钽项目及与BWCAM合作的Brandberg West钨锡铜项目。",
+    "valuation": null,
     "website": "https://andradamining.com/",
     "firmName": "Andrada Mining",
     "foundedAt": "",
@@ -139171,10 +139164,29 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-27T07:31:02+08:00"
+    "products": [],
+    "competitors": [],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-27T07:31:02+08:00",
+    "fundingDate": "2026-12-24",
+    "fundingEventId": 1070397,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
   },
   "New Look Vision": {
     "description": "New Look Vision是一家加拿大眼镜零售商，主要经营New Look Eyewear、Vogue Optical、Greiche&Scaff和Iris等眼镜品牌，并提供太阳镜、眼镜和隐形眼镜销售服务。",
+    "valuation": null,
+    "website": "http://www.newlookvision.ca/",
+    "firmName": "New Look Vision Group",
+    "foundedAt": "1986-01-01",
+    "fetchedAt": "2026-12-27T07:31:02+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
     "products": [],
     "competitors": [
       {
@@ -139229,15 +139241,19 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-27T07:31:02+08:00",
     "fundingDate": "2026-12-24",
     "fundingEventId": 1070400,
-    "website": "http://www.newlookvision.ca/",
-    "firmName": "New Look Vision Group",
-    "foundedAt": "1986-01-01",
-    "fetchedAt": "2026-12-27T07:31:02+08:00",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "微针半导体": {
+    "description": "微针半导体是一家高端MEMS探针卡研发制造商，专注于为各类半导体器件的晶圆测试提供悬臂、垂直、MEMS探针卡，为光电、医疗、汽车、通讯等行业提供窄间距柔性薄膜探针解决方案，是国内少数具备MEMS探针卡研发、生产、销售能力的企业。",
+    "valuation": null,
+    "website": "https://www.memsflex.com/",
+    "firmName": "浙江微针半导体有限公司",
+    "foundedAt": "2021-05-27",
+    "fetchedAt": "2026-12-27T07:32:39+08:00",
     "sources": [
       {
         "name": "烯牛数据 · 公司资料与融资事件",
@@ -139245,10 +139261,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-27T07:31:02+08:00"
-  },
-  "微针半导体": {
-    "description": "微针半导体是一家高端MEMS探针卡研发制造商，专注于为各类半导体器件的晶圆测试提供悬臂、垂直、MEMS探针卡，为光电、医疗、汽车、通讯等行业提供窄间距柔性薄膜探针解决方案，是国内少数具备MEMS探针卡研发、生产、销售能力的企业。",
     "products": [],
     "competitors": [
       {
@@ -139303,16 +139315,20 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
+    "marketFetchedAt": "2026-12-27T07:32:39+08:00",
+    "fundingDate": "2026-12-25",
+    "fundingEventId": 1070403,
     "leadInvestors": [
       "湖北产融资本管理有限公司"
     ],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-25",
-    "fundingEventId": 1070403,
-    "website": "https://www.memsflex.com/",
-    "firmName": "浙江微针半导体有限公司",
-    "foundedAt": "2021-05-27",
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "杭州金松优诺电器": {
+    "description": "杭州金松优诺电器是一家家用电力器具制造商。业务涵盖环保节能冰箱、洗衣机、电扇、小家电及配套零部件等。",
+    "valuation": null,
+    "website": "http://www.hzje.cn",
+    "firmName": "杭州金松优诺电器有限公司",
+    "foundedAt": "2006-10-12",
     "fetchedAt": "2026-12-27T07:32:39+08:00",
     "sources": [
       {
@@ -139321,10 +139337,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-27T07:32:39+08:00"
-  },
-  "杭州金松优诺电器": {
-    "description": "杭州金松优诺电器是一家家用电力器具制造商。业务涵盖环保节能冰箱、洗衣机、电扇、小家电及配套零部件等。",
     "products": [],
     "competitors": [
       {
@@ -139379,15 +139391,19 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
-    "valuation": null,
-    "leadInvestors": [],
-    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "marketFetchedAt": "2026-12-27T07:32:39+08:00",
     "fundingDate": "2026-12-25",
     "fundingEventId": 1070401,
-    "website": "http://www.hzje.cn",
-    "firmName": "杭州金松优诺电器有限公司",
-    "foundedAt": "2006-10-12",
-    "fetchedAt": "2026-12-27T07:32:39+08:00",
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "宝晶新材": {
+    "description": "宝晶新材是一家导电银浆生成商。",
+    "valuation": null,
+    "website": "",
+    "firmName": "广东宝晶新材料有限公司",
+    "foundedAt": "2024-03-29",
+    "fetchedAt": "2026-12-27T07:32:50+08:00",
     "sources": [
       {
         "name": "烯牛数据 · 公司资料与融资事件",
@@ -139395,10 +139411,6 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-27T07:32:39+08:00"
-  },
-  "宝晶新材": {
-    "description": "宝晶新材是一家导电银浆生成商。",
     "products": [],
     "competitors": [
       {
@@ -139453,15 +139465,77 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "marketFetchedAt": "2026-12-27T07:32:50+08:00",
+    "fundingDate": "2026-12-26",
+    "fundingEventId": 1070394,
+    "leadInvestors": [],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示"
+  },
+  "蜻蜓翼行": {
+    "description": "蜻蜓翼行是一家倾转机翼型eVTOL研发生产商，聚焦未来空中立体交通赛道，专注于倾转机翼型eVTOL的研发、生产和销售。公司以全倾转构型eVTOL飞行器为核心业务，已完成了超过100余架的总体方案设计及飞控性能验证机的开发。其产品及解决方案在城市空中交通、应急救援、物流运输、环境监测等领域展现出巨大的潜力。",
+    "products": [],
+    "competitors": [
+      {
+        "name": "牧羽天航空",
+        "description": "电动垂直起降飞行器研发制造商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "江西凌极推进",
+        "description": "航空发动机设计研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "亿维特航空",
+        "description": "载人电动垂直起降飞行器研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "VOLANT沃兰特",
+        "description": "载人客运eVTOL航空器研发制造商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "凌极推进",
+        "description": "小型航空发动机设计研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "蓝色向量",
+        "description": "eVTOL整机与航空数字化软件研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "御风未来",
+        "description": "电动垂直起降飞行器研发销售商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "睿安飞科技",
+        "description": "eVTOL飞行汽车数字化起降站设备提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "峰飞航空",
+        "description": "自动驾驶飞行器研发制造商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "星恒长天",
+        "description": "电动垂直起降飞行器研发商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
     "valuation": null,
     "leadInvestors": [],
     "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
-    "fundingDate": "2026-12-26",
-    "fundingEventId": 1070394,
-    "website": "",
-    "firmName": "广东宝晶新材料有限公司",
-    "foundedAt": "2024-03-29",
-    "fetchedAt": "2026-12-27T07:32:50+08:00",
+    "fundingDate": "2026-12-27",
+    "fundingEventId": 1070404,
+    "website": "http://qtyxhz.com/",
+    "firmName": "蜻蜓翼行（杭州）科技有限公司",
+    "foundedAt": "2024-08-07",
+    "fetchedAt": "2026-12-28T07:30:59+08:00",
     "sources": [
       {
         "name": "烯牛数据 · 公司资料与融资事件",
@@ -139469,6 +139543,83 @@ window.FINANCING_COMPANY_PROFILES = {
       }
     ],
     "status": "available",
-    "marketFetchedAt": "2026-12-27T07:32:50+08:00"
+    "marketFetchedAt": "2026-12-28T07:30:59+08:00"
+  },
+  "Apkudo": {
+    "description": "Apkudo是一家美国用户体验洞察测试服务平台，利用人工智能增强测试软件和大容量机器人技术，为用户提供用于量化用户体验洞察的设备测试平台。",
+    "products": [],
+    "competitors": [
+      {
+        "name": "北京臻云科技",
+        "description": "云端性能测试服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "云之测",
+        "description": "移动应用云端测试服务",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "百度MTC",
+        "description": "一站式测试解决方案",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "Launchable",
+        "description": "美国软件测试服务平台",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "ProdPerfect",
+        "description": "美国自动化网络应用测试服务商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "Ultra Testing",
+        "description": "美国软件测试服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "友声科技",
+        "description": "移动互联网测试软件与测试服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "宁波比孚",
+        "description": "游戏测试服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "空心科技",
+        "description": "软件测试众包平台，一站式软件测试服务",
+        "sourceUrl": "https://vip.xiniudata.com"
+      },
+      {
+        "name": "TestBird",
+        "description": "移动应用质量管理服务提供商",
+        "sourceUrl": "https://vip.xiniudata.com"
+      }
+    ],
+    "competitorBasis": "烯牛数据竞品参考；按数据库关联列示，未经独立竞争关系核验",
+    "valuation": null,
+    "leadInvestors": [
+      "Grotech Ventures",
+      "MUFG三菱日联"
+    ],
+    "leadInvestorBasis": "仅按本次融资事件原文明确标注的领投角色列示",
+    "fundingDate": "2026-12-27",
+    "fundingEventId": 1070405,
+    "website": "http://apkudo.com",
+    "firmName": "Apkudo, Inc.",
+    "foundedAt": "2011-01-01",
+    "fetchedAt": "2026-12-28T07:30:59+08:00",
+    "sources": [
+      {
+        "name": "烯牛数据 · 公司资料与融资事件",
+        "url": "https://vip.xiniudata.com"
+      }
+    ],
+    "status": "available",
+    "marketFetchedAt": "2026-12-28T07:30:59+08:00"
   }
 };
