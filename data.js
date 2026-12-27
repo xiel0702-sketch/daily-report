@@ -1,6 +1,15 @@
 // 投研日报数据
 const REPORT_DATA = [
-  {"date":"2026-12-26","coverage":"2026-12-25","file":"reports/2026-12-26.md"},
+  {
+    "date": "2026-12-27",
+    "coverage": "2026-12-26",
+    "file": "reports/2026-12-27.md"
+  },
+  {
+    "date": "2026-12-26",
+    "coverage": "2026-12-25",
+    "file": "reports/2026-12-26.md"
+  },
   {
     "date": "2026-12-26",
     "coverage": "2026-12-25",
