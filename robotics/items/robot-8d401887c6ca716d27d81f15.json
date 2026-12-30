@@ -1,0 +1,915 @@
+{
+  "articleBody": "Key takeaways: ISO 10218:2025 is the first major revision of the industrial robot safety standard since 2011. It moves most of ISO/TS 15066 into Part 2, splits robots into Class I and Class II, makes cybersecurity part of safety and sets detailed rules for end effectors. New and modified robot cells should be reviewed against it.\n\nISO 10218:2025 refers to the February 2025 editions of ISO 10218-1 and ISO 10218-2, the international safety standards for industrial robots and their applications. This guide is written for integrators, manufacturing engineers and HSE managers who are updating risk assessments for robot cells. It does not reproduce the standard, and it replaces neither the standard itself nor a risk assessment carried out by qualified people. For the fundamentals of collaborative operation, start with this robot safety guide.\n\nISO 10218:2025 at a Glance\n\nISO 10218:2025 groups the third edition of Part 1 and the second edition of Part 2, both published by ISO in February 2025. Together they replace the 2011 editions, absorb most of ISO/TS 15066 and shift the focus from the robot alone to the complete robot application, including its tooling, workpieces, software and surrounding equipment.\n\nThe main changes, as summarized in a comparative review of the 2011 and 2025 editions, are:\n\nRequirements for collaborative applications now sit in Part 2, including body-region limits (Annex M) and a contact measurement method (Annex N).\n\nCollaborative requirements now apply to the application rather than to the robot arm, because safety belongs to the whole application.\n\nRobots are classified as Class I or Class II, with different functional safety requirements.\n\nSafety functions are listed in normative annexes with their required performance.\n\nCybersecurity becomes a safety requirement in both parts.\n\nEnd effectors receive dedicated design and hazard requirements.\n\nPart 1 vs Part 2: Who Is Responsible for What?\n\nISO 10218-1:2025 sets requirements for robot manufacturers and treats the robot as partly completed machinery. ISO 10218-2:2025 addresses integrators and covers the complete application: robot, end effector, workpiece, task program and peripheral equipment. Users rely on both, and the integrator's risk assessment, carried out according to ISO 12100, ties them together.\n\nISO 10218-1:2025\n\nISO 10218-2:2025\n\nMain audience\n\nRobot manufacturers\n\nIntegrators and users of robot cells\n\nScope\n\nThe industrial robot as partly completed machinery\n\nRobot applications and robot cells\n\nKey additions\n\nRobot classes, safety functions by class, cybersecurity, safety parameter protection\n\nCollaborative applications, end-effector rules, contact measurement, manual loading stations, cybersecurity\n\nWhat Happened to ISO/TS 15066?\n\nISO/TS 15066 has been largely absorbed into ISO 10218-2:2025. Its contact definitions, collaborative methods, body-region force and pressure limits and measurement method now sit in the standard itself, so new collaborative applications are designed and validated against ISO 10218-2:2025 rather than against the 2016 technical specification.\n\nIn practice, ISO/TS 15066 is replaced by specific parts of the new standard. Power and force limiting is detailed in a dedicated clause, the pain-threshold tables for 29 body regions become informative Annex M, and the measurement procedure becomes Annex N. The formulas for speed and separation monitoring move to a normative annex, which makes them binding.\n\nThe Hand-E compliance test results illustrate the shift: the 140 N quasi-static limit for hands and fingers, once read in the technical specification, is now found in Annex M. To understand the 2016 approach, read ISO/TS 15066 explained and this ISO/TS 15066 summary.\n\nThe New Robot Classes (Class I and Class II)\n\nISO 10218-1:2025 sorts robots into two classes. A Class I robot has a manipulator mass of 10 kg or less, a maximum tool speed of 250 mm/s or less and a maximum force of 50 N or less, measured with a normative test method. Every other robot is Class II, which covers most arms used in production cells.\n\nThe class is determined by the robot's maximum capability, without relying on its safety functions, according to an analysis presented at ESREL 2025. It matters because the required performance of safety functions depends on it: the normative tables set a required performance level for each safety function, and Class I robots can meet less demanding levels than Class II robots.Whatever the class, the integrator still carries out a risk assessment of the application.\n\nFunctional Safety: Required, Optional and Conditional Safety Functions\n\nThe 2025 editions list safety functions in normative tables that state which ones are required, which are optional and which depend on the risk assessment, each with its triggering event and expected result. Requirements now reference ISO 13849-1:2023 and IEC 62061:2021 instead of the 2006 and 2005 editions.\n\nSeveral functions are now explicitly codified:\n\nStart and restart interlock, with defined reset logic.\n\nMonitored standstill, stopping time limiting and stopping distance limiting.\n\nSpeed limit monitoring, including reduced speed of 250 mm/s or less.\n\nSoftware and dynamic limits, which replace \"safety-rated soft axis and space limiting\".\n\nSafety parameters must be protected, for example with checksums, and safety communication must resist data corruption and delays. Manufacturers must also document each safety function with its performance level, inputs, outputs and response time, which gives integrators the data they need to validate the cell.\n\nEnd Effectors and Grippers: What Integrators Must Now Validate\n\nISO 10218-2:2025 treats the end effector as a risk source in its own right. Integrators assess its shape, edges and surfaces, its gripping and holding forces, its behavior during a power loss and any tool changer, and in power and force limited applications they verify contact forces and pressures against the body-region limits of Annex M.\n\nThe standard adds a hazard table dedicated to end effectors and an informative annex on their design.\n\nThe grip forces of the Hand-E gripper were tested with the Annex N method. With standard overmolded fingers, the measured quasi-static grip force stays below the 140 N limit for hands and fingers, so the Hand-E can be used in a power and force limited application; the result applies only to the tested configuration with default fingers. Custom fingertips, higher force settings or sharp workpieces call for new measurements.\n\nWhen you review adaptive grippers for a collaborative application, check:\n\nThe force setting against the Annex M limit of every body region the fingers can reach.\n\nFinger and fingertip geometry, including edges and pinch points.\n\nHow the part is held during an emergency stop or power loss.\n\nThe declared payload and tool center point (TCP), gripper and part included.\n\nSelecting a gripper for a new collaborative application? Start with models whose test method and results are published, then confirm them with measurements in your own application.\n\nCybersecurity Becomes a Safety Requirement\n\nBoth parts of the 2025 standard now require a cyber threat assessment, because unauthorized access to a robot controller can disable safety functions or trigger unexpected motion. Where the assessment identifies a risk, measures such as secured interfaces, user authentication and protected communication are required, and integrators document them for the user.\n\nRobot cybersecurity starts with simple measures: change default passwords, close unused ports and services, restrict who can modify the safety configuration, and control remote access, which Part 2 now addresses explicitly. Network segmentation into zones and conduits, as described in the ISA/IEC 62443 series, keeps robot cells separate from office networks.\n\nNorth America and Europe: Adoption Timeline\n\nIn North America, ANSI/A3 R15.06-2025 adopts ISO 10218-1 and -2:2025 in the United States, and CSA Z434-2026 adopts both parts in Canada with national deviations. In Europe, the Machinery Regulation (EU) 2023/1230 applies from 20 January 2027, with harmonised standards being prepared under it.\n\nRegion\n\nDocument\n\nStatus\n\nInternational\n\nISO 10218-2:2025 and ISO 10218-1:2025\n\nPublished in February 2025\n\nUnited States\n\nANSI/A3 R15.06-2025\n\nParts 1 and 2 published in September 2025; Part 3, for users of robot cells, added later in 2025\n\nCanada\n\nCSA Z434-2026\n\nPublished; adopts both parts with Canadian deviations\n\nEuropean Union\n\nRegulation (EU) 2023/1230\n\nApplies from 20 January 2027; check the Official Journal for the EN ISO 10218 edition cited as harmonised\n\nOther regions\n\nNational adoptions\n\nMany countries adopt ISO 10218 directly or through national editions; check the national standards body\n\nChecklist: What to Review in Your Existing Robot Cells\n\nUse the 2025 editions as a review grid for every robot cell you build or modify. Start with the risk assessment, then work through the robot's class and safety data, the end effector, collaborative limits, cybersecurity and the instructions for use, and record each change.\n\nUpdate the risk assessment according to ISO 12100, covering every life cycle task the standard lists, with the help of this guide on how to perform a robot risk assessment and this risk assessment template.\n\nConfirm the robot class and the safety function data (PL, SIL, response times) in the manufacturer's documentation.\n\nReview each end effector: geometry, grip force, behavior on power loss and tool changers.\n\nFor power and force limited applications, measure contact forces and pressures with the Annex N method and compare them with Annex M.\n\nFor speed and separation monitoring, recalculate separation distances with the normative formulas.\n\nRun a cyber threat assessment covering passwords, ports, remote access and safety parameter checksums.\n\nUpdate the instructions for use and operator training. For palletizing Workcells, this end of line automation guide lists the stations to cover, and this guide on how to program a robot explains why the safety configuration comes before any motion is taught.\n\nTurning ISO 10218:2025 Into Your Next Cell Review\n\nISO 10218:2025 rewards integrators who document their choices: a robot class, safety function data, measured contact forces and cybersecurity measures recorded in one file make validation faster and audits easier. To select components for a collaborative application, talk to an automation expert.\n\nFAQ\n\nIs ISO/TS 15066 still valid now that ISO 10218:2025 is published?\n\nMost requirements of ISO/TS 15066 have been incorporated into Part 2 of ISO 10218:2025, so new collaborative applications should be designed and validated against the standard itself. The 2016 technical specification remains useful background for understanding the approach, but its body-region limits now sit in informative Annex M and its measurement method in Annex N. Although Annex M is informative, it has become the industry benchmark for validating power and force limited applications.\n\nDo existing cells need to be re-certified?\n\nStandards are generally not retroactive, so a cell built under the 2011 editions does not automatically need re-certification. Local regulations decide what applies to equipment already in service. A substantial modification, a new application or a periodic risk assessment review is the right time to apply the 2025 editions, and your local authority or notified body can confirm what your jurisdiction requires for existing cells today.\n\nWhere can I buy ISO 10218:2025?\n\nBoth parts are sold by ISO and by official national standards bodies. In the United States, the ANSI webstore sells the ISO editions, and A3 sells ANSI/A3 R15.06-2025, which adds a third part for users of robot cells. In Canada, CSA Group sells CSA Z434-2026. The documents are copyrighted and are not freely available as PDFs, so be wary of free downloads that circulate online.\n\nWhy does ISO 10218:2025 focus on the application rather than the robot?\n\nBecause safety depends on the whole application: the arm, the end effector, the workpiece, the task and the layout. The 2025 editions therefore speak of collaborative applications and collaborative tasks. As Todd Dickey, chair of the R15.06 Drafting Subcommittee, put it to A3, what matters are robots that use collaborative technologies, assessed in the context of their application.",
+  "articleBodyZh": "要点：ISO 10218:2025 是自 2011 年以来工业机器人安全标准的首次重大修订。它将 ISO/TS 15066 的大部分内容移入第 2 部分，将机器人分为 I 类和 II 类，将网络安全纳入安全要求，并为末端执行器制定了详细规则。新建和改造的机器人单元应依据该标准进行审查。\n\nISO 10218:2025 指 ISO 10218-1 和 ISO 10218-2 的 2025 年 2 月版，即工业机器人及其应用的国际安全标准。本指南面向正在更新机器人单元风险评估的系统集成商、制造工程师和 HSE 经理。本指南不复制标准内容，也不能替代标准本身或由合格人员开展的风险评估。关于协作操作的基础知识，请先阅读本机器人安全指南。\n\nISO 10218:2025 概览\n\nISO 10218:2025 汇集了第 1 部分第三版和第 2 部分第二版，两者均由 ISO 于 2025 年 2 月发布。它们共同取代 2011 年版，吸收了 ISO/TS 15066 的大部分内容，并将关注重点从机器人本身转向完整的机器人应用，包括其工具、工件、软件和周边设备。\n\n根据对 2011 年版和 2025 年版的比较综述，主要变化如下：\n\n协作应用的要求现位于第 2 部分，包括身体区域限值（附录 M）和接触测量方法（附录 N）。\n\n协作要求现适用于应用而非机器人手臂，因为安全属于整个应用。\n\n机器人分为 I 类和 II 类，具有不同的功能安全要求。\n\n安全功能列于规范性附录中，并规定了其所需性能。\n\n网络安全在两个部分中均成为安全要求。\n\n末端执行器有了专门的设计和危险要求。\n\n第 1 部分与第 2 部分：各自负责什么？\n\nISO 10218-1:2025 规定了机器人制造商的要求，并将机器人视为部分完成的机械。ISO 10218-2:2025 面向系统集成商，涵盖完整应用：机器人、末端执行器、工件、任务程序和周边设备。用户需同时依据两者，而集成商根据 ISO 12100 开展的风险评估将两者联系起来。\n\n | ISO 10218-1:2025 | ISO 10218-2:2025\n\n主要受众 | 机器人制造商 | 机器人工作单元的集成商和用户\n\n范围 | 作为部分完成机械的工业机器人 | 机器人应用和机器人工作单元\n\n主要新增内容 | 机器人分类、按分类划分的安全功能、网络安全、安全参数保护 | 协作应用、末端执行器规则、接触测量、手动上料站、网络安全\n\nISO/TS 15066 何去何从？\n\nISO/TS 15066 的大部分内容已被纳入 ISO 10218-2:2025。其接触定义、协作方法、身体区域力和压力限值以及测量方法现均位于标准本身之中，因此新的协作应用应依据 ISO 10218-2:2025 而非 2016 年技术规范进行设计和验证。\n\n在实践中，ISO/TS 15066 被新标准的具体部分所取代。功率和力限制在专门条款中详细规定，29 个身体区域的疼痛阈值表成为资料性附录 M，测量程序成为附录 N。速度和分离监控的公式移入规范性附录，从而具有约束力。\n\nHand-E 合规测试结果说明了这一转变：手和手指的 140 N 准静态限值过去需在技术规范中查阅，现在则位于附录 M 中。要了解 2016 年的方法，请阅读 ISO/TS 15066 解读和本 ISO/TS 15066 摘要。\n\n新的机器人分类（I 类和 II 类）\n\nISO 10218-1:2025 将机器人分为两类。I 类机器人的机械臂质量为 10 kg 或以下，最大工具速度为 250 mm/s 或以下，最大力为 50 N 或以下，均按规范性测试方法测量。其他所有机器人均为 II 类，涵盖生产单元中使用的大多数机械臂。\n\n根据在 ESREL 2025 上展示的一项分析，类别由机器人的最大能力决定，而不依赖其安全功能。这一点很重要，因为安全功能所需的性能水平取决于它：规范性表格为每项安全功能设定了所需的性能等级，而 Class I 机器人可以满足比 Class II 机器人要求更低的等级。无论属于哪个类别，集成商仍需对应用进行风险评估。\n\n功能安全：必需、可选和条件性安全功能\n\n2025 版在规范性表格中列出了安全功能，说明哪些是必需的、哪些是可选的、哪些取决于风险评估，并给出每项功能的触发事件和预期结果。要求现在引用 ISO 13849-1:2023 和 IEC 62061:2021，而不是 2006 版和 2005 版。\n\n若干功能现已明确编入标准：\n\n启动和重启联锁，并定义了复位逻辑。\n\n受监控的静止状态、停止时间限制和停止距离限制。\n\n速度限制监控，包括 250 mm/s 或更低的降速。\n\n软件限制和动态限制，取代了“安全额定软轴和空间限制”。\n\n安全参数必须受到保护，例如使用校验和，安全通信必须能够抵御数据损坏和延迟。制造商还必须记录每项安全功能及其性能等级、输入、输出和响应时间，这为集成商提供了验证单元所需的数据。\n\n末端执行器和夹爪：集成商现在必须验证的内容\n\nISO 10218-2:2025 将末端执行器本身视为一种风险源。集成商评估其形状、边缘和表面、夹持力和保持力、断电时的行为以及任何工具快换装置，并且在功率和力限制应用中，他们依据附录 M 的身体部位限值验证接触力和压力。\n\n该标准新增了专门针对末端执行器的危险表，以及关于其设计的信息性附录。\n\nHand-E 夹爪的夹持力采用附录 N 的方法进行了测试。使用标准包胶手指时，测得的准静态夹持力保持在手和手指 140 N 限值以下，因此 Hand-E 可用于功率和力限制应用；该结果仅适用于使用默认手指的受测配置。定制指尖、更高的力设置或尖锐工件需要重新测量。\n\n在为协作应用审查自适应夹爪时，请检查：\n\n力设置与手指可触及的每个身体部位的附录 M 限值是否相符。\n\n手指和指尖的几何形状，包括边缘和夹点。\n\n在紧急停止或断电期间工件如何被保持。\n\n声明的有效载荷和工具中心点（TCP），包括夹爪和工件。\n\n正在为新的协作应用选择夹爪？从测试方法和结果已公开的型号开始，然后在您自己的应用中进行测量确认。\n\n网络安全成为安全要求\n\n2025 版标准的两个部分现在都要求进行网络威胁评估，因为未经授权访问机器人控制器可能会禁用安全功能或触发意外运动。如果评估识别出风险，则需要采取安全接口、用户身份验证和受保护通信等措施，集成商需为用户记录这些措施。\n\n机器人网络安全从简单措施开始：更改默认密码、关闭未使用的端口和服务、限制谁可以修改安全配置，以及控制远程访问，第 2 部分现在明确涉及这一点。按照 ISA/IEC 62443 系列所述，将网络划分为区域和管道，可使机器人单元与办公网络隔离。\n\n北美和欧洲：采用时间表\n\n在北美，ANSI/A3 R15.06-2025在美国采用ISO 10218-1和-2:2025，CSA Z434-2026在加拿大采用这两个部分并带有国家偏差。在欧洲，机械法规(EU) 2023/1230自2027年1月20日起适用，其协调标准正在制定中。\n\n地区 | 文件 | 状态\n\n国际 | ISO 10218-2:2025 和 ISO 10218-1:2025 | 2025年2月发布\n\n美国 | ANSI/A3 R15.06-2025 | 第1部分和第2部分于2025年9月发布；面向机器人工作单元用户的第3部分于2025年晚些时候增补\n\n加拿大 | CSA Z434-2026 | 已发布；采用两部分并附加拿大偏差\n\n欧盟 | Regulation (EU) 2023/1230 | 自2027年1月20日起适用；请查阅《官方公报》以确认被引用为协调标准的 EN ISO 10218 版本\n\n其他地区 | 国家采用版本 | 许多国家直接采用 ISO 10218 或通过国家版本采用；请咨询国家标准化机构\n\n检查清单：在现有机器人单元中应审查哪些内容\n\n将2025版作为审查框架，用于你构建或改造的每个机器人单元。从风险评估开始，然后依次审查机器人的类别和安全数据、末端执行器、协作限制、网络安全和使用说明，并记录每项变更。\n\n根据ISO 12100更新风险评估，借助本机器人风险评估指南和本风险评估模板，覆盖标准列出的每项生命周期任务。\n\n确认制造商文档中的机器人类别和安全功能数据（PL、SIL、响应时间）。\n\n审查每个末端执行器：几何形状、夹持力、断电时的行为以及工具快换装置。\n\n对于功率和力限制应用，使用附录N的方法测量接触力和压力，并与附录M进行比较。\n\n对于速度和分离监控，使用规范性公式重新计算分离距离。\n\n开展网络威胁评估，涵盖密码、端口、远程访问和安全参数校验和。\n\n更新使用说明和操作员培训。对于码垛工作单元，本产线末端自动化指南列出了需要覆盖的工位，而本机器人编程指南解释了为什么安全配置要先于任何运动示教。\n\n将ISO 10218:2025转化为你的下一次单元审查\n\nISO 10218:2025奖励那些记录其选择的集成商：将机器人类别、安全功能数据、实测接触力和网络安全措施记录在一个文件中，可使验证更快、审计更容易。要为协作应用选择组件，请咨询自动化专家。\n\n常见问题\n\nISO 10218:2025发布后，ISO/TS 15066是否仍然有效？\n\nISO/TS 15066的大部分要求已纳入ISO 10218:2025第2部分，因此新的协作应用应依据该标准本身进行设计和验证。2016年技术规范作为理解该方法的背景资料仍然有用，但其身体区域限值现在位于资料性附录M中，测量方法位于附录N中。尽管附录M是资料性的，但它已成为验证功率和力限制应用的行业基准。\n\n现有单元需要重新认证吗？\n\n标准通常不具追溯力，因此依据2011版构建的单元不会自动需要重新认证。当地法规决定适用于已在役设备的要求。重大改造、新应用或定期风险评估审查是应用2025版的合适时机，当地主管机构或公告机构可以确认你所在司法管辖区目前对现有单元的要求。\n\n在哪里可以购买ISO 10218:2025？\n\n这两个部分由ISO和官方国家标准机构销售。在美国，ANSI网上商店销售ISO版本，A3销售ANSI/A3 R15.06-2025，该标准增加了面向机器人单元用户的第三部分。在加拿大，CSA Group销售CSA Z434-2026。这些文件受版权保护，不提供免费PDF，因此要警惕网上流传的免费下载。\n\n为什么ISO 10218:2025关注应用而非机器人？\n\n因为安全取决于整个应用：机械臂、末端执行器、工件、任务和布局。因此2025版使用协作应用和协作任务的说法。正如R15.06起草分委员会主席Todd Dickey对A3所说，重要的是使用协作技术的机器人，并在其应用背景下进行评估。",
+  "articleContent": {
+    "languages": {
+      "original": {
+        "blocks": [
+          {
+            "text": "Key takeaways: ISO 10218:2025 is the first major revision of the industrial robot safety standard since 2011. It moves most of ISO/TS 15066 into Part 2, splits robots into Class I and Class II, makes cybersecurity part of safety and sets detailed rules for end effectors. New and modified robot cells should be reviewed against it.",
+            "type": "paragraph"
+          },
+          {
+            "text": "ISO 10218:2025 refers to the February 2025 editions of ISO 10218-1 and ISO 10218-2, the international safety standards for industrial robots and their applications. This guide is written for integrators, manufacturing engineers and HSE managers who are updating risk assessments for robot cells. It does not reproduce the standard, and it replaces neither the standard itself nor a risk assessment carried out by qualified people. For the fundamentals of collaborative operation, start with this robot safety guide.",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "ISO 10218:2025 at a Glance",
+            "type": "heading"
+          },
+          {
+            "text": "ISO 10218:2025 groups the third edition of Part 1 and the second edition of Part 2, both published by ISO in February 2025. Together they replace the 2011 editions, absorb most of ISO/TS 15066 and shift the focus from the robot alone to the complete robot application, including its tooling, workpieces, software and surrounding equipment.",
+            "type": "paragraph"
+          },
+          {
+            "text": "The main changes, as summarized in a comparative review of the 2011 and 2025 editions, are:",
+            "type": "paragraph"
+          },
+          {
+            "items": [
+              "Requirements for collaborative applications now sit in Part 2, including body-region limits (Annex M) and a contact measurement method (Annex N).",
+              "Collaborative requirements now apply to the application rather than to the robot arm, because safety belongs to the whole application.",
+              "Robots are classified as Class I or Class II, with different functional safety requirements.",
+              "Safety functions are listed in normative annexes with their required performance.",
+              "Cybersecurity becomes a safety requirement in both parts.",
+              "End effectors receive dedicated design and hazard requirements."
+            ],
+            "ordered": false,
+            "type": "list"
+          },
+          {
+            "level": 2,
+            "text": "Part 1 vs Part 2: Who Is Responsible for What?",
+            "type": "heading"
+          },
+          {
+            "text": "ISO 10218-1:2025 sets requirements for robot manufacturers and treats the robot as partly completed machinery. ISO 10218-2:2025 addresses integrators and covers the complete application: robot, end effector, workpiece, task program and peripheral equipment. Users rely on both, and the integrator's risk assessment, carried out according to ISO 12100, ties them together.",
+            "type": "paragraph"
+          },
+          {
+            "header": false,
+            "rows": [
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": ""
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "ISO 10218-1:2025"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "ISO 10218-2:2025"
+                }
+              ],
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Main audience"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Robot manufacturers"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Integrators and users of robot cells"
+                }
+              ],
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Scope"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "The industrial robot as partly completed machinery"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Robot applications and robot cells"
+                }
+              ],
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Key additions"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Robot classes, safety functions by class, cybersecurity, safety parameter protection"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Collaborative applications, end-effector rules, contact measurement, manual loading stations, cybersecurity"
+                }
+              ]
+            ],
+            "type": "table"
+          },
+          {
+            "level": 2,
+            "text": "What Happened to ISO/TS 15066?",
+            "type": "heading"
+          },
+          {
+            "text": "ISO/TS 15066 has been largely absorbed into ISO 10218-2:2025. Its contact definitions, collaborative methods, body-region force and pressure limits and measurement method now sit in the standard itself, so new collaborative applications are designed and validated against ISO 10218-2:2025 rather than against the 2016 technical specification.",
+            "type": "paragraph"
+          },
+          {
+            "text": "In practice, ISO/TS 15066 is replaced by specific parts of the new standard. Power and force limiting is detailed in a dedicated clause, the pain-threshold tables for 29 body regions become informative Annex M, and the measurement procedure becomes Annex N. The formulas for speed and separation monitoring move to a normative annex, which makes them binding.",
+            "type": "paragraph"
+          },
+          {
+            "text": "The Hand-E compliance test results illustrate the shift: the 140 N quasi-static limit for hands and fingers, once read in the technical specification, is now found in Annex M. To understand the 2016 approach, read ISO/TS 15066 explained and this ISO/TS 15066 summary.",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "The New Robot Classes (Class I and Class II)",
+            "type": "heading"
+          },
+          {
+            "text": "ISO 10218-1:2025 sorts robots into two classes. A Class I robot has a manipulator mass of 10 kg or less, a maximum tool speed of 250 mm/s or less and a maximum force of 50 N or less, measured with a normative test method. Every other robot is Class II, which covers most arms used in production cells.",
+            "type": "paragraph"
+          },
+          {
+            "text": "The class is determined by the robot's maximum capability, without relying on its safety functions, according to an analysis presented at ESREL 2025. It matters because the required performance of safety functions depends on it: the normative tables set a required performance level for each safety function, and Class I robots can meet less demanding levels than Class II robots.Whatever the class, the integrator still carries out a risk assessment of the application.",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "Functional Safety: Required, Optional and Conditional Safety Functions",
+            "type": "heading"
+          },
+          {
+            "text": "The 2025 editions list safety functions in normative tables that state which ones are required, which are optional and which depend on the risk assessment, each with its triggering event and expected result. Requirements now reference ISO 13849-1:2023 and IEC 62061:2021 instead of the 2006 and 2005 editions.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Several functions are now explicitly codified:",
+            "type": "paragraph"
+          },
+          {
+            "items": [
+              "Start and restart interlock, with defined reset logic.",
+              "Monitored standstill, stopping time limiting and stopping distance limiting.",
+              "Speed limit monitoring, including reduced speed of 250 mm/s or less.",
+              "Software and dynamic limits, which replace \"safety-rated soft axis and space limiting\"."
+            ],
+            "ordered": false,
+            "type": "list"
+          },
+          {
+            "text": "Safety parameters must be protected, for example with checksums, and safety communication must resist data corruption and delays. Manufacturers must also document each safety function with its performance level, inputs, outputs and response time, which gives integrators the data they need to validate the cell.",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "End Effectors and Grippers: What Integrators Must Now Validate",
+            "type": "heading"
+          },
+          {
+            "text": "ISO 10218-2:2025 treats the end effector as a risk source in its own right. Integrators assess its shape, edges and surfaces, its gripping and holding forces, its behavior during a power loss and any tool changer, and in power and force limited applications they verify contact forces and pressures against the body-region limits of Annex M.",
+            "type": "paragraph"
+          },
+          {
+            "text": "The standard adds a hazard table dedicated to end effectors and an informative annex on their design.",
+            "type": "paragraph"
+          },
+          {
+            "text": "The grip forces of the Hand-E gripper were tested with the Annex N method. With standard overmolded fingers, the measured quasi-static grip force stays below the 140 N limit for hands and fingers, so the Hand-E can be used in a power and force limited application; the result applies only to the tested configuration with default fingers. Custom fingertips, higher force settings or sharp workpieces call for new measurements.",
+            "type": "paragraph"
+          },
+          {
+            "text": "When you review adaptive grippers for a collaborative application, check:",
+            "type": "paragraph"
+          },
+          {
+            "items": [
+              "The force setting against the Annex M limit of every body region the fingers can reach.",
+              "Finger and fingertip geometry, including edges and pinch points.",
+              "How the part is held during an emergency stop or power loss.",
+              "The declared payload and tool center point (TCP), gripper and part included."
+            ],
+            "ordered": false,
+            "type": "list"
+          },
+          {
+            "text": "Selecting a gripper for a new collaborative application? Start with models whose test method and results are published, then confirm them with measurements in your own application.",
+            "type": "paragraph"
+          },
+          {
+            "alt": "Robotiq Hand-E adaptive grippers, the model tested against ISO 10218:2025 force limits for hands and fingers",
+            "caption": "",
+            "height": 602,
+            "src": "robotics/media/7da7217e8d8c49f79d1131f53324e25176d9f5a6bcd7e0d3e9af529645470cfe.webp",
+            "type": "image",
+            "width": 887
+          },
+          {
+            "level": 2,
+            "text": "Cybersecurity Becomes a Safety Requirement",
+            "type": "heading"
+          },
+          {
+            "text": "Both parts of the 2025 standard now require a cyber threat assessment, because unauthorized access to a robot controller can disable safety functions or trigger unexpected motion. Where the assessment identifies a risk, measures such as secured interfaces, user authentication and protected communication are required, and integrators document them for the user.",
+            "type": "paragraph"
+          },
+          {
+            "text": "Robot cybersecurity starts with simple measures: change default passwords, close unused ports and services, restrict who can modify the safety configuration, and control remote access, which Part 2 now addresses explicitly. Network segmentation into zones and conduits, as described in the ISA/IEC 62443 series, keeps robot cells separate from office networks.",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "North America and Europe: Adoption Timeline",
+            "type": "heading"
+          },
+          {
+            "text": "In North America, ANSI/A3 R15.06-2025 adopts ISO 10218-1 and -2:2025 in the United States, and CSA Z434-2026 adopts both parts in Canada with national deviations. In Europe, the Machinery Regulation (EU) 2023/1230 applies from 20 January 2027, with harmonised standards being prepared under it.",
+            "type": "paragraph"
+          },
+          {
+            "header": false,
+            "rows": [
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Region"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Document"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Status"
+                }
+              ],
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "International"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "ISO 10218-2:2025 and ISO 10218-1:2025"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Published in February 2025"
+                }
+              ],
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "United States"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "ANSI/A3 R15.06-2025"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Parts 1 and 2 published in September 2025; Part 3, for users of robot cells, added later in 2025"
+                }
+              ],
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Canada"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "CSA Z434-2026"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Published; adopts both parts with Canadian deviations"
+                }
+              ],
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "European Union"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Regulation (EU) 2023/1230"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Applies from 20 January 2027; check the Official Journal for the EN ISO 10218 edition cited as harmonised"
+                }
+              ],
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Other regions"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "National adoptions"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Many countries adopt ISO 10218 directly or through national editions; check the national standards body"
+                }
+              ]
+            ],
+            "type": "table"
+          },
+          {
+            "level": 2,
+            "text": "Checklist: What to Review in Your Existing Robot Cells",
+            "type": "heading"
+          },
+          {
+            "text": "Use the 2025 editions as a review grid for every robot cell you build or modify. Start with the risk assessment, then work through the robot's class and safety data, the end effector, collaborative limits, cybersecurity and the instructions for use, and record each change.",
+            "type": "paragraph"
+          },
+          {
+            "items": [
+              "Update the risk assessment according to ISO 12100, covering every life cycle task the standard lists, with the help of this guide on how to perform a robot risk assessment and this risk assessment template.",
+              "Confirm the robot class and the safety function data (PL, SIL, response times) in the manufacturer's documentation.",
+              "Review each end effector: geometry, grip force, behavior on power loss and tool changers.",
+              "For power and force limited applications, measure contact forces and pressures with the Annex N method and compare them with Annex M.",
+              "For speed and separation monitoring, recalculate separation distances with the normative formulas.",
+              "Run a cyber threat assessment covering passwords, ports, remote access and safety parameter checksums.",
+              "Update the instructions for use and operator training. For palletizing Workcells, this end of line automation guide lists the stations to cover, and this guide on how to program a robot explains why the safety configuration comes before any motion is taught."
+            ],
+            "ordered": false,
+            "type": "list"
+          },
+          {
+            "alt": "Robotiq palletizing workcell with a safety package that keeps the work area open and accessible",
+            "caption": "",
+            "height": 665,
+            "src": "robotics/media/af89aecf9cbb24230a230ffb393213ce9c1785c9e85b1811724b850a13e61677.webp",
+            "type": "image",
+            "width": 887
+          },
+          {
+            "level": 2,
+            "text": "Turning ISO 10218:2025 Into Your Next Cell Review",
+            "type": "heading"
+          },
+          {
+            "text": "ISO 10218:2025 rewards integrators who document their choices: a robot class, safety function data, measured contact forces and cybersecurity measures recorded in one file make validation faster and audits easier. To select components for a collaborative application, talk to an automation expert.",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "FAQ",
+            "type": "heading"
+          },
+          {
+            "level": 3,
+            "text": "Is ISO/TS 15066 still valid now that ISO 10218:2025 is published?",
+            "type": "heading"
+          },
+          {
+            "text": "Most requirements of ISO/TS 15066 have been incorporated into Part 2 of ISO 10218:2025, so new collaborative applications should be designed and validated against the standard itself. The 2016 technical specification remains useful background for understanding the approach, but its body-region limits now sit in informative Annex M and its measurement method in Annex N. Although Annex M is informative, it has become the industry benchmark for validating power and force limited applications.",
+            "type": "paragraph"
+          },
+          {
+            "level": 3,
+            "text": "Do existing cells need to be re-certified?",
+            "type": "heading"
+          },
+          {
+            "text": "Standards are generally not retroactive, so a cell built under the 2011 editions does not automatically need re-certification. Local regulations decide what applies to equipment already in service. A substantial modification, a new application or a periodic risk assessment review is the right time to apply the 2025 editions, and your local authority or notified body can confirm what your jurisdiction requires for existing cells today.",
+            "type": "paragraph"
+          },
+          {
+            "level": 3,
+            "text": "Where can I buy ISO 10218:2025?",
+            "type": "heading"
+          },
+          {
+            "text": "Both parts are sold by ISO and by official national standards bodies. In the United States, the ANSI webstore sells the ISO editions, and A3 sells ANSI/A3 R15.06-2025, which adds a third part for users of robot cells. In Canada, CSA Group sells CSA Z434-2026. The documents are copyrighted and are not freely available as PDFs, so be wary of free downloads that circulate online.",
+            "type": "paragraph"
+          },
+          {
+            "level": 3,
+            "text": "Why does ISO 10218:2025 focus on the application rather than the robot?",
+            "type": "heading"
+          },
+          {
+            "text": "Because safety depends on the whole application: the arm, the end effector, the workpiece, the task and the layout. The 2025 editions therefore speak of collaborative applications and collaborative tasks. As Todd Dickey, chair of the R15.06 Drafting Subcommittee, put it to A3, what matters are robots that use collaborative technologies, assessed in the context of their application.",
+            "type": "paragraph"
+          }
+        ],
+        "label": "English"
+      },
+      "zh": {
+        "blocks": [
+          {
+            "text": "要点：ISO 10218:2025 是自 2011 年以来工业机器人安全标准的首次重大修订。它将 ISO/TS 15066 的大部分内容移入第 2 部分，将机器人分为 I 类和 II 类，将网络安全纳入安全要求，并为末端执行器制定了详细规则。新建和改造的机器人单元应依据该标准进行审查。",
+            "type": "paragraph"
+          },
+          {
+            "text": "ISO 10218:2025 指 ISO 10218-1 和 ISO 10218-2 的 2025 年 2 月版，即工业机器人及其应用的国际安全标准。本指南面向正在更新机器人单元风险评估的系统集成商、制造工程师和 HSE 经理。本指南不复制标准内容，也不能替代标准本身或由合格人员开展的风险评估。关于协作操作的基础知识，请先阅读本机器人安全指南。",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "ISO 10218:2025 概览",
+            "type": "heading"
+          },
+          {
+            "text": "ISO 10218:2025 汇集了第 1 部分第三版和第 2 部分第二版，两者均由 ISO 于 2025 年 2 月发布。它们共同取代 2011 年版，吸收了 ISO/TS 15066 的大部分内容，并将关注重点从机器人本身转向完整的机器人应用，包括其工具、工件、软件和周边设备。",
+            "type": "paragraph"
+          },
+          {
+            "text": "根据对 2011 年版和 2025 年版的比较综述，主要变化如下：",
+            "type": "paragraph"
+          },
+          {
+            "items": [
+              "协作应用的要求现位于第 2 部分，包括身体区域限值（附录 M）和接触测量方法（附录 N）。",
+              "协作要求现适用于应用而非机器人手臂，因为安全属于整个应用。",
+              "机器人分为 I 类和 II 类，具有不同的功能安全要求。",
+              "安全功能列于规范性附录中，并规定了其所需性能。",
+              "网络安全在两个部分中均成为安全要求。",
+              "末端执行器有了专门的设计和危险要求。"
+            ],
+            "ordered": false,
+            "type": "list"
+          },
+          {
+            "level": 2,
+            "text": "第 1 部分与第 2 部分：各自负责什么？",
+            "type": "heading"
+          },
+          {
+            "text": "ISO 10218-1:2025 规定了机器人制造商的要求，并将机器人视为部分完成的机械。ISO 10218-2:2025 面向系统集成商，涵盖完整应用：机器人、末端执行器、工件、任务程序和周边设备。用户需同时依据两者，而集成商根据 ISO 12100 开展的风险评估将两者联系起来。",
+            "type": "paragraph"
+          },
+          {
+            "header": false,
+            "rows": [
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": ""
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "ISO 10218-1:2025"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "ISO 10218-2:2025"
+                }
+              ],
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "主要受众"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "机器人制造商"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "机器人工作单元的集成商和用户"
+                }
+              ],
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "范围"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "作为部分完成机械的工业机器人"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "机器人应用和机器人工作单元"
+                }
+              ],
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "主要新增内容"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "机器人分类、按分类划分的安全功能、网络安全、安全参数保护"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "协作应用、末端执行器规则、接触测量、手动上料站、网络安全"
+                }
+              ]
+            ],
+            "type": "table"
+          },
+          {
+            "level": 2,
+            "text": "ISO/TS 15066 何去何从？",
+            "type": "heading"
+          },
+          {
+            "text": "ISO/TS 15066 的大部分内容已被纳入 ISO 10218-2:2025。其接触定义、协作方法、身体区域力和压力限值以及测量方法现均位于标准本身之中，因此新的协作应用应依据 ISO 10218-2:2025 而非 2016 年技术规范进行设计和验证。",
+            "type": "paragraph"
+          },
+          {
+            "text": "在实践中，ISO/TS 15066 被新标准的具体部分所取代。功率和力限制在专门条款中详细规定，29 个身体区域的疼痛阈值表成为资料性附录 M，测量程序成为附录 N。速度和分离监控的公式移入规范性附录，从而具有约束力。",
+            "type": "paragraph"
+          },
+          {
+            "text": "Hand-E 合规测试结果说明了这一转变：手和手指的 140 N 准静态限值过去需在技术规范中查阅，现在则位于附录 M 中。要了解 2016 年的方法，请阅读 ISO/TS 15066 解读和本 ISO/TS 15066 摘要。",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "新的机器人分类（I 类和 II 类）",
+            "type": "heading"
+          },
+          {
+            "text": "ISO 10218-1:2025 将机器人分为两类。I 类机器人的机械臂质量为 10 kg 或以下，最大工具速度为 250 mm/s 或以下，最大力为 50 N 或以下，均按规范性测试方法测量。其他所有机器人均为 II 类，涵盖生产单元中使用的大多数机械臂。",
+            "type": "paragraph"
+          },
+          {
+            "text": "根据在 ESREL 2025 上展示的一项分析，类别由机器人的最大能力决定，而不依赖其安全功能。这一点很重要，因为安全功能所需的性能水平取决于它：规范性表格为每项安全功能设定了所需的性能等级，而 Class I 机器人可以满足比 Class II 机器人要求更低的等级。无论属于哪个类别，集成商仍需对应用进行风险评估。",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "功能安全：必需、可选和条件性安全功能",
+            "type": "heading"
+          },
+          {
+            "text": "2025 版在规范性表格中列出了安全功能，说明哪些是必需的、哪些是可选的、哪些取决于风险评估，并给出每项功能的触发事件和预期结果。要求现在引用 ISO 13849-1:2023 和 IEC 62061:2021，而不是 2006 版和 2005 版。",
+            "type": "paragraph"
+          },
+          {
+            "text": "若干功能现已明确编入标准：",
+            "type": "paragraph"
+          },
+          {
+            "items": [
+              "启动和重启联锁，并定义了复位逻辑。",
+              "受监控的静止状态、停止时间限制和停止距离限制。",
+              "速度限制监控，包括 250 mm/s 或更低的降速。",
+              "软件限制和动态限制，取代了“安全额定软轴和空间限制”。"
+            ],
+            "ordered": false,
+            "type": "list"
+          },
+          {
+            "text": "安全参数必须受到保护，例如使用校验和，安全通信必须能够抵御数据损坏和延迟。制造商还必须记录每项安全功能及其性能等级、输入、输出和响应时间，这为集成商提供了验证单元所需的数据。",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "末端执行器和夹爪：集成商现在必须验证的内容",
+            "type": "heading"
+          },
+          {
+            "text": "ISO 10218-2:2025 将末端执行器本身视为一种风险源。集成商评估其形状、边缘和表面、夹持力和保持力、断电时的行为以及任何工具快换装置，并且在功率和力限制应用中，他们依据附录 M 的身体部位限值验证接触力和压力。",
+            "type": "paragraph"
+          },
+          {
+            "text": "该标准新增了专门针对末端执行器的危险表，以及关于其设计的信息性附录。",
+            "type": "paragraph"
+          },
+          {
+            "text": "Hand-E 夹爪的夹持力采用附录 N 的方法进行了测试。使用标准包胶手指时，测得的准静态夹持力保持在手和手指 140 N 限值以下，因此 Hand-E 可用于功率和力限制应用；该结果仅适用于使用默认手指的受测配置。定制指尖、更高的力设置或尖锐工件需要重新测量。",
+            "type": "paragraph"
+          },
+          {
+            "text": "在为协作应用审查自适应夹爪时，请检查：",
+            "type": "paragraph"
+          },
+          {
+            "items": [
+              "力设置与手指可触及的每个身体部位的附录 M 限值是否相符。",
+              "手指和指尖的几何形状，包括边缘和夹点。",
+              "在紧急停止或断电期间工件如何被保持。",
+              "声明的有效载荷和工具中心点（TCP），包括夹爪和工件。"
+            ],
+            "ordered": false,
+            "type": "list"
+          },
+          {
+            "text": "正在为新的协作应用选择夹爪？从测试方法和结果已公开的型号开始，然后在您自己的应用中进行测量确认。",
+            "type": "paragraph"
+          },
+          {
+            "alt": "Robotiq Hand-E adaptive grippers, the model tested against ISO 10218:2025 force limits for hands and fingers",
+            "caption": "",
+            "height": 602,
+            "src": "robotics/media/7da7217e8d8c49f79d1131f53324e25176d9f5a6bcd7e0d3e9af529645470cfe.webp",
+            "type": "image",
+            "width": 887
+          },
+          {
+            "level": 2,
+            "text": "网络安全成为安全要求",
+            "type": "heading"
+          },
+          {
+            "text": "2025 版标准的两个部分现在都要求进行网络威胁评估，因为未经授权访问机器人控制器可能会禁用安全功能或触发意外运动。如果评估识别出风险，则需要采取安全接口、用户身份验证和受保护通信等措施，集成商需为用户记录这些措施。",
+            "type": "paragraph"
+          },
+          {
+            "text": "机器人网络安全从简单措施开始：更改默认密码、关闭未使用的端口和服务、限制谁可以修改安全配置，以及控制远程访问，第 2 部分现在明确涉及这一点。按照 ISA/IEC 62443 系列所述，将网络划分为区域和管道，可使机器人单元与办公网络隔离。",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "北美和欧洲：采用时间表",
+            "type": "heading"
+          },
+          {
+            "text": "在北美，ANSI/A3 R15.06-2025在美国采用ISO 10218-1和-2:2025，CSA Z434-2026在加拿大采用这两个部分并带有国家偏差。在欧洲，机械法规(EU) 2023/1230自2027年1月20日起适用，其协调标准正在制定中。",
+            "type": "paragraph"
+          },
+          {
+            "header": false,
+            "rows": [
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "地区"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "文件"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "状态"
+                }
+              ],
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "国际"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "ISO 10218-2:2025 和 ISO 10218-1:2025"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "2025年2月发布"
+                }
+              ],
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "美国"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "ANSI/A3 R15.06-2025"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "第1部分和第2部分于2025年9月发布；面向机器人工作单元用户的第3部分于2025年晚些时候增补"
+                }
+              ],
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "加拿大"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "CSA Z434-2026"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "已发布；采用两部分并附加拿大偏差"
+                }
+              ],
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "欧盟"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "Regulation (EU) 2023/1230"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "自2027年1月20日起适用；请查阅《官方公报》以确认被引用为协调标准的 EN ISO 10218 版本"
+                }
+              ],
+              [
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "其他地区"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "国家采用版本"
+                },
+                {
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "text": "许多国家直接采用 ISO 10218 或通过国家版本采用；请咨询国家标准化机构"
+                }
+              ]
+            ],
+            "type": "table"
+          },
+          {
+            "level": 2,
+            "text": "检查清单：在现有机器人单元中应审查哪些内容",
+            "type": "heading"
+          },
+          {
+            "text": "将2025版作为审查框架，用于你构建或改造的每个机器人单元。从风险评估开始，然后依次审查机器人的类别和安全数据、末端执行器、协作限制、网络安全和使用说明，并记录每项变更。",
+            "type": "paragraph"
+          },
+          {
+            "items": [
+              "根据ISO 12100更新风险评估，借助本机器人风险评估指南和本风险评估模板，覆盖标准列出的每项生命周期任务。",
+              "确认制造商文档中的机器人类别和安全功能数据（PL、SIL、响应时间）。",
+              "审查每个末端执行器：几何形状、夹持力、断电时的行为以及工具快换装置。",
+              "对于功率和力限制应用，使用附录N的方法测量接触力和压力，并与附录M进行比较。",
+              "对于速度和分离监控，使用规范性公式重新计算分离距离。",
+              "开展网络威胁评估，涵盖密码、端口、远程访问和安全参数校验和。",
+              "更新使用说明和操作员培训。对于码垛工作单元，本产线末端自动化指南列出了需要覆盖的工位，而本机器人编程指南解释了为什么安全配置要先于任何运动示教。"
+            ],
+            "ordered": false,
+            "type": "list"
+          },
+          {
+            "alt": "Robotiq palletizing workcell with a safety package that keeps the work area open and accessible",
+            "caption": "",
+            "height": 665,
+            "src": "robotics/media/af89aecf9cbb24230a230ffb393213ce9c1785c9e85b1811724b850a13e61677.webp",
+            "type": "image",
+            "width": 887
+          },
+          {
+            "level": 2,
+            "text": "将ISO 10218:2025转化为你的下一次单元审查",
+            "type": "heading"
+          },
+          {
+            "text": "ISO 10218:2025奖励那些记录其选择的集成商：将机器人类别、安全功能数据、实测接触力和网络安全措施记录在一个文件中，可使验证更快、审计更容易。要为协作应用选择组件，请咨询自动化专家。",
+            "type": "paragraph"
+          },
+          {
+            "level": 2,
+            "text": "常见问题",
+            "type": "heading"
+          },
+          {
+            "level": 3,
+            "text": "ISO 10218:2025发布后，ISO/TS 15066是否仍然有效？",
+            "type": "heading"
+          },
+          {
+            "text": "ISO/TS 15066的大部分要求已纳入ISO 10218:2025第2部分，因此新的协作应用应依据该标准本身进行设计和验证。2016年技术规范作为理解该方法的背景资料仍然有用，但其身体区域限值现在位于资料性附录M中，测量方法位于附录N中。尽管附录M是资料性的，但它已成为验证功率和力限制应用的行业基准。",
+            "type": "paragraph"
+          },
+          {
+            "level": 3,
+            "text": "现有单元需要重新认证吗？",
+            "type": "heading"
+          },
+          {
+            "text": "标准通常不具追溯力，因此依据2011版构建的单元不会自动需要重新认证。当地法规决定适用于已在役设备的要求。重大改造、新应用或定期风险评估审查是应用2025版的合适时机，当地主管机构或公告机构可以确认你所在司法管辖区目前对现有单元的要求。",
+            "type": "paragraph"
+          },
+          {
+            "level": 3,
+            "text": "在哪里可以购买ISO 10218:2025？",
+            "type": "heading"
+          },
+          {
+            "text": "这两个部分由ISO和官方国家标准机构销售。在美国，ANSI网上商店销售ISO版本，A3销售ANSI/A3 R15.06-2025，该标准增加了面向机器人单元用户的第三部分。在加拿大，CSA Group销售CSA Z434-2026。这些文件受版权保护，不提供免费PDF，因此要警惕网上流传的免费下载。",
+            "type": "paragraph"
+          },
+          {
+            "level": 3,
+            "text": "为什么ISO 10218:2025关注应用而非机器人？",
+            "type": "heading"
+          },
+          {
+            "text": "因为安全取决于整个应用：机械臂、末端执行器、工件、任务和布局。因此2025版使用协作应用和协作任务的说法。正如R15.06起草分委员会主席Todd Dickey对A3所说，重要的是使用协作技术的机器人，并在其应用背景下进行评估。",
+            "type": "paragraph"
+          }
+        ],
+        "label": "中文"
+      }
+    },
+    "schemaVersion": 1,
+    "sourceLanguage": "en",
+    "translationStatus": "complete",
+    "updatedAt": "2026-12-29T23:02:12.043214+00:00"
+  },
+  "axes": {
+    "ACT": 6,
+    "EVI": 7,
+    "IMP": 8,
+    "NOV": 6,
+    "REL": 7
+  },
+  "disclosureRole": "primary",
+  "eventType": "policy",
+  "evidence": [
+    {
+      "quote": "ISO 10218:2025 is the first major revision of the industrial robot safety standa",
+      "sourceURL": "https://blog.robotiq.com/iso-10218-2025"
+    }
+  ],
+  "factKey": null,
+  "fetchedAt": "2026-12-29T22:06:15.910925+00:00",
+  "id": "robot-8d401887c6ca716d27d81f15",
+  "publishedAt": "2026-12-29T14:00:00+00:00",
+  "reason": "标准正式发布并已被美加采纳，属明确机器人安全政策/标准事实，对协作机器人单元合规与集成有直接影响；但为指南性解读，非新增技术或商业落地证据。；存在待复核项",
+  "relatedSources": [],
+  "relevance": "PASS",
+  "score": 73,
+  "selected": false,
+  "sourceCredibility": "A",
+  "sourceId": "robot-robotiq",
+  "sourceMode": "SIGNAL",
+  "sourceName": "Robotiq",
+  "sourceTier": "T1",
+  "sourceType": "official",
+  "sourceURL": "https://blog.robotiq.com/iso-10218-2025",
+  "status": "review",
+  "summary": "ISO于2025年2月发布ISO 10218-1与-2第三/第二版，取代2011版并吸收ISO/TS 15066大部分内容，将协作要求移至第2部分，新增机器人I/II类分级、网络安全为安全要求及末端执行器专门规则；美国ANSI/A3 R15.06-2025与加拿大CSA Z434-2026已采纳，欧盟机械法规2027年1月20日适用。",
+  "tags": [
+    "核心零部件"
+  ],
+  "title": "ISO 10218:2025 Explained: What Changed for Collaborative Applications",
+  "verification": {
+    "contentHash": "dbd0f2fa745d4e91dd94b3b1e653dfd0c803ed1bf48c6060d3e9999b9193f36d",
+    "publisherDateVerified": true
+  }
+}
