@@ -2,15 +2,240 @@
   "complete": false,
   "counts": {
     "archived": 12,
-    "assessed": 6,
+    "assessed": 7,
     "blocked": 13,
     "cached": 35,
-    "collected": 41,
+    "collected": 42,
     "invalid": 0,
     "pending": 8
   },
   "coverageStart": "2026-10-21T16:05:00-04:00",
   "items": [
+    {
+      "articleBody": "2026-12-31\n\n3 点赞\n\n343 浏览\n\n近日，主题为“让创‘芯’相逢”的GD32生态开发者峰会在深圳举办。峰会上出现频率最高的词是“AI”，从主论坛到三个分论坛，几乎每个演讲题目里都有它。但当“AI+MCU”成为主流叙事，芯师爷更想知道：同一张牌桌上，厂商们在比什么？\n\n兆易创新的答案落在一个平台上。GD32 MCU开发平台正式发布，以自研的GD32 DevSuite为工具底座，把选型、配置、编码、编译烧录、调试、板级验证，连同模型的训练与部署，收进同一个入口。这不是又一颗主频更高的芯片，而是一次路线表态：筹码押在“让AI真正落到板上”。\n\n覆盖得宽，容易被读成“一个AI工具”。准确的说法是，平台里装了两类活：一类把代码写对、并在板子上跑通，靠GD32 DevSuite的板级闭环；一类把算法训出来、装进MCU有限的Flash和RAM，靠内置的两把工具——GD32 Embedded AutoML和GD32 Embedded AI。目标不同、卡点不同，混在一处看，看不出进展落在哪一段。\n\n先分清两件事，再谈谁离量产更近\n\n端侧AI的工具供给大致分三类。通用大模型擅长把自然语言翻译成代码，但模型不认识某一颗芯片的寄存器和外设，写出来的代码常常“看着对、烧进去跑不动”。第三方建模平台解决算法门槛，训练在PC或云上完成，看得到精度，看不到模型在MCU上占多少资源，往往训完才发现装不下。第三类是原厂自建的全栈工具，兆易走这条。\n\n兆易创新MCU事业部IoT系统高级经理李盟把这类开发的痛点归为四类：门槛高、链路断、闭环慢、知识割裂。算法工程师不懂MCU，嵌入式工程师不懂算法，链路中间换了好几手工具，出错概率层层放大。这四类痛点是共性问题，各家差异在于解决哪一段。\n\n共通的是终点：代码能不能在真实板卡上跑稳，模型能不能在真实芯片上按预期时延和内存跑起来。区别只在于谁离板子更近。这也是看兆易的参照系：不看有没有AI工具，而看每段闭环走到哪一步。\n\n代码这一段，闭环落在调试器上\n\n兆易创新MCU事业部系统软件高级经理彭潇把处境讲得很具体：写代码可能一小时，遇到复杂问题调试要一整天。AI接入后写代码的时间缩短了，那一整天还在。代码烧进芯片，LED亮没亮、电机转没转，通用模型看不见。\n\n兆易创新MCU事业部系统软件高级经理彭潇\n\nGD32 DevSuite的解法，是让AI拿到三类原本只有人在用的通道：调试器、串口通信、仪器控制，以MCP接口向AI客户端开放。现场屏幕上写着“结果由真机判定”。按彭潇演示，一句“配置一个GD32F503VGT6工程，用串口打印Hello World”，AI先查型号和外设参数，再生成有寄存器依据的工程，编译零错误零警告；预埋的非对齐数据访问错误，AI读回串口数据后定位并修复。关键不在代码生成，而在反馈回流：报错、板上异常、实测数据回到AI这一端。\n\n这种闭环难被复制，前提不是算法能力，而是对芯片底层的掌握。通用模型要服务成千上万种芯片，不可能为每一颗维护寄存器手册和勘误表；第三方平台受限于覆盖面，只能停在通用层。原厂只面对自家产品，有条件把芯片知识做成AI可调用的数据：GD32 DevSuite内置的MCU知识库收录数据手册、勘误手册、应用笔记与例程等，AI生成工程前先检索，答复附出处。这是结构性分工——Arm的CMSIS做跨芯片通用层，原厂做单芯片精确层。\n\n数据怎么用是另一个问题。GD32 DevSuite不提供大模型、不绑定AI客户端，工具本地运行，数据不拿去训练，关键操作要人工确认。兆易创新公布的数据是：社群里有超过1000个实际项目在跑，适配8种AI客户端，95%的项目走到上板闭环；新建工程从老手30分钟以上压到2分钟以内。这组数字说明，这条路已经走出了演示阶段。\n\n模型这一段，两把工具分工不同\n\n模型如何装进芯片，是另一道工序。李盟的判断是：端侧AI不是一阵风，本地、实时、低功耗三个约束叠加，答案只能是把算法跑在MCU上。而根据行业预测数据，今年端侧AI约320亿美元规模，AI+MCU年复合增速约20%，全行业出货的MCU中已有8%具备AI能力。\n\n竞争重心也在位移。过去两年比的是谁的模型更强、参数更大；在MCU这个场景里，模型再强，装不下、跑不动就没有意义。位移背后是模型的商品化：训练门槛被开源模型拉低，部署这一端要动算子和指令集，依赖原厂对自家硬件的理解。\n\n平台内置的两把工具按这个思路分工。一把是GD32 Embedded AutoML，面向“还没有模型、但有信号数据”的场景。兆易的做法是“先定资源、自动搜索、上板验证”：先告诉工具目标芯片的Flash和RAM有多少，工具只在这个预算内设计模型。不过自动化有边界，AutoML针对时间序列的信号数据，搭配EdgeAI DevBoard多模态感知开发板，一站式完成传感数据采集、清洗标注、数据集构建、自动特征工程、架构搜索、超参调优、量化压缩与工程输出，将模型生成时间最高压缩至6小时。厂商给出的数据是，手势识别这类场景过去要一个多月，现在由嵌入式工程师单人就能推进；电机故障诊断、振动异常检测、负载识别也是同类可复用的工业信号场景。\n\n另一把是GD32 Embedded AI，面向“已经有模型、要装进芯片”的场景：支持TFLite、Keras、ONNX等主流格式导入，完成算子融合、量化压缩、内存规划，再针对Arm-M、RISC-V、MVE、NPU不同硬件后端做算子定制。厂商给出的数据是，相比主流轻量推理框架节省30%内存、提升40%性能，配合硬件IP最高10倍加速。它还提供可被AI Agent调用的CLI，模型部署也能由Agent驱动，与DevSuite那端的AI通道接得上。\n\n分工在这里：没有模型的，从数据做起；已有模型的，做落地优化。名字都带“AI”、最后都要上板，实际是两个阶段的活。由此可见，模型不再是稀缺品，部署能力成了新的竞争面。李盟把这条路概括为“让不懂算法的人也能做端侧AI”，本质是把算法工程师的活交给嵌入式工程师。\n\n两段分开之后，平台形态才清楚：DevSuite是入口和中枢，选型、配置、编码、编译烧录、调试、板级验证收在这里；AutoML和Embedded AI是内置的两把工具，负责模型从数据到部署；两者共用同一套芯片知识和同一块评估板。厂商把平台定位写成“面向物理AI”：AI的判断依据来自真实硬件，不是仿真环境。\n\n这也是这次表态可被检验的地方。演示能跑通不等于量产时能跑通：代码能否由AI闭环到上板，模型能否在给定的Flash和RAM内达标，工具链升级之后原有工作流要不要重做。\n\n开发者存量这张牌，兑现还需时间\n\n工具链之外，兆易还有一张牌：开发者存量。兆易创新MCU事业部产品市场高级总监陈思伟给出的一组数字是，GD32 MCU累计出货超25亿颗，服务客户超2万家，全球开发者超10万、覆盖59个国家和地区，提供89个系列800余款型号。这些数字在AI时代的含义变了：不只是卖了多少芯片，更是一张能把工具和方案铺下去的网络。\n\n兆易创新MCU事业部产品市场高级总监陈思伟\n\n生态伙伴也在补这张网。Arm边缘AI高级市场经理杨瑞讲了CMSIS工具链与GD32的衔接；RT-Thread联合创始人、工业事业部负责人邱祎介绍，已有接近20款GD32芯片完成主线适配；LVGL创始人兼CEO Gabor Kiss-Vámosi以视频形式宣布，把GD32的2D图形加速器集成进LVGL。伙伴愿意为一家国产MCU投入适配资源，本身就是一种判断。\n\n但这些资源能不能兑现，还要看几件事：开发者愿不愿意为AI原生开发改变既有工作流，迁移成本由谁承担，开放平台能吸引多少第三方共建。陈思伟提过一个细节：有家电客户说，这个行业的客户都是话语权很强的“巨无霸”，要么卷、要么创新。\n\n回到开头那个问题：当“AI+MCU”成为标配话术，厂商在比什么？答案不是又一个更大的模型，也不是一张更长的参数表，而是把两段活都收到同一块板子上——代码从写完到上板，模型从训完到装进芯片。\n\n兆易把资源压在这一端，也把投入延伸到了源头：GD32已进入50多所高校的课程设计，连续9年赞助全国研究生电子设计大赛，今年产出300多个创新方案。学生时代养成的工具习惯，往往延续到进入产业之后。这条路能不能走通，取决于客户愿不愿意改流程、平台能开放到哪一步。\n\n来源： 芯师爷\n\n3\n\n标签：兆易创新GD32端侧AIMCUAI MCU\n\n3\n\n2027亚洲消费电子技术展(赛逸展)预订率突破70%：当“卡位战”取代“展示秀”，缺席意味着什么？",
+      "articleContent": {
+        "languages": {
+          "original": {
+            "blocks": [
+              {
+                "text": "2026-12-31\n\n3 点赞\n\n343 浏览",
+                "type": "paragraph"
+              },
+              {
+                "text": "近日，主题为“让创‘芯’相逢”的GD32生态开发者峰会在深圳举办。峰会上出现频率最高的词是“AI”，从主论坛到三个分论坛，几乎每个演讲题目里都有它。但当“AI+MCU”成为主流叙事，芯师爷更想知道：同一张牌桌上，厂商们在比什么？",
+                "type": "paragraph"
+              },
+              {
+                "alt": "",
+                "caption": "",
+                "height": 843,
+                "src": "semiconductor/media/efe59061de7295b49457beb69cd9e6cfea2dcf21b89110239810dc5acef40e03.jpg",
+                "type": "image",
+                "width": 1265
+              },
+              {
+                "text": "兆易创新的答案落在一个平台上。GD32 MCU开发平台正式发布，以自研的GD32 DevSuite为工具底座，把选型、配置、编码、编译烧录、调试、板级验证，连同模型的训练与部署，收进同一个入口。这不是又一颗主频更高的芯片，而是一次路线表态：筹码押在“让AI真正落到板上”。",
+                "type": "paragraph"
+              },
+              {
+                "text": "覆盖得宽，容易被读成“一个AI工具”。准确的说法是，平台里装了两类活：一类把代码写对、并在板子上跑通，靠GD32 DevSuite的板级闭环；一类把算法训出来、装进MCU有限的Flash和RAM，靠内置的两把工具——GD32 Embedded AutoML和GD32 Embedded AI。目标不同、卡点不同，混在一处看，看不出进展落在哪一段。",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "先分清两件事，再谈谁离量产更近",
+                "type": "heading"
+              },
+              {
+                "text": "端侧AI的工具供给大致分三类。通用大模型擅长把自然语言翻译成代码，但模型不认识某一颗芯片的寄存器和外设，写出来的代码常常“看着对、烧进去跑不动”。第三方建模平台解决算法门槛，训练在PC或云上完成，看得到精度，看不到模型在MCU上占多少资源，往往训完才发现装不下。第三类是原厂自建的全栈工具，兆易走这条。",
+                "type": "paragraph"
+              },
+              {
+                "text": "兆易创新MCU事业部IoT系统高级经理李盟把这类开发的痛点归为四类：门槛高、链路断、闭环慢、知识割裂。算法工程师不懂MCU，嵌入式工程师不懂算法，链路中间换了好几手工具，出错概率层层放大。这四类痛点是共性问题，各家差异在于解决哪一段。",
+                "type": "paragraph"
+              },
+              {
+                "text": "共通的是终点：代码能不能在真实板卡上跑稳，模型能不能在真实芯片上按预期时延和内存跑起来。区别只在于谁离板子更近。这也是看兆易的参照系：不看有没有AI工具，而看每段闭环走到哪一步。",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "代码这一段，闭环落在调试器上",
+                "type": "heading"
+              },
+              {
+                "text": "兆易创新MCU事业部系统软件高级经理彭潇把处境讲得很具体：写代码可能一小时，遇到复杂问题调试要一整天。AI接入后写代码的时间缩短了，那一整天还在。代码烧进芯片，LED亮没亮、电机转没转，通用模型看不见。",
+                "type": "paragraph"
+              },
+              {
+                "alt": "",
+                "caption": "",
+                "height": 843,
+                "src": "semiconductor/media/1c73b8338baba07269f6cc1152b6b4aaabe3e7a80d50676f8c4925ce9167dcd4.jpg",
+                "type": "image",
+                "width": 1265
+              },
+              {
+                "text": "兆易创新MCU事业部系统软件高级经理彭潇",
+                "type": "paragraph"
+              },
+              {
+                "text": "GD32 DevSuite的解法，是让AI拿到三类原本只有人在用的通道：调试器、串口通信、仪器控制，以MCP接口向AI客户端开放。现场屏幕上写着“结果由真机判定”。按彭潇演示，一句“配置一个GD32F503VGT6工程，用串口打印Hello World”，AI先查型号和外设参数，再生成有寄存器依据的工程，编译零错误零警告；预埋的非对齐数据访问错误，AI读回串口数据后定位并修复。关键不在代码生成，而在反馈回流：报错、板上异常、实测数据回到AI这一端。",
+                "type": "paragraph"
+              },
+              {
+                "text": "这种闭环难被复制，前提不是算法能力，而是对芯片底层的掌握。通用模型要服务成千上万种芯片，不可能为每一颗维护寄存器手册和勘误表；第三方平台受限于覆盖面，只能停在通用层。原厂只面对自家产品，有条件把芯片知识做成AI可调用的数据：GD32 DevSuite内置的MCU知识库收录数据手册、勘误手册、应用笔记与例程等，AI生成工程前先检索，答复附出处。这是结构性分工——Arm的CMSIS做跨芯片通用层，原厂做单芯片精确层。",
+                "type": "paragraph"
+              },
+              {
+                "text": "数据怎么用是另一个问题。GD32 DevSuite不提供大模型、不绑定AI客户端，工具本地运行，数据不拿去训练，关键操作要人工确认。兆易创新公布的数据是：社群里有超过1000个实际项目在跑，适配8种AI客户端，95%的项目走到上板闭环；新建工程从老手30分钟以上压到2分钟以内。这组数字说明，这条路已经走出了演示阶段。",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "模型这一段，两把工具分工不同",
+                "type": "heading"
+              },
+              {
+                "text": "模型如何装进芯片，是另一道工序。李盟的判断是：端侧AI不是一阵风，本地、实时、低功耗三个约束叠加，答案只能是把算法跑在MCU上。而根据行业预测数据，今年端侧AI约320亿美元规模，AI+MCU年复合增速约20%，全行业出货的MCU中已有8%具备AI能力。",
+                "type": "paragraph"
+              },
+              {
+                "text": "竞争重心也在位移。过去两年比的是谁的模型更强、参数更大；在MCU这个场景里，模型再强，装不下、跑不动就没有意义。位移背后是模型的商品化：训练门槛被开源模型拉低，部署这一端要动算子和指令集，依赖原厂对自家硬件的理解。",
+                "type": "paragraph"
+              },
+              {
+                "text": "平台内置的两把工具按这个思路分工。一把是GD32 Embedded AutoML，面向“还没有模型、但有信号数据”的场景。兆易的做法是“先定资源、自动搜索、上板验证”：先告诉工具目标芯片的Flash和RAM有多少，工具只在这个预算内设计模型。不过自动化有边界，AutoML针对时间序列的信号数据，搭配EdgeAI DevBoard多模态感知开发板，一站式完成传感数据采集、清洗标注、数据集构建、自动特征工程、架构搜索、超参调优、量化压缩与工程输出，将模型生成时间最高压缩至6小时。厂商给出的数据是，手势识别这类场景过去要一个多月，现在由嵌入式工程师单人就能推进；电机故障诊断、振动异常检测、负载识别也是同类可复用的工业信号场景。",
+                "type": "paragraph"
+              },
+              {
+                "text": "另一把是GD32 Embedded AI，面向“已经有模型、要装进芯片”的场景：支持TFLite、Keras、ONNX等主流格式导入，完成算子融合、量化压缩、内存规划，再针对Arm-M、RISC-V、MVE、NPU不同硬件后端做算子定制。厂商给出的数据是，相比主流轻量推理框架节省30%内存、提升40%性能，配合硬件IP最高10倍加速。它还提供可被AI Agent调用的CLI，模型部署也能由Agent驱动，与DevSuite那端的AI通道接得上。",
+                "type": "paragraph"
+              },
+              {
+                "text": "分工在这里：没有模型的，从数据做起；已有模型的，做落地优化。名字都带“AI”、最后都要上板，实际是两个阶段的活。由此可见，模型不再是稀缺品，部署能力成了新的竞争面。李盟把这条路概括为“让不懂算法的人也能做端侧AI”，本质是把算法工程师的活交给嵌入式工程师。",
+                "type": "paragraph"
+              },
+              {
+                "text": "两段分开之后，平台形态才清楚：DevSuite是入口和中枢，选型、配置、编码、编译烧录、调试、板级验证收在这里；AutoML和Embedded AI是内置的两把工具，负责模型从数据到部署；两者共用同一套芯片知识和同一块评估板。厂商把平台定位写成“面向物理AI”：AI的判断依据来自真实硬件，不是仿真环境。",
+                "type": "paragraph"
+              },
+              {
+                "text": "这也是这次表态可被检验的地方。演示能跑通不等于量产时能跑通：代码能否由AI闭环到上板，模型能否在给定的Flash和RAM内达标，工具链升级之后原有工作流要不要重做。",
+                "type": "paragraph"
+              },
+              {
+                "level": 3,
+                "text": "开发者存量这张牌，兑现还需时间",
+                "type": "heading"
+              },
+              {
+                "text": "工具链之外，兆易还有一张牌：开发者存量。兆易创新MCU事业部产品市场高级总监陈思伟给出的一组数字是，GD32 MCU累计出货超25亿颗，服务客户超2万家，全球开发者超10万、覆盖59个国家和地区，提供89个系列800余款型号。这些数字在AI时代的含义变了：不只是卖了多少芯片，更是一张能把工具和方案铺下去的网络。",
+                "type": "paragraph"
+              },
+              {
+                "alt": "",
+                "caption": "",
+                "height": 843,
+                "src": "semiconductor/media/fc6cfa9454cf6ae3f426df75c048cc1c8de7b608141c2ad0b45fcda4e1bf8edb.jpg",
+                "type": "image",
+                "width": 1264
+              },
+              {
+                "text": "兆易创新MCU事业部产品市场高级总监陈思伟",
+                "type": "paragraph"
+              },
+              {
+                "text": "生态伙伴也在补这张网。Arm边缘AI高级市场经理杨瑞讲了CMSIS工具链与GD32的衔接；RT-Thread联合创始人、工业事业部负责人邱祎介绍，已有接近20款GD32芯片完成主线适配；LVGL创始人兼CEO Gabor Kiss-Vámosi以视频形式宣布，把GD32的2D图形加速器集成进LVGL。伙伴愿意为一家国产MCU投入适配资源，本身就是一种判断。",
+                "type": "paragraph"
+              },
+              {
+                "text": "但这些资源能不能兑现，还要看几件事：开发者愿不愿意为AI原生开发改变既有工作流，迁移成本由谁承担，开放平台能吸引多少第三方共建。陈思伟提过一个细节：有家电客户说，这个行业的客户都是话语权很强的“巨无霸”，要么卷、要么创新。",
+                "type": "paragraph"
+              },
+              {
+                "text": "回到开头那个问题：当“AI+MCU”成为标配话术，厂商在比什么？答案不是又一个更大的模型，也不是一张更长的参数表，而是把两段活都收到同一块板子上——代码从写完到上板，模型从训完到装进芯片。",
+                "type": "paragraph"
+              },
+              {
+                "text": "兆易把资源压在这一端，也把投入延伸到了源头：GD32已进入50多所高校的课程设计，连续9年赞助全国研究生电子设计大赛，今年产出300多个创新方案。学生时代养成的工具习惯，往往延续到进入产业之后。这条路能不能走通，取决于客户愿不愿意改流程、平台能开放到哪一步。",
+                "type": "paragraph"
+              },
+              {
+                "text": "来源： 芯师爷",
+                "type": "paragraph"
+              },
+              {
+                "text": "3",
+                "type": "paragraph"
+              },
+              {
+                "text": "标签：兆易创新GD32端侧AIMCUAI MCU",
+                "type": "paragraph"
+              },
+              {
+                "text": "3",
+                "type": "paragraph"
+              },
+              {
+                "text": "2027亚洲消费电子技术展(赛逸展)预订率突破70%：当“卡位战”取代“展示秀”，缺席意味着什么？",
+                "type": "paragraph"
+              }
+            ],
+            "label": "中文"
+          }
+        },
+        "schemaVersion": 1,
+        "sourceLanguage": "zh",
+        "translationStatus": "not_required",
+        "updatedAt": "2026-12-31T14:05:29.184216+00:00"
+      },
+      "axes": {
+        "ACT": 5,
+        "EVI": 2,
+        "IMP": 6,
+        "NOV": 6,
+        "REL": 7
+      },
+      "disclosureRole": "community",
+      "eventType": "product",
+      "evidence": [
+        {
+          "quote": "GD32 MCU开发平台正式发布，以自研的GD32 DevSuite为工具底座",
+          "sourceURL": "https://www.gsi24.com/a/3257.html"
+        },
+        {
+          "quote": "平台内置的两把工具按这个思路分工。一把是GD32 Embedded AutoML",
+          "sourceURL": "https://www.gsi24.com/a/3257.html"
+        }
+      ],
+      "factKey": null,
+      "fetchedAt": "2026-12-31T14:02:53.871186+00:00",
+      "id": "semi-e3f3b38e6a8bd7c6285ffddf",
+      "publishedAt": "2026-12-31T16:47:39+08:00",
+      "reason": "材料为单一媒体对厂商峰会的报道，披露具体产品、工具链与出货/客户数据，属可评估的产业事实；但性能与闭环比例均为厂商自述，量产验证尚待核实。；存在待复核项；测试信源，低于常规公开门槛，仅供来源观察。",
+      "relatedSources": [],
+      "relevance": "PASS",
+      "score": 35,
+      "selected": false,
+      "sourceCredibility": "B",
+      "sourceId": "wechat-xhs-12",
+      "sourceMode": "SIGNAL",
+      "sourceName": "今日芯闻（测试）",
+      "sourceTier": "T2",
+      "sourceType": "wx",
+      "sourceURL": "https://www.gsi24.com/a/3257.html",
+      "status": "review",
+      "summary": "兆易创新在深圳GD32生态开发者峰会发布GD32 MCU开发平台，以自研GD32 DevSuite为底座，内置GD32 Embedded AutoML与GD32 Embedded AI两把工具，覆盖代码上板闭环与模型部署。公司称社群超1000个实际项目在跑、95%走到上板闭环，GD32累计出货超25亿颗。",
+      "tags": [
+        "半导体相关性优先核对；仍须逐篇通过原有事实、证据、时效、去重与评分规则。"
+      ],
+      "title": "端侧AI走向MCU，产业生态如何加速成熟？",
+      "verification": {
+        "contentHash": "351b974285eb89ca0fea76af8a161a5439013825f0f8d23b6029001a670aa749",
+        "publisherDateVerified": true
+      }
+    },
     {
       "articleBody": "31 December 2026\n\nSemiconductors\n\nTrendForce\n\nTrendForce’s latest research into the optical communications industry indicates that supply shortages across key upstream components, including indium phosphide (InP) substrates and lasers, DSP chips, and mSAP PCBs for high-speed optical transceivers, are driving up the cost of 1.6T optical transceivers used in AI optical interconnects.\n\nHowever, given the substantial purchasing volumes of CSPs, their primary customers, and the existence of long-term agreements (LTAs) with some customers, optical transceiver contract manufacturers have limited room to raise contract prices significantly at present. Price increases may instead be introduced for new orders involving next-generation products such as Near-Packaged Optics (NPO), eXtra-dense Pluggable Optics (XPO), and Ultra-Dense Small Form Factor Pluggable (USFP) modules.\n\nReports emerged in late 2026 of rising spot quotations for urgent optical transceiver orders in China, with 800G and 1.6T product prices increasing by 10% and 25–30%, respectively. TrendForce notes that optical transceiver manufacturers are prioritizing order fulfillment for major customers, reducing the availability of products for immediate delivery through spot market channels. This has been the primary driver of recent spot price increases, which are believed to primarily affect customers with smaller procurement volumes.\n\nIn the contract market, intensifying competition from capacity expansion among Chinese manufacturers has limited room for price increases in mid-range and entry-level optical transceivers below 800G. Similarly, substantial price increases for 1.6T optical transceivers remain difficult to implement in the near term given the strong purchasing power of major CSPs, even as costs for multiple key components continue to rise.\n\nIn particular, InP substrates used to produce optical communication lasers and photodetectors (PDs) remain in critical shortage due to strong demand and China’s export licensing requirements, with about two-thirds of demand still unmet. Against this backdrop, the price of three-inch InP substrates reached US$1,600 per wafer in 4Q26, approximately 3.56 times the level recorded in the same period of 2025.\n\nIn the InP laser segment, mid-range and high-end lasers with output power of 100 mW or higher face greater technological barriers and relatively limited supply, with prices already rising in response to higher upstream InP substrate costs. In December 2026, a fire at one of Furukawa Electric’s optical semiconductor device manufacturing facilities in Japan further exacerbated supply constraints for these lasers.\n\nBroadcom and Lumentum have also recently raised laser prices. According to feedback from downstream customers, prices for mid-range and high-end InP lasers have increased by 8–9%, with 100 mW lasers priced at approximately $4.4–5 per unit. Some customers have reported price increases exceeding 10% for 400 mW lasers.\n\nAs for the high-end DSP chips required for 1.6T optical transceivers, tight capacity at advanced semiconductor process nodes has left Broadcom and Marvell as the only suppliers currently able to fulfill orders reliably. However, lead times have extended beyond one year, with some customers facing waits of up to two years.\n\nTrendForce notes that DSP chip prices have risen by approximately 10% in 2026. Although MaxLinear is expected to enter the 1.6T DSP supply chain in 2027, prices are likely to remain on an upward trajectory, with the magnitude of further increases largely dependent on TSMC’s pricing adjustments for advanced-node manufacturing.\n\nPCB manufacturers are increasingly adopting modified semi-additive process (mSAP) technology to meet the requirements of high-speed optical transceivers as the market transitions toward 800G and 1.6T products. TrendForce observes that established PCB suppliers serving lower-speed optical transceiver applications may lack mSAP manufacturing capabilities, while manufacturers with established mSAP expertise may have limited experience in optical transceiver applications.\n\nThis mismatch in manufacturing capabilities and industry expertise has prevented PCB supply from keeping pace with robust end-customer demand. The adoption of mSAP technology is now universal across 1.6T optical transceivers, with suppliers such as Unimicron, Zhen Ding Tech., and Compeq already achieving volume production and shipments of PCBs for high-speed optical transceivers. Prices for mSAP PCBs used in optical transceivers have risen by nearly 50% cumulatively in 2026.\n\nFor more information on TrendForce’s semiconductor reports and market data, please visit the Report Page, leave a Message, or Email (SR_MI@trendforce.com) the Sales Department.\n\nFor more on the latest technology industry news and trends, please visit News.\n\nMLCC Contract Pricing Diverges in 1Q27 as Falling Consumer-Grade Spot Prices Signal Downside Risks, Says TrendForce",
       "articleBodyZh": "2026年12月31日\n\n半导体\n\nTrendForce\n\nTrendForce对光通信行业的最新研究显示，包括磷化铟（InP）衬底和激光器、DSP芯片以及用于高速光模块的mSAP PCB在内的关键上游元器件普遍供应短缺，正在推高用于AI光互连的1.6T光模块成本。\n\n然而，鉴于其主要客户CSP的采购量庞大，且与部分客户签有长期协议（LTA），光模块代工厂目前大幅提高合约价格的空间有限。涨价可能会改为针对涉及下一代产品的新订单实施，例如近封装光学（NPO）、超高密度可插拔光学（XPO）和超密集小尺寸可插拔（USFP）模块。\n\n2026年末有报道称，中国紧急光模块订单的现货报价上涨，800G和1.6T产品价格分别上涨10%和25–30%。TrendForce指出，光模块制造商正优先满足大客户的订单交付，减少了通过现货市场渠道即时交付的产品供应。这是近期现货价格上涨的主要驱动因素，据信主要影响采购量较小的客户。\n\n在合约市场，中国制造商扩产带来的竞争加剧，限制了800G以下中端和入门级光模块的涨价空间。同样，尽管多个关键元器件成本持续上升，但鉴于主要CSP强大的采购能力，1.6T光模块在短期内仍难以实施大幅涨价。\n\n特别是，用于生产光通信激光器和光电探测器（PD）的InP衬底因需求强劲和中国出口许可要求而仍处于严重短缺状态，约三分之二的需求仍未得到满足。在此背景下，2026年第四季度三英寸InP衬底价格达到每片晶圆1,600美元，约为2025年同期水平的3.56倍。\n\n在InP激光器领域，输出功率为100 mW及以上的中高端激光器技术壁垒更高、供应相对有限，价格已因上游InP衬底成本上升而上涨。2026年12月，古河电工位于日本的一家光半导体器件制造工厂发生火灾，进一步加剧了这些激光器的供应紧张。\n\nBroadcom和Lumentum近期也上调了激光器价格。据下游客户反馈，中高端InP激光器价格上涨8–9%，100 mW激光器单价约为4.4–5美元。部分客户报告称，400 mW激光器涨幅超过10%。\n\n至于1.6T光模块所需的高端DSP芯片，先进半导体工艺节点的产能紧张使Broadcom和Marvell成为目前仅有的两家能够可靠交付订单的供应商。然而，交货周期已延长至一年以上，部分客户面临长达两年的等待。\n\nTrendForce指出，2026年DSP芯片价格上涨约10%。尽管MaxLinear预计将于2027年进入1.6T DSP供应链，但价格可能仍将保持上行趋势，进一步涨幅在很大程度上取决于TSMC对先进节点制造的定价调整。\n\n随着市场向800G和1.6T产品过渡，PCB制造商正越来越多地采用改良型半加成法（mSAP）技术，以满足高速光收发器的要求。TrendForce观察到，服务于较低速率光收发器应用的成熟PCB供应商可能缺乏mSAP制造能力，而具备成熟mSAP专业技术的制造商在光收发器应用方面的经验可能有限。\n\n这种制造能力与行业专业知识的错配，导致PCB供应无法跟上强劲的终端客户需求。目前，mSAP技术已在1.6T光收发器中普遍采用，欣兴电子（Unimicron）、臻鼎科技（Zhen Ding Tech.）和华通（Compeq）等供应商已实现高速光收发器用PCB的量产和出货。2026年，用于光收发器的mSAP PCB价格累计上涨近50%。\n\n如需了解更多关于TrendForce半导体报告和市场数据的信息，请访问报告页面、留言，或发送电子邮件（SR_MI@trendforce.com）至销售部门。\n\n如需了解更多最新科技行业新闻和趋势，请访问新闻页面。\n\nTrendForce称，2027年第一季度MLCC合约价格出现分化，消费级现货价格下跌预示下行风险",
@@ -158,7 +383,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "en",
         "translationStatus": "complete",
-        "updatedAt": "2026-12-31T10:11:05.188898+00:00"
+        "updatedAt": "2026-12-31T14:05:29.184216+00:00"
       },
       "axes": {
         "ACT": 6,
@@ -690,7 +915,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-31T10:11:05.188898+00:00"
+        "updatedAt": "2026-12-31T14:05:29.184216+00:00"
       },
       "axes": {
         "ACT": 6,
@@ -965,7 +1190,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "en",
         "translationStatus": "complete",
-        "updatedAt": "2026-12-31T10:11:05.188898+00:00"
+        "updatedAt": "2026-12-31T14:05:29.184216+00:00"
       },
       "axes": {
         "ACT": 5,
@@ -1270,7 +1495,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-31T10:11:05.188898+00:00"
+        "updatedAt": "2026-12-31T14:05:29.184216+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -1696,7 +1921,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-31T10:11:05.188898+00:00"
+        "updatedAt": "2026-12-31T14:05:29.184216+00:00"
       },
       "axes": {
         "ACT": 4,
@@ -1864,7 +2089,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-31T10:11:05.188898+00:00"
+        "updatedAt": "2026-12-31T14:05:29.184216+00:00"
       },
       "axes": {
         "ACT": 6,
@@ -2147,7 +2372,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "en",
         "translationStatus": "complete",
-        "updatedAt": "2026-12-31T10:11:05.188898+00:00"
+        "updatedAt": "2026-12-31T14:05:29.184216+00:00"
       },
       "axes": {
         "ACT": 5,
@@ -2602,7 +2827,7 @@
         "schemaVersion": 1,
         "sourceLanguage": "zh",
         "translationStatus": "not_required",
-        "updatedAt": "2026-12-31T10:11:05.188898+00:00"
+        "updatedAt": "2026-12-31T14:05:29.184216+00:00"
       },
       "axes": {
         "ACT": 3,
@@ -67128,7 +67353,7 @@
       "fetched": 0,
       "id": "source-08",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-31T10:00:16.805115+00:00",
+      "lastCheckedAt": "2026-12-31T14:00:10.348179+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -67783,7 +68008,7 @@
       "fetched": 0,
       "id": "source-22",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-31T10:01:54.522390+00:00",
+      "lastCheckedAt": "2026-12-31T14:00:10.348590+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -67824,7 +68049,7 @@
       "fetched": 0,
       "id": "source-23",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-31T10:01:54.765176+00:00",
+      "lastCheckedAt": "2026-12-31T14:00:10.448265+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -67861,7 +68086,7 @@
       "fetched": 0,
       "id": "source-24",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-31T10:02:00.008939+00:00",
+      "lastCheckedAt": "2026-12-31T14:00:11.131748+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -67900,7 +68125,7 @@
       "fetched": 0,
       "id": "source-25",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-31T10:02:00.510528+00:00",
+      "lastCheckedAt": "2026-12-31T14:00:11.591127+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -67937,7 +68162,7 @@
       "fetched": 0,
       "id": "source-26",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-31T10:02:48.759099+00:00",
+      "lastCheckedAt": "2026-12-31T14:00:15.426652+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -68062,11 +68287,7 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.cinno.com.cn/industry",
       "continuation": [
-        "https://www.cinno.com.cn/industry?page=10",
-        "https://www.cinno.com.cn/industry?page=38",
-        "https://www.cinno.com.cn/industry?page=21",
-        "https://www.cinno.com.cn/industry?page=13",
-        "https://www.cinno.com.cn/industry?page=2",
+        "https://www.cinno.com.cn/industry/news/2022globalpaneloutput230117",
         "https://www.cinno.com.cn/industry?page=24",
         "https://www.cinno.com.cn/industry?page=16",
         "https://www.cinno.com.cn/industry?page=5",
@@ -68074,14 +68295,22 @@
         "https://www.cinno.com.cn/industry?page=19",
         "https://www.cinno.com.cn/industry?page=8",
         "https://www.cinno.com.cn/industry?page=31",
-        "https://www.cinno.com.cn/industry?page=35"
+        "https://www.cinno.com.cn/industry?page=35",
+        "https://www.cinno.com.cn/industry?page=11",
+        "https://www.cinno.com.cn/industry?page=22",
+        "https://www.cinno.com.cn/industry?page=14",
+        "https://www.cinno.com.cn/industry?page=3"
       ],
       "credibility": "B",
-      "discovered": 21,
+      "discovered": 13,
       "eligible": 0,
       "enabled": true,
-      "errorReason": "article_body_incomplete",
+      "errorReason": "listing_fetch_timeouterror",
       "errors": [
+        {
+          "reason": "listing_fetch_timeouterror",
+          "url": "https://www.cinno.com.cn/industry?page=24"
+        },
         {
           "reason": "article_body_incomplete",
           "url": "https://www.cinno.com.cn/industry/news/2026_global_semi_equipment_revenue_forecast_top_ten"
@@ -68092,85 +68321,53 @@
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/2026_global_foldable_phone_panel_shipments_expected_to_reach_twenty_eight_million_pieces_up_fifty_on"
+          "url": "https://www.cinno.com.cn/industry/news/2024globalpanel250228"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/2026_china_passenger_car_front_cockpit_oled_penetration_expected_up_eighteen_percent_yoy"
+          "url": "https://www.cinno.com.cn/industry/news/2024globalsmartphonepanel250108"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/2025_chinese_mainland_large_size_panel_power_management_ic_pmic_market_approaches_twenty_six_billion"
+          "url": "https://www.cinno.com.cn/industry/news/20210511"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/2025_china_new_energy_industry_investment_approximately_two_point_eight_trillion_yuan_year_on_year_d"
+          "url": "https://www.cinno.com.cn/industry/news/20210414"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/1h_25_global_semiconductor_equipment_vendors_market_size_ranking_top10"
+          "url": "https://www.cinno.com.cn/industry/news/20210413"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/2024_china_mainland_large_size_panel_pmic_market_2_point_5b_yuan_3_year_growth_momentum_strong"
+          "url": "https://www.cinno.com.cn/industry/news/20210317"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/2025_domestic_mini_led_tv_sales_penetration_rate_to_reach_35_point_6_percent"
+          "url": "https://www.cinno.com.cn/industry/news/210316"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/1h_25_new_products_and_policies_boost_domestic_consumer_ai_ar_market_sales_surge_73_percent_yoy_thun"
+          "url": "https://www.cinno.com.cn/industry/news/20210312"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/1h_25_domestic_consumer_xr_market_sales_261000_units_full_year_expected_growth_six_point_five_percen"
+          "url": "https://www.cinno.com.cn/industry/news/20210309"
         },
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/260428155121383"
+          "url": "https://www.cinno.com.cn/industry/news/20210306"
         },
         {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/618_ar_market_restructured_three_price_tiers_lead_new_products_boost_consumption"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/2025_global_panel_makers_revenue_up_1_percent_yoy_operating_profit_improved_markedly"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210926"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210825"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/210917145010282"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/210917145031206"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/210917145054357"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/20210901"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.cinno.com.cn/industry/news/210917145048342"
+          "reason": "source_deadline_reached",
+          "url": "https://www.cinno.com.cn/industry/news/2022globalpaneloutput230117"
         }
       ],
       "fetched": 0,
       "id": "source-29",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-31T10:03:22.176598+00:00",
+      "lastCheckedAt": "2026-12-31T14:00:15.854411+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -68208,7 +68405,7 @@
       "fetched": 0,
       "id": "source-30",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-31T10:03:36.985180+00:00",
+      "lastCheckedAt": "2026-12-31T14:01:17.396560+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -68396,7 +68593,7 @@
       "fetched": 0,
       "id": "source-35",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-31T10:03:56.258652+00:00",
+      "lastCheckedAt": "2026-12-31T14:01:17.423175+00:00",
       "lastPublishedAt": "2026-12-22T17:00:00+09:00",
       "lastSuccessAt": "2026-12-28T22:02:07.823530+00:00",
       "mode": "SIGNAL",
@@ -68413,6 +68610,7 @@
       "truncated": true
     },
     {
+      "cacheHits": 3,
       "collectionMethod": "direct",
       "collectionPriority": "P0",
       "collectionStatus": "healthy",
@@ -68424,10 +68622,10 @@
       "enabled": true,
       "errorReason": null,
       "errors": [],
-      "fetched": 3,
+      "fetched": 0,
       "id": "source-36",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-31T10:03:56.542529+00:00",
+      "lastCheckedAt": "2026-12-31T14:01:17.522602+00:00",
       "lastPublishedAt": "2026-12-27T00:43:15+00:00",
       "lastSuccessAt": "2026-12-31T10:03:59.978181+00:00",
       "mode": "SIGNAL",
@@ -68734,7 +68932,7 @@
       "fetched": 0,
       "id": "source-44",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-31T10:04:03.078996+00:00",
+      "lastCheckedAt": "2026-12-31T14:01:18.303666+00:00",
       "lastPublishedAt": "2026-12-08T16:05:00-05:00",
       "lastSuccessAt": "2026-12-15T10:02:55.952492+00:00",
       "mode": "SIGNAL",
@@ -68770,7 +68968,7 @@
       "fetched": 0,
       "id": "source-45",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-31T10:04:03.407533+00:00",
+      "lastCheckedAt": "2026-12-31T14:01:18.633591+00:00",
       "lastPublishedAt": "2026-12-21T14:22:33+00:00",
       "lastSuccessAt": "2026-12-28T10:03:36.948192+00:00",
       "mode": "SIGNAL",
@@ -69013,220 +69211,91 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.ime.ac.cn/kygz/kydt/",
       "continuation": [
-        "https://www.ime.ac.cn/kygz/kydt/202406/t20240611_7186745.html",
-        "https://www.ime.ac.cn/kygz/kydt/202405/t20240530_7176293.html",
-        "https://www.ime.ac.cn/kygz/kydt/202404/t20240426_7133192.html",
-        "https://www.ime.ac.cn/kygz/kydt/202403/t20240321_7047439.html",
-        "https://www.ime.ac.cn/kygz/kydt/202311/t20231114_6931510.html",
-        "https://www.ime.ac.cn/kygz/kydt/202308/t20230815_6859349.html",
-        "https://www.ime.ac.cn/kygz/kydt/202308/t20230818_6863494.html",
-        "https://www.ime.ac.cn/kygz/kydt/202307/t20230718_6811784.html",
-        "https://www.ime.ac.cn/kygz/kydt/202307/t20230718_6811782.html",
-        "https://www.ime.ac.cn/kygz/kydt/202307/t20230718_6811780.html",
-        "https://www.ime.ac.cn/kygz/kydt/202306/t20230621_6784316.html",
-        "https://www.ime.ac.cn/kygz/kydt/202306/t20230601_6765956.html",
-        "https://www.ime.ac.cn/kygz/kydt/202306/t20230601_6765955.html",
-        "https://www.ime.ac.cn/kygz/kydt/202204/t20220428_6439887.html",
-        "https://www.ime.ac.cn/kygz/kydt/202203/t20220311_6388226.html",
-        "https://www.ime.ac.cn/kygz/kydt/202203/t20220311_6388230.html",
-        "https://www.ime.ac.cn/kygz/kydt/202112/t20211217_6310361.html",
-        "https://www.ime.ac.cn/kygz/kydt/202112/t20211203_6287470.html"
+        "https://www.ime.ac.cn/kygz/kydt/"
       ],
       "credibility": "A",
-      "discovered": 63,
+      "discovered": 0,
       "eligible": 0,
       "enabled": true,
       "errorReason": "article_body_incomplete",
       "errors": [
         {
           "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202612/t20261221_8327243.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202612/t20261209_8323180.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202604/t20260421_8189467.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202603/t20260331_8179687.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202512/t20251218_8029894.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202512/t20251218_8029739.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202512/t20251215_8027438.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202512/t20251212_8025944.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202512/t20251203_8021210.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202509/t20250918_7969663.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202509/t20250911_7965649.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202509/t20250908_7963256.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202508/t20250827_7917876.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202508/t20250827_7917718.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202508/t20250818_7906183.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202507/t20250717_7891658.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202507/t20250717_7891665.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202506/t20250623_7873393.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202506/t20250619_7872089.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202506/t20250606_7798887.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202505/t20250528_7792377.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202505/t20250516_7655221.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202503/t20250326_7565482.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202503/t20250326_7565367.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202503/t20250305_7548233.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202502/t20250224_7532973.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202502/t20250214_7527355.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202501/t20250124_7523126.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202501/t20250124_7523124.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202501/t20250124_7523123.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202501/t20250113_7517066.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202412/t20241220_7507378.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202412/t20241206_7452245.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202412/t20241206_7452243.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202411/t20241115_7440088.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202409/t20240920_7367348.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202409/t20240920_7367330.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202408/t20240829_7326862.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202408/t20240820_7301443.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202407/t20240726_7236246.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202407/t20240715_7219371.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202407/t20240705_7213288.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202407/t20240705_7213258.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202407/t20240705_7213221.html"
-        },
-        {
-          "reason": "article_body_incomplete",
-          "url": "https://www.ime.ac.cn/kygz/kydt/202406/t20240620_7193044.html"
-        },
-        {
-          "reason": "request_budget_reached",
           "url": "https://www.ime.ac.cn/kygz/kydt/202406/t20240611_7186745.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202405/t20240530_7176293.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202404/t20240426_7133192.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202403/t20240321_7047439.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202311/t20231114_6931510.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202308/t20230815_6859349.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202308/t20230818_6863494.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202307/t20230718_6811784.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202307/t20230718_6811782.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202307/t20230718_6811780.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202306/t20230621_6784316.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202306/t20230601_6765956.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202306/t20230601_6765955.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202204/t20220428_6439887.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202203/t20220311_6388226.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202203/t20220311_6388230.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202112/t20211217_6310361.html"
+        },
+        {
+          "reason": "article_body_incomplete",
+          "url": "https://www.ime.ac.cn/kygz/kydt/202112/t20211203_6287470.html"
         }
       ],
       "fetched": 0,
       "id": "source-51",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-30T14:02:47.922016+00:00",
+      "lastCheckedAt": "2026-12-31T14:01:19.550189+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -69300,7 +69369,7 @@
       "fetched": 0,
       "id": "source-53",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-30T14:03:02.308390+00:00",
+      "lastCheckedAt": "2026-12-31T14:01:30.172614+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -69339,7 +69408,7 @@
       "fetched": 0,
       "id": "source-54",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-31T10:04:20.404438+00:00",
+      "lastCheckedAt": "2026-12-31T14:01:30.959771+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -69413,7 +69482,7 @@
       "fetched": 0,
       "id": "source-56",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-31T10:04:27.721176+00:00",
+      "lastCheckedAt": "2026-12-31T14:01:39.945298+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -69430,6 +69499,7 @@
       "truncated": true
     },
     {
+      "cacheHits": 10,
       "collectionMethod": "direct",
       "collectionPriority": "P1",
       "collectionStatus": "healthy",
@@ -69441,10 +69511,10 @@
       "enabled": true,
       "errorReason": null,
       "errors": [],
-      "fetched": 10,
+      "fetched": 0,
       "id": "source-57",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-31T10:04:28.077034+00:00",
+      "lastCheckedAt": "2026-12-31T14:01:40.102180+00:00",
       "lastPublishedAt": "2026-12-31T08:01:40+00:00",
       "lastSuccessAt": "2026-12-31T10:05:03.886236+00:00",
       "mode": "SIGNAL",
@@ -69466,27 +69536,47 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.eetimes.com/feed/",
       "continuation": [
-        "https://www.eetimes.com/feed/"
+        "https://www.eetimes.com/post-quantum-deadlines-are-moving-up-how-fast-can-systems-migrate/",
+        "https://www.eetimes.com/ai-demand-pushes-lead-times-for-motion-control-components-to-12-months/",
+        "https://www.eetimes.com/macdermid-alpha-brings-sic-gan-packaging-materials-to-india/",
+        "https://www.eetimes.com/from-silicon-fabs-to-ai-factories-moores-law-and-the-economics-of-capital-replacement/",
+        "https://www.eetimes.com/what-do-you-want-to-build-this-holiday/"
       ],
       "credibility": "B",
-      "discovered": 0,
+      "discovered": 20,
       "eligible": 0,
       "enabled": true,
       "errorReason": "article_fetch_timeouterror",
       "errors": [
         {
           "reason": "article_fetch_timeouterror",
-          "url": "https://www.eetimes.com/microchip-pic32cm-pl10-mcu-wins-two-honors-at-the-2026-ee-awards-asia/"
+          "url": "https://www.eetimes.com/teradyne-expands-in-bengaluru-targets-india-chip-testing-and-robotics-growth/"
         },
         {
           "reason": "article_fetch_timeouterror",
-          "url": "https://www.eetimes.com/siemens-targets-chipmakers-homegrown-verification-burden-with-breker-deal/"
+          "url": "https://www.eetimes.com/can-globalfoundries-take-european-developed-fdx-to-north-america/"
+        },
+        {
+          "reason": "article_fetch_timeouterror",
+          "url": "https://www.eetimes.com/barcelona-researchers-press-for-sovereign-risc-v-supercomputers/"
+        },
+        {
+          "reason": "article_fetch_timeouterror",
+          "url": "https://www.eetimes.com/taming-the-transients-how-to-protect-high-power-usb-c-designs-from-esd-and-surge-damagee/"
+        },
+        {
+          "reason": "article_fetch_timeouterror",
+          "url": "https://www.eetimes.com/enabling-next-generation-industrial-robotics/"
+        },
+        {
+          "reason": "source_deadline_reached",
+          "url": "https://www.eetimes.com/post-quantum-deadlines-are-moving-up-how-fast-can-systems-migrate/"
         }
       ],
       "fetched": 0,
       "id": "source-58",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-31T10:04:40.278698+00:00",
+      "lastCheckedAt": "2026-12-31T14:01:45.550015+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -69543,51 +69633,141 @@
       "collectionStatus": "temporary_error",
       "collectionUrl": "https://www.eefocus.com/",
       "continuation": [
-        "https://www.eefocus.com/"
+        "https://www.eefocus.com/article/2145711.html",
+        "https://www.eefocus.com/article/2145713.html",
+        "https://www.eefocus.com/article/2145716.html",
+        "https://www.eefocus.com/article/2143498.html",
+        "https://www.eefocus.com/article/2144761.html",
+        "https://www.eefocus.com/article/2145802.html",
+        "https://www.eefocus.com/article/2144960.html",
+        "https://www.eefocus.com/article/2145749.html",
+        "https://www.eefocus.com/article/2143422.html",
+        "https://www.eefocus.com/article/2145679.html",
+        "https://www.eefocus.com/article/2145793.html",
+        "https://www.eefocus.com/article/2134663.html",
+        "https://www.eefocus.com/article/2144642.html",
+        "https://www.eefocus.com/article/2145799.html",
+        "https://www.eefocus.com/article/2144796.html"
       ],
       "credibility": "B",
-      "discovered": 0,
+      "discovered": 41,
       "eligible": 0,
       "enabled": true,
       "errorReason": "host_not_allowed",
       "errors": [
         {
           "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2134663.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2145018.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2143422.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2145068.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2140520.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2144642.html"
-        },
-        {
-          "reason": "host_not_allowed",
-          "url": "https://www.eefocus.com/article/2143085.html"
+          "url": "https://www.eefocus.com/article/2145767.html"
         },
         {
           "reason": "publication_date_missing",
-          "url": "https://www.eefocus.com/article/2145799.html"
+          "url": "https://www.eefocus.com/article/2145575.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145571.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145016.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145953.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145300.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145243.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2144871.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2144664.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145577.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145579.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145587.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145616.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145656.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145658.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145662.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145664.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145668.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145670.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145672.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145674.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145687.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145689.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145691.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145697.html"
+        },
+        {
+          "reason": "host_not_allowed",
+          "url": "https://www.eefocus.com/article/2145705.html"
+        },
+        {
+          "reason": "source_deadline_reached",
+          "url": "https://www.eefocus.com/article/2145711.html"
         }
       ],
       "fetched": 1,
       "id": "source-60",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-31T10:05:03.886943+00:00",
+      "lastCheckedAt": "2026-12-31T14:01:48.113548+00:00",
       "lastPublishedAt": "2026-12-31T10:49:19+08:00",
       "lastSuccessAt": "2026-12-31T04:01:17.440131+00:00",
       "mode": "SIGNAL",
@@ -69977,24 +70157,54 @@
     {
       "collectionMethod": "associated",
       "collectionPriority": "P1",
-      "collectionStatus": "temporary_error",
+      "collectionStatus": "partial",
       "collectionUrl": "https://www.gsi24.com/addons/cms/channel/newarticle.html",
       "continuation": [
-        "https://www.gsi24.com/addons/cms/channel/newarticle.html"
+        "https://www.gsi24.com/a/3250.html",
+        "https://www.gsi24.com/a/3249.html",
+        "https://www.gsi24.com/a/3248.html",
+        "https://www.gsi24.com/a/3247.html",
+        "https://www.gsi24.com/a/2097.html",
+        "https://www.gsi24.com/a/2102.html",
+        "https://www.gsi24.com/a/2108.html",
+        "https://www.gsi24.com/a/2110.html",
+        "https://www.gsi24.com/a/2111.html",
+        "https://www.gsi24.com/a/2112.html",
+        "https://www.gsi24.com/a/2114.html",
+        "https://www.gsi24.com/a/2117.html",
+        "https://www.gsi24.com/a/2123.html",
+        "https://www.gsi24.com/a/2124.html"
       ],
       "credibility": "B",
-      "discovered": 0,
-      "eligible": 0,
+      "discovered": 20,
+      "eligible": 3,
       "enabled": true,
-      "errorReason": null,
-      "errors": [],
+      "errorReason": "article_fetch_timeouterror",
+      "errors": [
+        {
+          "reason": "article_fetch_timeouterror",
+          "url": "https://www.gsi24.com/a/3255.html"
+        },
+        {
+          "reason": "article_fetch_timeouterror",
+          "url": "https://www.gsi24.com/a/3254.html"
+        },
+        {
+          "reason": "article_fetch_timeouterror",
+          "url": "https://www.gsi24.com/a/3251.html"
+        },
+        {
+          "reason": "source_deadline_reached",
+          "url": "https://www.gsi24.com/a/3250.html"
+        }
+      ],
       "fallbackUrl": "https://www.gsi24.com/addons/cms/channel/newarticle.html",
-      "fetched": 6,
+      "fetched": 3,
       "id": "wechat-xhs-12",
       "identityStatus": "partial",
-      "lastCheckedAt": "2026-12-31T10:05:04.675321+00:00",
-      "lastPublishedAt": "2026-12-30T15:52:06+08:00",
-      "lastSuccessAt": "2026-12-31T04:01:59.256924+00:00",
+      "lastCheckedAt": "2026-12-31T14:02:46.706055+00:00",
+      "lastPublishedAt": "2026-12-31T16:47:39+08:00",
+      "lastSuccessAt": "2026-12-31T14:03:35.530044+00:00",
       "mode": "SIGNAL",
       "name": "今日芯闻（测试）",
       "publisher": "芯师爷",
@@ -70004,7 +70214,7 @@
       "status": "partial",
       "subsector": "产业媒体",
       "tier": "T2",
-      "trialItems": 73,
+      "trialItems": 74,
       "truncated": true,
       "verificationUrl": "https://www.gsi24.com/addons/cms/about/about.html?id=7"
     },
@@ -70079,20 +70289,27 @@
     {
       "collectionMethod": "associated",
       "collectionPriority": "P2",
-      "collectionStatus": "healthy",
+      "collectionStatus": "temporary_error",
       "collectionUrl": "https://zhidx.com/aichip001",
-      "continuation": [],
+      "continuation": [
+        "https://zhidx.com/aichip001"
+      ],
       "credibility": "C",
-      "discovered": 7,
-      "eligible": 3,
+      "discovered": 0,
+      "eligible": 0,
       "enabled": true,
-      "errorReason": null,
-      "errors": [],
+      "errorReason": "listing_fetch_timeouterror",
+      "errors": [
+        {
+          "reason": "listing_fetch_timeouterror",
+          "url": "https://zhidx.com/aichip001"
+        }
+      ],
       "fallbackUrl": "https://zhidx.com/aichip001",
-      "fetched": 7,
+      "fetched": 0,
       "id": "wechat-xhs-15",
       "identityStatus": "pending",
-      "lastCheckedAt": "2026-12-31T10:05:20.704750+00:00",
+      "lastCheckedAt": "2026-12-31T14:02:48.940762+00:00",
       "lastPublishedAt": "2026-12-30T12:59:09+08:00",
       "lastSuccessAt": "2026-12-31T10:05:38.949050+00:00",
       "mode": "SIGNAL",
@@ -70101,11 +70318,11 @@
       "publisherId": "pub-2b1741aa98809e",
       "region": "国内",
       "sourceType": "wx",
-      "status": "complete",
+      "status": "partial",
       "subsector": "产业媒体",
       "tier": "T2",
       "trialItems": 17,
-      "truncated": false,
+      "truncated": true,
       "verificationUrl": "https://openi.cn/sites/158096.html"
     },
     {
@@ -73065,7 +73282,7 @@
       "fetched": 0,
       "id": "semi-newsletter-a72af740e4e104",
       "identityStatus": "verified",
-      "lastCheckedAt": "2026-12-31T10:05:55.585444+00:00",
+      "lastCheckedAt": "2026-12-31T14:03:03.850810+00:00",
       "lastPublishedAt": null,
       "lastSuccessAt": null,
       "mode": "SIGNAL",
@@ -73832,6 +74049,6 @@
       "verificationUrl": "https://lightmatter.co/"
     }
   ],
-  "updatedAt": "2026-12-31T10:11:05.188898+00:00",
+  "updatedAt": "2026-12-31T14:05:29.184216+00:00",
   "windowDays": 7
 }
